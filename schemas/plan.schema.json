@@ -1,0 +1,58 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://in-this-town.local/schemas/plan.schema.json",
+  "title": "In This Town Voice-Clock Plan",
+  "description": "Schema for <episode>/plan.json produced by tools/build_plan.py from episode.json and audio/words.json.",
+  "type": "object",
+  "required": ["lines", "scenes", "total"],
+  "additionalProperties": false,
+  "properties": {
+    "lines": {
+      "type": "object",
+      "description": "Global timing windows per line slug (seconds).",
+      "additionalProperties": {
+        "type": "object",
+        "required": ["g0", "g1", "place", "scene"],
+        "additionalProperties": false,
+        "properties": {
+          "g0": {"type": "number", "description": "Global start time in seconds."},
+          "g1": {"type": "number", "description": "Global end time in seconds."},
+          "place": {"type": "string", "description": "Place key from episode.json."},
+          "scene": {"type": "string", "description": "Scene ID containing this line."}
+        }
+      }
+    },
+    "scenes": {
+      "type": "array",
+      "description": "Ordered scene timing segments.",
+      "items": {
+        "type": "object",
+        "required": ["id", "place", "g0", "g1", "l0", "l1", "lines"],
+        "additionalProperties": false,
+        "properties": {
+          "id": {"type": "string", "description": "Scene ID (e.g. S1)."},
+          "place": {"type": "string", "description": "Place key."},
+          "g0": {"type": "number", "description": "Global segment start in seconds."},
+          "g1": {"type": "number", "description": "Global segment end in seconds (includes +0.30s tail)."},
+          "l0": {"type": "number", "description": "Place-local segment start in seconds."},
+          "l1": {"type": "number", "description": "Place-local segment end in seconds."},
+          "lines": {
+            "type": "array",
+            "items": {"type": "string"},
+            "description": "Ordered line slugs in this scene."
+          }
+        }
+      }
+    },
+    "total": {
+      "type": "number",
+      "minimum": 0,
+      "description": "Total episode duration in seconds."
+    },
+    "local_totals": {
+      "type": "object",
+      "description": "Place-local duration totals in seconds keyed by place.",
+      "additionalProperties": {"type": "number", "minimum": 0}
+    }
+  }
+}

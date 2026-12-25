@@ -1,0 +1,1 @@
+Say one wrong word and the counter goes up.

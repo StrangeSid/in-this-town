@@ -1,0 +1,195 @@
+{
+  "slug": "01-mini-tear-tax",
+  "title": "In This Town: Every Apology Drops a Brick",
+  "output_name": "01-mini-tear-tax.mp4",
+  "fps": 30,
+  "cast": {
+    "narrator": {"voice": "am_adam", "lang": "en-us", "speed": 1.05, "tape": 1.30, "role": "Narrator"},
+    "hero": {"voice": "af_nicole", "lang": "en-us", "speed": 1.0, "tape": 1.25, "role": "Hero (Mia)"},
+    "friend": {"voice": "am_puck", "lang": "en-us", "speed": 1.0, "tape": 1.20, "role": "Friend (Finn)"},
+    "authority": {"voice": "bm_george", "lang": "en-gb", "speed": 0.98, "tape": 1.10, "role": "Authority"}
+  },
+  "lines": [
+    {"slug": "narrator_01_hook", "speaker": "narrator", "text": "My teacher sank.", "pause_after": 0.25},
+    {"slug": "narrator_02_rule", "speaker": "narrator", "text": "In this town, every apology drops a brick in your backpack.", "pause_after": 0.25},
+    {"slug": "narrator_03_how", "speaker": "narrator", "text": "One sorry, one brick.", "pause_after": 0.25},
+    {"slug": "narrator_04_wagon", "speaker": "narrator", "text": "Ten sorries, you need a wagon.", "pause_after": 0.25},
+    {"slug": "hero_05_me", "speaker": "hero", "text": "I'm Mia, and I never say sorry.", "pause_after": 0.25},
+    {"slug": "narrator_06_finn", "speaker": "narrator", "text": "My brother Finn says it all day.", "pause_after": 0.25},
+    {"slug": "narrator_07_cat", "speaker": "narrator", "text": "He apologized to our cat.", "pause_after": 0.25},
+    {"slug": "narrator_08_red_wagon", "speaker": "narrator", "text": "He pulls his bricks in a red wagon.", "pause_after": 0.45},
+    {"slug": "narrator_09_trouble", "speaker": "narrator", "text": "Until one afternoon, the wagon tips over.", "pause_after": 0.25},
+    {"slug": "narrator_10_spill", "speaker": "narrator", "text": "Five hundred bricks spill onto the road.", "pause_after": 0.25},
+    {"slug": "friend_11_sorry", "speaker": "friend", "text": "\"Sorry,\" Finn whispers to the bricks.", "pause_after": 0.25},
+    {"slug": "narrator_12_pile", "speaker": "narrator", "text": "The pile climbs past his knees.", "pause_after": 0.25},
+    {"slug": "hero_13_idea", "speaker": "hero", "text": "That's when I realized: sorry adds, but sorry never takes away.", "pause_after": 0.45},
+    {"slug": "hero_14_hug", "speaker": "hero", "text": "I hugged Finn and said, \"I'm sorry.\"", "pause_after": 0.25},
+    {"slug": "narrator_15_drop", "speaker": "narrator", "text": "A brick dropped into my pocket.", "pause_after": 0.25},
+    {"slug": "narrator_16_rose", "speaker": "narrator", "text": "Finn's bricks rose out of his wagon.", "pause_after": 0.25},
+    {"slug": "narrator_17_now", "speaker": "narrator", "text": "Now Finn apologizes for both of us.", "pause_after": 0.25},
+    {"slug": "hero_18_morning", "speaker": "hero", "text": "I say sorry to him every morning.", "pause_after": 0.45}
+  ],
+  "scenes": [
+    {
+      "id": "S1",
+      "place": "town",
+      "lines": [
+        "narrator_01_hook",
+        "narrator_02_rule",
+        "narrator_03_how",
+        "narrator_04_wagon",
+        "hero_05_me",
+        "narrator_06_finn",
+        "narrator_07_cat",
+        "narrator_08_red_wagon"
+      ]
+    },
+    {
+      "id": "S2",
+      "place": "school",
+      "lines": [
+        "narrator_09_trouble",
+        "narrator_10_spill",
+        "friend_11_sorry",
+        "narrator_12_pile",
+        "hero_13_idea"
+      ]
+    },
+    {
+      "id": "S3",
+      "place": "home",
+      "lines": [
+        "hero_14_hug",
+        "narrator_15_drop",
+        "narrator_16_rose",
+        "narrator_17_now",
+        "hero_18_morning"
+      ]
+    }
+  ],
+  "beds": [
+    {"scene": "S1", "file": "bed_numbers.wav", "gain_db": -14, "max_dur": null},
+    {"scene": "S2", "file": "bed_piano_soft.wav", "gain_db": -14, "max_dur": null},
+    {"scene": "S3", "file": "bed_piano_soft.wav", "gain_db": -15, "max_dur": null}
+  ],
+  "sfx_cues": [
+    {"type": "word", "slug": "narrator_02_rule", "word": "apology", "occ": 0, "offset": 0.0, "file": "boom.wav", "gain_db": -5},
+    {"type": "word", "slug": "narrator_09_trouble", "word": "tips", "occ": 0, "offset": 0.0, "file": "drop.wav", "gain_db": -7},
+    {"type": "word", "slug": "narrator_10_spill", "word": "spill", "occ": 0, "offset": 0.0, "file": "shatter.wav", "gain_db": -8},
+    {"type": "word", "slug": "narrator_15_drop", "word": "dropped", "occ": 0, "offset": 0.0, "file": "ching.wav", "gain_db": -10},
+    {"type": "word", "slug": "narrator_16_rose", "word": "rose", "occ": 0, "offset": 0.0, "file": "gasp.wav", "gain_db": -12},
+    {"type": "word", "slug": "hero_18_morning", "word": "sorry", "occ": 0, "offset": 0.0, "file": "ching.wav", "gain_db": -14}
+  ],
+  "stress_words": ["TOWN", "APOLOGY", "BRICK", "SORRY", "NEVER", "ROSE"],
+  "names": ["MIA", "FINN"],
+  "end_card": null,
+  "threejs_seg2scene": {},
+  "blender": {
+    "aspect": "9:16",
+    "characters": {
+      "hero": {
+        "archetype": "kid",
+        "hair": "hair_ponytail",
+        "eye_color": "dark",
+        "bandage": false,
+        "accessories": ["acc_backpack"],
+        "colors": {
+          "skin": [0.72, 0.50, 0.36],
+          "hair": [0.14, 0.10, 0.08],
+          "torso": [0.95, 0.78, 0.18],
+          "sleeve": [0.22, 0.54, 0.86],
+          "pants": [0.16, 0.24, 0.42],
+          "cap": [0.86, 0.24, 0.20]
+        }
+      },
+      "friend": {
+        "archetype": "kid",
+        "hair": "hair_spiky",
+        "eye_color": "blue",
+        "accessories": ["acc_backpack"],
+        "colors": {
+          "skin": [0.94, 0.79, 0.67],
+          "hair": [0.35, 0.22, 0.12],
+          "torso": [0.94, 0.92, 0.88],
+          "sleeve": [0.78, 0.22, 0.20],
+          "pants": [0.18, 0.22, 0.36],
+          "cap": [0.22, 0.42, 0.72]
+        }
+      },
+      "teacher": {
+        "archetype": "dad",
+        "hair": "hair_slick",
+        "eye_color": "dark",
+        "accessories": ["acc_glasses", "acc_tie"],
+        "colors": {
+          "skin": [0.91, 0.75, 0.62],
+          "hair": [0.20, 0.15, 0.12],
+          "torso": [0.32, 0.36, 0.44],
+          "sleeve": [0.20, 0.26, 0.36],
+          "pants": [0.16, 0.18, 0.24]
+        }
+      }
+    },
+    "shots": [
+      {
+        "id": "S1",
+        "set": "set_town_street",
+        "mood": "day",
+        "duration": 14.0,
+        "characters": [
+          {"id": "teacher", "pos": [-3.4, 2.0, 0], "yaw": 18, "face": "shocked", "pose": "kneel"},
+          {"id": "hero", "pos": [0, 0, 0], "yaw": 12, "face": "determined", "anim": "idle_breathe", "talking": true},
+          {"id": "friend", "pos": [-1.6, 0.4, 0], "pos_end": [-1.2, 0.4, 0], "yaw": 8, "face": "worried", "anim": "walk"}
+        ],
+        "props": [
+          {"asset": "env_house_small", "pos": [-10, 8, 0]},
+          {"asset": "env_house_two_story", "pos": [10, 10, 0], "yaw": -8},
+          {"asset": "env_tree_oak", "pos": [-15, 4, 0]},
+          {"asset": "env_tree_pine", "pos": [15, 5, 0]},
+          {"asset": "env_streetlamp", "pos": [6, 2, 0]},
+          {"asset": "env_bench", "pos": [-6, 1, 0]},
+          {"asset": "env_car", "pos": [-8, -2, 0], "yaw": 85}
+        ],
+        "cam_start": {"pos": [0, -12.0, 4.6], "look": [0, 0.6, 3.2], "lens": 40, "fstop": 3.2},
+        "cam_move": "push_in"
+      },
+      {
+        "id": "S2",
+        "set": "set_classroom",
+        "mood": "day",
+        "duration": 9.0,
+        "characters": [
+          {"id": "hero", "pos": [0.6, -0.8, 0], "yaw": 25, "face": "determined", "anim": "idle_breathe", "talking": true},
+          {"id": "friend", "pos": [-1.6, 0.4, 0], "yaw": -20, "face": "sad", "anim": "idle_breathe"}
+        ],
+        "props": [
+          {"asset": "env_desk_pc", "pos": [-5, 4, 0], "yaw": -15},
+          {"asset": "env_chair", "pos": [-3.5, 3, 0], "yaw": 25},
+          {"asset": "env_chair", "pos": [3.5, 3, 0], "yaw": -25},
+          {"asset": "env_table", "pos": [0, 2.5, 0]},
+          {"asset": "prop_sign", "pos": [-6, 5, 0], "yaw": 8}
+        ],
+        "cam_start": {"pos": [0, -10.5, 4.2], "look": [0, 0.2, 3.2], "lens": 44, "fstop": 2.4},
+        "cam_move": "orbit_subtle"
+      },
+      {
+        "id": "S3",
+        "set": "set_living_room",
+        "mood": "indoor",
+        "duration": 8.0,
+        "characters": [
+          {"id": "hero", "pos": [-1.0, 0.2, 0], "yaw": 18, "face": "smile", "anim": "idle_breathe", "talking": true},
+          {"id": "friend", "pos": [1.4, 0.2, 0], "yaw": -18, "face": "grin", "anim": "jump_joy"}
+        ],
+        "props": [
+          {"asset": "env_sofa", "pos": [0, 3.9, 0], "scale": [1.8, 1.0, 1.0]},
+          {"asset": "env_table", "pos": [0, -0.5, 0], "scale": 0.9},
+          {"asset": "env_tv_stand", "pos": [7.4, 5.6, 0], "yaw": -28},
+          {"asset": "env_dog", "pos": [3.2, -1.1, 0], "yaw": -35}
+        ],
+        "cam_start": {"pos": [0, -13.8, 4.4], "look": [0, 1.6, 2.8], "lens": 36, "fstop": 3.5},
+        "cam_move": "pull_out"
+      }
+    ]
+  }
+}

@@ -1,0 +1,52 @@
+{
+  "lines": {
+    "narrator_01_hook": {
+      "g0": 0.2,
+      "g1": 2.5,
+      "place": "town",
+      "scene": "S1"
+    },
+    "narrator_02_rule": {
+      "g0": 2.72,
+      "g1": 5.82,
+      "place": "town",
+      "scene": "S1"
+    },
+    "hero_03_line": {
+      "g0": 6.27,
+      "g1": 8.47,
+      "place": "street",
+      "scene": "S2"
+    }
+  },
+  "scenes": [
+    {
+      "id": "S1",
+      "place": "town",
+      "g0": 0.2,
+      "g1": 6.12,
+      "l0": 0.0,
+      "l1": 5.92,
+      "lines": [
+        "narrator_01_hook",
+        "narrator_02_rule"
+      ]
+    },
+    {
+      "id": "S2",
+      "place": "street",
+      "g0": 6.27,
+      "g1": 8.77,
+      "l0": 0.0,
+      "l1": 2.5,
+      "lines": [
+        "hero_03_line"
+      ]
+    }
+  ],
+  "total": 8.92,
+  "local_totals": {
+    "town": 6.42,
+    "street": 3.0
+  }
+}

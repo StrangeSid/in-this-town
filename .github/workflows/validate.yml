@@ -1,0 +1,31 @@
+name: Validate Episodes
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Run unit tests
+        run: python3 -m unittest discover -s scripts/tests -v
+
+      - name: Validate episode manifests
+        run: |
+          set -e
+          python3 scripts/validate_episode.py episodes/00-asset-catalog
+          python3 scripts/validate_episode.py episodes/00-anim-showcase
+          python3 scripts/validate_episode.py episodes/01-mini-tear-tax
+          python3 scripts/validate_episode.py episodes/_template
+
+      - name: Run story beat check
+        run: python3 scripts/beat_check.py episodes/01-mini-tear-tax

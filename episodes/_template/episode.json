@@ -1,0 +1,85 @@
+{
+  "slug": "02-example-slug",
+  "title": "In This Town: <Your Rule>",
+  "output_name": "02-example-slug.mp4",
+  "fps": 30,
+  "cast": {
+    "narrator": {"voice": "am_adam", "lang": "en-us", "speed": 1.05, "tape": 1.30, "role": "Narrator"},
+    "hero": {"voice": "am_puck", "lang": "en-us", "speed": 1.0, "tape": 1.20, "role": "Hero"},
+    "friend": {"voice": "af_nicole", "lang": "en-us", "speed": 1.0, "tape": 1.25, "role": "Friend"},
+    "authority": {"voice": "bm_george", "lang": "en-gb", "speed": 0.98, "tape": 1.10, "role": "Authority"}
+  },
+  "lines": [
+    {"slug": "narrator_01_hook", "speaker": "narrator", "text": "In this town, every rule has a price.", "pause_after": 0.3},
+    {"slug": "narrator_02_rule", "speaker": "narrator", "text": "Say one wrong word and the counter goes up.", "pause_after": 0.25},
+    {"slug": "hero_03_line", "speaker": "hero", "text": "I never say the wrong word.", "pause_after": 0.25},
+    {"slug": "friend_04_line", "speaker": "friend", "text": "Until today.", "pause_after": 0.45}
+  ],
+  "scenes": [
+    {
+      "id": "S1",
+      "place": "town",
+      "lines": ["narrator_01_hook", "narrator_02_rule", "hero_03_line", "friend_04_line"]
+    }
+  ],
+  "beds": [
+    {"scene": "S1", "file": "bed_numbers.wav", "gain_db": -14, "max_dur": null}
+  ],
+  "sfx_cues": [
+    {"type": "word", "slug": "narrator_02_rule", "word": "counter", "occ": 0, "offset": 0.0, "file": "boom.wav", "gain_db": -4}
+  ],
+  "stress_words": ["TOWN", "RULE", "PRICE"],
+  "names": [],
+  "end_card": null,
+  "threejs_seg2scene": {},
+  "blender": {
+    "aspect": "9:16",
+    "characters": {
+      "hero": {
+        "archetype": "kid",
+        "hair": "hair_spiky",
+        "eye_color": "dark",
+        "colors": {
+          "skin": [0.95, 0.80, 0.68],
+          "hair": [0.28, 0.18, 0.10],
+          "torso": [0.96, 0.74, 0.20],
+          "sleeve": [0.22, 0.56, 0.86],
+          "pants": [0.18, 0.24, 0.42]
+        }
+      },
+      "friend": {
+        "archetype": "girl",
+        "hair": "hair_long_wave",
+        "eye_color": "blue",
+        "accessories": ["acc_skirt"],
+        "colors": {
+          "skin": [0.96, 0.82, 0.72],
+          "hair": [0.46, 0.26, 0.16],
+          "torso": [0.95, 0.94, 0.96],
+          "sleeve": [0.88, 0.42, 0.58],
+          "pants": [0.16, 0.18, 0.26],
+          "skirt": [0.22, 0.26, 0.48]
+        }
+      }
+    },
+    "shots": [
+      {
+        "id": "S1",
+        "set": "set_town_street",
+        "mood": "day",
+        "duration": 4.0,
+        "characters": [
+          {"id": "hero", "pos": [0, 0, 0], "yaw": 10, "face": "determined", "anim": "idle_breathe", "talking": true},
+          {"id": "friend", "pos": [2.4, 0.2, 0], "yaw": -18, "face": "smile", "anim": "wave"}
+        ],
+        "props": [
+          {"asset": "env_house_small", "pos": [-10, 8, 0]},
+          {"asset": "env_tree_oak", "pos": [10, 6, 0]},
+          {"asset": "env_streetlamp", "pos": [6, 2, 0]}
+        ],
+        "cam_start": {"pos": [0, -10.0, 4.2], "look": [0, 0, 3.4], "lens": 45, "fstop": 2.4},
+        "cam_move": "push_in"
+      }
+    ]
+  }
+}

@@ -1,0 +1,468 @@
+{
+  "version": "1.0.0",
+  "description": "Authoritative machine-readable registry of shared In This Town Blender/Studio asset packs, character archetypes, animations, camera presets, audio presets, and delivery contracts.",
+  "conventions": {
+    "units": "meters",
+    "up_axis": "Z",
+    "asset_origin": "ground_center_z0",
+    "colors": "sRGB floats 0..1 (converted to linear via c**2.2 in Blender shaders)",
+    "face_texture_size": [1024, 1024],
+    "fps_default": 30,
+    "aspect_default": "9:16",
+    "resolutions": {
+      "9:16": [1080, 1920],
+      "16:9": [1920, 1080]
+    },
+    "safe_zone": {
+      "x": [120, 888],
+      "y": [288, 1248],
+      "caption_center_x": 504,
+      "caption_center_y": 1140,
+      "caption_max_width": 820
+    },
+    "delivery": {
+      "lufs": -14.0,
+      "lufs_tolerance": 0.5,
+      "true_peak_dbtp_max": -1.0,
+      "lra_max": 4.0,
+      "video_codec": "h264",
+      "pix_fmt": "yuv420p",
+      "range": "tv",
+      "audio_codec": "aac",
+      "audio_sample_rate": 48000
+    }
+  },
+  "packs": {
+    "rigs": {
+      "file": "assets/blender/rigs.blend",
+      "collections": ["BouxR6", "HairLibrary", "AccessoryLibrary"],
+      "rig": "BouxR6_Rig",
+      "armature": "BouxR6_Armature",
+      "bones": ["Root", "Torso", "Head", "Arm.L", "Arm.R", "Leg.L", "Leg.R"]
+    },
+    "world": {
+      "file": "assets/blender/world.blend",
+      "collections": ["NatureLibrary", "BuildingLibrary", "PropLibrary"]
+    },
+    "vfx": {
+      "file": "assets/blender/vfx.blend",
+      "collections": ["VFXLibrary"]
+    },
+    "sets": {
+      "file": "assets/blender/sets.blend",
+      "collections": [
+        "set_arena",
+        "set_great_hall",
+        "set_infirmary",
+        "set_town_street",
+        "set_grass_stage",
+        "set_living_room",
+        "set_classroom"
+      ]
+    }
+  },
+  "archetypes": {
+    "guy": {
+      "scale": [1.0, 1.0, 1.0],
+      "head_scale": 1.0,
+      "hair": "hair_spiky",
+      "eye_color": "dark",
+      "accessories": [],
+      "colors": {
+        "skin": [0.94, 0.79, 0.67],
+        "hair": [0.22, 0.16, 0.12],
+        "torso": [0.14, 0.16, 0.22],
+        "sleeve": [0.26, 0.44, 0.76],
+        "pants": [0.14, 0.15, 0.20]
+      }
+    },
+    "girl": {
+      "scale": [0.93, 0.93, 0.96],
+      "head_scale": 1.03,
+      "hair": "hair_long_wave",
+      "eye_color": "blue",
+      "accessories": ["acc_skirt"],
+      "colors": {
+        "skin": [0.96, 0.82, 0.72],
+        "hair": [0.46, 0.26, 0.16],
+        "torso": [0.95, 0.94, 0.96],
+        "sleeve": [0.88, 0.42, 0.58],
+        "pants": [0.16, 0.18, 0.26],
+        "skirt": [0.22, 0.26, 0.48]
+      }
+    },
+    "dad": {
+      "scale": [1.10, 1.08, 1.08],
+      "head_scale": 0.96,
+      "hair": "hair_slick",
+      "eye_color": "dark",
+      "accessories": ["acc_tie", "acc_mustache"],
+      "colors": {
+        "skin": [0.91, 0.75, 0.62],
+        "hair": [0.20, 0.15, 0.12],
+        "torso": [0.92, 0.94, 0.96],
+        "sleeve": [0.20, 0.26, 0.36],
+        "pants": [0.16, 0.18, 0.24]
+      }
+    },
+    "mom": {
+      "scale": [0.96, 0.96, 1.02],
+      "head_scale": 1.0,
+      "hair": "hair_bun",
+      "eye_color": "green",
+      "accessories": ["acc_skirt"],
+      "colors": {
+        "skin": [0.95, 0.80, 0.69],
+        "hair": [0.36, 0.20, 0.12],
+        "torso": [0.96, 0.92, 0.86],
+        "sleeve": [0.26, 0.58, 0.52],
+        "pants": [0.18, 0.22, 0.28],
+        "skirt": [0.18, 0.42, 0.40]
+      }
+    },
+    "grandpa": {
+      "scale": [0.96, 0.96, 0.94],
+      "head_scale": 1.02,
+      "hair": "hair_slick",
+      "eye_color": "dark",
+      "accessories": ["acc_glasses", "acc_beard", "acc_cane"],
+      "colors": {
+        "skin": [0.92, 0.78, 0.68],
+        "hair": [0.82, 0.83, 0.86],
+        "torso": [0.48, 0.36, 0.26],
+        "sleeve": [0.44, 0.32, 0.22],
+        "pants": [0.24, 0.22, 0.20]
+      }
+    },
+    "grandma": {
+      "scale": [0.92, 0.92, 0.90],
+      "head_scale": 1.03,
+      "hair": "hair_bun",
+      "eye_color": "dark",
+      "accessories": ["acc_glasses", "acc_skirt"],
+      "colors": {
+        "skin": [0.94, 0.80, 0.70],
+        "hair": [0.85, 0.86, 0.89],
+        "torso": [0.86, 0.76, 0.88],
+        "sleeve": [0.64, 0.44, 0.72],
+        "pants": [0.26, 0.22, 0.32],
+        "skirt": [0.44, 0.30, 0.52]
+      }
+    },
+    "kid": {
+      "scale": [0.74, 0.74, 0.72],
+      "head_scale": 1.16,
+      "hair": "hair_swept",
+      "eye_color": "gold",
+      "accessories": ["acc_cap", "acc_backpack"],
+      "colors": {
+        "skin": [0.95, 0.80, 0.68],
+        "hair": [0.28, 0.18, 0.10],
+        "torso": [0.96, 0.74, 0.20],
+        "sleeve": [0.22, 0.56, 0.86],
+        "pants": [0.18, 0.24, 0.42],
+        "cap": [0.86, 0.24, 0.20]
+      }
+    },
+    "baby": {
+      "scale": [0.48, 0.48, 0.44],
+      "head_scale": 1.40,
+      "hair": "hair_swept",
+      "eye_color": "blue",
+      "accessories": ["acc_pacifier"],
+      "hide_lapels": true,
+      "colors": {
+        "skin": [0.97, 0.84, 0.75],
+        "hair": [0.58, 0.40, 0.22],
+        "torso": [0.56, 0.84, 0.98],
+        "sleeve": [0.56, 0.84, 0.98],
+        "pants": [0.56, 0.84, 0.98]
+      }
+    }
+  },
+  "hairs": [
+    "hair_spiky",
+    "hair_swept",
+    "hair_long_wave",
+    "hair_bob",
+    "hair_ponytail",
+    "hair_messy",
+    "hair_slick",
+    "hair_bun"
+  ],
+  "accessories": {
+    "acc_glasses": {"bone": "Head", "anchor": [0, 0, 4.62]},
+    "acc_mustache": {"bone": "Head", "anchor": [0, 0, 4.62]},
+    "acc_beard": {"bone": "Head", "anchor": [0, 0, 4.62]},
+    "acc_cap": {"bone": "Head", "anchor": [0, 0, 4.62]},
+    "acc_crown": {"bone": "Head", "anchor": [0, 0, 4.62]},
+    "acc_pacifier": {"bone": "Head", "anchor": [0, 0, 4.62]},
+    "acc_tie": {"bone": "Torso", "anchor": [0, 0, 3.00]},
+    "acc_backpack": {"bone": "Torso", "anchor": [0, 0, 3.00]},
+    "acc_skirt": {"bone": "Root", "anchor": [0, 0, 2.00]},
+    "acc_cane": {"bone": "Arm.R", "anchor": [-1.49, 0, 2.00]}
+  },
+  "world_props": [
+    "env_tree_oak",
+    "env_tree_pine",
+    "env_bush",
+    "env_rock_cluster",
+    "env_flower_patch",
+    "env_cloud",
+    "env_house_small",
+    "env_house_two_story",
+    "env_shopfront",
+    "env_streetlamp",
+    "env_bench",
+    "env_fence",
+    "env_car",
+    "env_table",
+    "env_sofa",
+    "env_chair",
+    "env_desk_pc",
+    "env_tv_stand",
+    "env_mailbox",
+    "env_trashcan",
+    "env_dog"
+  ],
+  "vfx": [
+    "vfx_fireball",
+    "vfx_heal_ring",
+    "vfx_lightning",
+    "vfx_smoke_puff"
+  ],
+  "props": [
+    "prop_statue",
+    "prop_sword",
+    "prop_bed",
+    "prop_sign"
+  ],
+  "sets": [
+    "set_arena",
+    "set_great_hall",
+    "set_infirmary",
+    "set_town_street",
+    "set_grass_stage",
+    "set_living_room",
+    "set_classroom"
+  ],
+  "faces": {
+    "dir": "assets/blender/faces",
+    "colors": ["dark", "red", "blue", "green", "gold"],
+    "expressions": [
+      "neutral",
+      "determined",
+      "smile",
+      "smirk",
+      "grin",
+      "angry",
+      "shout",
+      "shocked",
+      "worried",
+      "sad",
+      "cry",
+      "wince",
+      "blink",
+      "talk_a",
+      "talk_b"
+    ],
+    "bandage_colors": ["dark"],
+    "count": 90,
+    "pattern": "{color}_{expr}.png | {color}_{expr}_bandage.png"
+  },
+  "overlays": {
+    "generators": [
+      "speedlines_radial",
+      "speedlines_horiz",
+      "charge_bar",
+      "hit_counter",
+      "ranking_card"
+    ],
+    "previews": [
+      "assets/blender/overlays_preview/speedlines_radial.png",
+      "assets/blender/overlays_preview/charge_bar.png",
+      "assets/blender/overlays_preview/hit_counter.png",
+      "assets/blender/overlays_preview/ranking_card.png"
+    ]
+  },
+  "animations": {
+    "loop": {
+      "idle_breathe": 48,
+      "walk": 24,
+      "run": 16,
+      "sneak": 36,
+      "talk": 30,
+      "talk_excited": 20,
+      "argue": 18,
+      "wave": 18,
+      "laugh": 14,
+      "cry": 22,
+      "nod": 20,
+      "shake_head": 20,
+      "sit_idle": 48
+    },
+    "oneshot": [
+      "jump_joy",
+      "shock_jump",
+      "punch",
+      "knockback",
+      "point_dramatic",
+      "power_up",
+      "bow"
+    ],
+    "all": [
+      "argue",
+      "bow",
+      "cry",
+      "idle_breathe",
+      "jump_joy",
+      "knockback",
+      "laugh",
+      "nod",
+      "point_dramatic",
+      "power_up",
+      "punch",
+      "run",
+      "shake_head",
+      "shock_jump",
+      "sit_idle",
+      "sneak",
+      "talk",
+      "talk_excited",
+      "walk",
+      "wave"
+    ]
+  },
+  "poses": [
+    "relaxed",
+    "idle",
+    "hero_stand",
+    "walk_a",
+    "walk_b",
+    "run_a",
+    "run_b",
+    "punch",
+    "recoil",
+    "kneel",
+    "point",
+    "shock",
+    "crossed"
+  ],
+  "camera_moves": [
+    "static",
+    "push_in",
+    "pull_out",
+    "pan_left",
+    "pan_right",
+    "orbit_subtle",
+    "impact_shake",
+    "handheld"
+  ],
+  "moods": ["day", "sunset", "night", "indoor"],
+  "voice_presets": {
+    "narrator": {
+      "voice": "am_adam",
+      "lang": "en-us",
+      "speed": 1.05,
+      "tape": 1.30,
+      "centroid_rise_min": 1.15,
+      "role": "Narrator"
+    },
+    "hero": {
+      "voice": "am_puck",
+      "lang": "en-us",
+      "speed": 1.0,
+      "tape": 1.20,
+      "centroid_rise_min": 1.10,
+      "role": "Hero"
+    },
+    "friend": {
+      "voice": "af_nicole",
+      "lang": "en-us",
+      "speed": 1.0,
+      "tape": 1.25,
+      "centroid_rise_min": 1.12,
+      "role": "Friend"
+    },
+    "authority": {
+      "voice": "bm_george",
+      "lang": "en-gb",
+      "speed": 0.98,
+      "tape": 1.10,
+      "centroid_rise_min": 1.03,
+      "role": "Authority"
+    },
+    "elder": {
+      "voice": "am_michael",
+      "lang": "en-us",
+      "speed": 0.98,
+      "tape": 1.05,
+      "centroid_rise_min": 1.03,
+      "role": "Elder"
+    }
+  },
+  "sfx": [
+    "boom",
+    "scratch",
+    "ching",
+    "drop",
+    "sniff",
+    "squeak",
+    "puppy",
+    "oof_rev",
+    "dial",
+    "siren",
+    "shatter",
+    "rip",
+    "gasp"
+  ],
+  "beds": [
+    "bed_numbers",
+    "bed_piano_soft",
+    "bed_ukulele",
+    "bed_violin",
+    "bed_drone",
+    "bed_organ",
+    "bed_club",
+    "bed_riser",
+    "bed_jingle"
+  ],
+  "color_keys": [
+    "skin",
+    "hair",
+    "torso",
+    "sleeve",
+    "pants",
+    "skirt",
+    "cap",
+    "glow_cuff"
+  ],
+  "sfx_cue_types": ["word", "scene", "scene_end", "local"],
+  "line_contract": {
+    "text_dir": "audio/lines_txt",
+    "voice_dir": "audio/lines",
+    "slug_pattern": "^[a-z0-9_]+$",
+    "cast_matching": "longest cast-key prefix of slug"
+  },
+  "legacy_studio": {
+    "http_faces": ["faces/"],
+    "faces_count": 28,
+    "expressions": [
+      "neutral",
+      "smile",
+      "grin",
+      "laugh",
+      "cry",
+      "sad",
+      "worried",
+      "angry",
+      "shocked",
+      "smirk",
+      "blink",
+      "talk_a",
+      "talk_b",
+      "talk_c"
+    ],
+    "luau_lib": "tools/luau/boux_lib.lua"
+  }
+}

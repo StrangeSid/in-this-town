@@ -1,0 +1,520 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://in-this-town.local/schemas/episode.schema.json",
+  "title": "In This Town Episode Manifest",
+  "description": "Canonical schema for <episode>/episode.json consumed by the In This Town pipeline tools and Blender renderer.",
+  "type": "object",
+  "required": ["slug", "fps"],
+  "additionalProperties": true,
+  "properties": {
+    "slug": {
+      "type": "string",
+      "pattern": "^[a-z0-9][a-z0-9-]*$",
+      "description": "Episode folder/identifier slug (e.g. 01-mini-tear-tax)."
+    },
+    "title": {
+      "type": "string",
+      "description": "Human-readable episode title."
+    },
+    "output_name": {
+      "type": "string",
+      "description": "Final MP4 filename under renders/ (defaults to final.mp4 in tools)."
+    },
+    "fps": {
+      "type": "integer",
+      "minimum": 1,
+      "description": "Frame rate for planning and rendering (default 30)."
+    },
+    "cast": {
+      "type": "object",
+      "description": "Voice casting map. Keys are line-slug prefixes; gen_voice.py matches the longest cast-key prefix of each line slug.",
+      "patternProperties": {
+        "^[a-z0-9_]+$": {
+          "type": "object",
+          "required": ["voice"],
+          "additionalProperties": true,
+          "properties": {
+            "voice": {
+              "type": "string",
+              "description": "Kokoro voice ID (e.g. am_adam, am_puck, af_nicole, bm_george, am_michael)."
+            },
+            "lang": {
+              "type": "string",
+              "default": "en-us",
+              "description": "Kokoro language code (en-us or en-gb)."
+            },
+            "speed": {
+              "type": "number",
+              "exclusiveMinimum": 0,
+              "default": 1.0,
+              "description": "Base Kokoro speaking speed before tape resampling."
+            },
+            "tape": {
+              "type": "number",
+              "exclusiveMinimum": 0,
+              "default": 1.3,
+              "description": "FFmpeg asetrate tape-speed factor (1.30 narrator, 1.20 hero, 1.25 friend, 1.05-1.10 authority/elder)."
+            },
+            "role": {
+              "type": "string",
+              "description": "Display/role label (Narrator, Hero, Friend, Authority, Elder)."
+            }
+          }
+        }
+      },
+      "additionalProperties": false
+    },
+    "lines": {
+      "type": "array",
+      "description": "Declared episode lines. Text is exported to audio/lines_txt/<slug>.txt for TTS and alignment.",
+      "items": {
+        "type": "object",
+        "required": ["slug", "text"],
+        "additionalProperties": true,
+        "properties": {
+          "slug": {
+            "type": "string",
+            "pattern": "^[a-z0-9_]+$",
+            "description": "Unique line slug beginning with a cast key prefix (e.g. narrator_01_hook, hero_03_line)."
+          },
+          "speaker": {
+            "type": "string",
+            "description": "Speaker key (normally one of the cast keys)."
+          },
+          "text": {
+            "type": "string",
+            "description": "Exact spoken text (punctuation controls Kokoro pauses)."
+          },
+          "pause_after": {
+            "type": "number",
+            "minimum": 0,
+            "description": "Optional intended pause after the line in seconds (0.15-0.35 normal, 0.45-0.60 before twist/cut)."
+          }
+        }
+      }
+    },
+    "scenes": {
+      "type": "array",
+      "description": "Ordered scenes; each references a place key and the line slugs spoken in it.",
+      "items": {
+        "type": "object",
+        "required": ["id", "place", "lines"],
+        "additionalProperties": true,
+        "properties": {
+          "id": {
+            "type": "string",
+            "description": "Scene ID (e.g. S1, S2, S12)."
+          },
+          "place": {
+            "type": "string",
+            "description": "Place key matching an entry in places (Studio backend) or used as a grouping label."
+          },
+          "lines": {
+            "type": "array",
+            "items": {"type": "string"},
+            "description": "Ordered line slugs spoken in this scene."
+          }
+        }
+      }
+    },
+    "places": {
+      "type": "object",
+      "description": "Roblox Studio (secondary backend) place builders and still shot definitions.",
+      "additionalProperties": {
+        "type": "object",
+        "required": ["file", "shots"],
+        "additionalProperties": true,
+        "properties": {
+          "file": {
+            "type": "string",
+            "description": "Path to Luau place module (relative to episode work dir first, then repo root)."
+          },
+          "shots": {
+            "type": "array",
+            "description": "Still shot tuples: [label, t_seconds, [cam_x, cam_y, cam_z], [look_x, look_y, look_z], fov].",
+            "items": {
+              "type": "array",
+              "minItems": 5,
+              "maxItems": 5,
+              "prefixItems": [
+                {"type": "string"},
+                {"type": "number"},
+                {
+                  "type": "array",
+                  "items": {"type": "number"},
+                  "minItems": 3,
+                  "maxItems": 3
+                },
+                {
+                  "type": "array",
+                  "items": {"type": "number"},
+                  "minItems": 3,
+                  "maxItems": 3
+                },
+                {"type": "number"}
+              ],
+              "items": true
+            }
+          }
+        }
+      }
+    },
+    "cams": {
+      "type": "object",
+      "description": "Studio camera stations per scene: key = scene ID, value = array of [u, [x,y,z], [x,y,z], fov].",
+      "additionalProperties": {
+        "type": "array",
+        "items": {
+          "type": "array",
+          "minItems": 4,
+          "maxItems": 4,
+          "prefixItems": [
+            {"type": "number", "minimum": 0, "maximum": 1},
+            {
+              "type": "array",
+              "items": {"type": "number"},
+              "minItems": 3,
+              "maxItems": 3
+            },
+            {
+              "type": "array",
+              "items": {"type": "number"},
+              "minItems": 3,
+              "maxItems": 3
+            },
+            {"type": "number"}
+          ],
+          "items": true
+        }
+      }
+    },
+    "fill_scenes": {
+      "type": "array",
+      "description": "Studio scene IDs that receive an extra hidden point-light fill during render.py.",
+      "items": {"type": "string"}
+    },
+    "beds": {
+      "type": "array",
+      "description": "Music bed cues by scene. Files live in audio/beds/<file>.",
+      "items": {
+        "type": "object",
+        "required": ["scene", "file", "gain_db"],
+        "additionalProperties": true,
+        "properties": {
+          "scene": {"type": "string", "description": "Scene ID the bed is applied to."},
+          "file": {"type": "string", "description": "Bed WAV filename under audio/beds/ (e.g. bed_numbers.wav)."},
+          "gain_db": {"type": "number", "description": "Gain in dB applied to the bed (e.g. -14)."},
+          "max_dur": {
+            "type": ["number", "null"],
+            "minimum": 0,
+            "description": "Optional max duration in seconds; null for unbounded."
+          }
+        }
+      }
+    },
+    "sfx_cues": {
+      "type": "array",
+      "description": "SFX placements resolved against the output timeline in assemble.py.",
+      "items": {
+        "type": "object",
+        "required": ["type", "file", "gain_db"],
+        "additionalProperties": true,
+        "properties": {
+          "type": {
+            "type": "string",
+            "enum": ["word", "scene", "scene_end", "local"],
+            "description": "Timing mode: word (word onset), scene (scene start), scene_end (end of scene), local (place-local time)."
+          },
+          "file": {"type": "string", "description": "SFX WAV filename under audio/sfx/ (e.g. boom.wav)."},
+          "gain_db": {"type": "number", "description": "Gain in dB applied to the cue."},
+          "slug": {"type": "string", "description": "Line slug (required for type=word)."},
+          "word": {"type": "string", "description": "Target word for type=word matching."},
+          "occ": {"type": "integer", "minimum": 0, "default": 0, "description": "Occurrence index for type=word."},
+          "offset": {"type": "number", "default": 0.0, "description": "Offset in seconds for word/scene/scene_end types."},
+          "scene": {"type": "string", "description": "Scene ID (required for scene, scene_end, and local types)."},
+          "local_t": {"type": "number", "description": "Place-local timestamp in seconds for type=local."}
+        }
+      }
+    },
+    "stress_words": {
+      "type": "array",
+      "items": {"type": "string"},
+      "description": "Words highlighted yellow in captions (case-insensitive uppercase match)."
+    },
+    "names": {
+      "type": "array",
+      "items": {"type": "string"},
+      "description": "Character/place names highlighted yellow in captions."
+    },
+    "end_card": {
+      "type": ["object", "null"],
+      "description": "Optional end-card overlay or null.",
+      "required": ["text", "duration"],
+      "additionalProperties": true,
+      "properties": {
+        "text": {"type": "string", "description": "End-card text (clamped to caption safe width)."},
+        "duration": {"type": "number", "minimum": 0, "description": "End-card display duration in seconds."}
+      }
+    },
+    "threejs_seg2scene": {
+      "type": "object",
+      "description": "Mapping from plan scene IDs to Three.js scene IDs for tools/gen_3js_audio.py.",
+      "additionalProperties": {"type": "string"}
+    },
+    "blender": {
+      "type": "object",
+      "description": "Blender EEVEE primary backend configuration.",
+      "additionalProperties": true,
+      "properties": {
+        "aspect": {
+          "type": "string",
+          "enum": ["9:16", "16:9"],
+          "default": "9:16",
+          "description": "Output aspect ratio (9:16 = 1080x1920, 16:9 = 1920x1080)."
+        },
+        "characters": {
+          "type": "object",
+          "description": "Reusable character definitions keyed by character ID; referenced by shots[].characters[].id.",
+          "additionalProperties": {
+            "type": "object",
+            "additionalProperties": true,
+            "properties": {
+              "archetype": {
+                "type": "string",
+                "enum": ["guy", "girl", "dad", "mom", "grandpa", "grandma", "kid", "baby"],
+                "description": "Built-in archetype providing base scale, hair, eye color, accessories, and palette."
+              },
+              "scale": {
+                "type": "array",
+                "items": {"type": "number", "exclusiveMinimum": 0},
+                "minItems": 3,
+                "maxItems": 3,
+                "description": "Armature scale [x, y, z]."
+              },
+              "head_scale": {
+                "type": "number",
+                "exclusiveMinimum": 0,
+                "description": "Uniform Head pose-bone scale multiplier (e.g. 1.16 kid, 1.40 baby)."
+              },
+              "hair": {
+                "type": "string",
+                "description": "Built-in hair name (hair_spiky, hair_swept, hair_long_wave, hair_bob, hair_ponytail, hair_messy, hair_slick, hair_bun) or drop-in file under assets/blender/hair/."
+              },
+              "eye_color": {
+                "type": "string",
+                "enum": ["dark", "red", "blue", "green", "gold"],
+                "description": "Face texture iris palette."
+              },
+              "bandage": {
+                "type": "boolean",
+                "default": false,
+                "description": "Use *_bandage face variant (available for dark eyes)."
+              },
+              "accessories": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "enum": [
+                    "acc_glasses",
+                    "acc_mustache",
+                    "acc_beard",
+                    "acc_cap",
+                    "acc_crown",
+                    "acc_pacifier",
+                    "acc_tie",
+                    "acc_backpack",
+                    "acc_skirt",
+                    "acc_cane"
+                  ]
+                },
+                "description": "Snap-on accessories from rigs.blend."
+              },
+              "hide_lapels": {
+                "type": "boolean",
+                "default": false,
+                "description": "Hide torso lapel meshes (used by baby)."
+              },
+              "colors": {
+                "type": "object",
+                "description": "sRGB float triplets 0..1 per color key (converted to linear via c**2.2 in Blender).",
+                "additionalProperties": true,
+                "properties": {
+                  "skin": {"$ref": "#/$defs/rgb"},
+                  "hair": {"$ref": "#/$defs/rgb"},
+                  "torso": {"$ref": "#/$defs/rgb"},
+                  "sleeve": {"$ref": "#/$defs/rgb"},
+                  "pants": {"$ref": "#/$defs/rgb"},
+                  "skirt": {"$ref": "#/$defs/rgb"},
+                  "cap": {"$ref": "#/$defs/rgb"},
+                  "glow_cuff": {"$ref": "#/$defs/rgb"}
+                }
+              }
+            }
+          }
+        },
+        "shots": {
+          "type": "array",
+          "description": "Ordered Blender shots. If plan.json exists, shot IDs matching scene IDs use plan frame timings; otherwise duration is used.",
+          "items": {
+            "type": "object",
+            "required": ["id"],
+            "additionalProperties": true,
+            "properties": {
+              "id": {
+                "type": "string",
+                "description": "Shot ID; match plan scene ID (e.g. S1) to inherit voice-clock frames, or a unique label with duration."
+              },
+              "set": {
+                "type": "string",
+                "default": "set_town_street",
+                "description": "Set collection in sets.blend (set_arena, set_great_hall, set_infirmary, set_town_street, set_grass_stage, set_living_room, set_classroom)."
+              },
+              "mood": {
+                "type": "string",
+                "enum": ["day", "sunset", "night", "indoor"],
+                "default": "day",
+                "description": "World and lighting mood."
+              },
+              "duration": {
+                "type": "number",
+                "minimum": 0,
+                "description": "Shot duration in seconds when not driven by plan.json scene timing."
+              },
+              "props": {
+                "type": "array",
+                "description": "World (env_*) or VFX-pack (prop_*) objects placed in the shot.",
+                "items": {
+                  "type": "object",
+                  "required": ["asset"],
+                  "additionalProperties": true,
+                  "properties": {
+                    "asset": {"type": "string", "description": "Asset object name (env_* from world.blend, prop_* from vfx.blend)."},
+                    "pos": {"$ref": "#/$defs/vec3"},
+                    "yaw": {"type": "number", "description": "Rotation about Z in degrees."},
+                    "scale": {
+                      "oneOf": [
+                        {"type": "number", "exclusiveMinimum": 0},
+                        {
+                          "type": "array",
+                          "items": {"type": "number", "exclusiveMinimum": 0},
+                          "minItems": 3,
+                          "maxItems": 3
+                        }
+                      ],
+                      "description": "Uniform number or [x, y, z] scale."
+                    },
+                    "color": {"$ref": "#/$defs/rgb"}
+                  }
+                }
+              },
+              "vfx": {
+                "type": "array",
+                "description": "VFX objects from vfx.blend (vfx_fireball, vfx_heal_ring, vfx_lightning, vfx_smoke_puff).",
+                "items": {
+                  "type": "object",
+                  "required": ["asset"],
+                  "additionalProperties": true,
+                  "properties": {
+                    "asset": {"type": "string"},
+                    "pos": {"$ref": "#/$defs/vec3"},
+                    "scale": {
+                      "oneOf": [
+                        {"type": "number", "exclusiveMinimum": 0},
+                        {
+                          "type": "array",
+                          "items": {"type": "number", "exclusiveMinimum": 0},
+                          "minItems": 3,
+                          "maxItems": 3
+                        }
+                      ]
+                    }
+                  }
+                }
+              },
+              "characters": {
+                "type": "array",
+                "description": "Characters staged in the shot.",
+                "items": {
+                  "type": "object",
+                  "required": ["id"],
+                  "additionalProperties": true,
+                  "properties": {
+                    "id": {"type": "string", "description": "Character ID matching blender.characters (or archetype override)."},
+                    "archetype": {
+                      "type": "string",
+                      "enum": ["guy", "girl", "dad", "mom", "grandpa", "grandma", "kid", "baby"],
+                      "description": "Optional per-shot archetype override."
+                    },
+                    "pos": {"$ref": "#/$defs/vec3"},
+                    "pos_end": {"$ref": "#/$defs/vec3"},
+                    "yaw": {"type": "number", "description": "Starting yaw about Z in degrees."},
+                    "yaw_end": {"type": "number", "description": "Ending yaw about Z in degrees."},
+                    "face": {
+                      "type": "string",
+                      "description": "Base expression (neutral, determined, smile, smirk, grin, angry, shout, shocked, worried, sad, cry, wince, blink, talk_a, talk_b)."
+                    },
+                    "anim": {
+                      "type": "string",
+                      "description": "Standardized animation clip name (20 clips); takes precedence over static pose."
+                    },
+                    "anim_speed": {"type": "number", "exclusiveMinimum": 0, "default": 1.0},
+                    "pose": {"type": "string", "description": "Static pose preset when anim is absent/invalid."},
+                    "pose_end": {"type": "string", "description": "Optional end pose preset for pose-to-pose interpolation."},
+                    "talking": {"type": "boolean", "description": "Enable lip-sync mouth flaps (default true for talk/talk_excited/argue anims)."},
+                    "auto_blink": {"type": "boolean", "description": "Enable automatic blinking on multi-frame renders (default true unless --stills-only)."}
+                  }
+                }
+              },
+              "cam_start": {"$ref": "#/$defs/camera"},
+              "cam_end": {
+                "$ref": "#/$defs/camera",
+                "description": "Explicit end camera; when present, overrides cam_move."
+              },
+              "cam_move": {
+                "type": "string",
+                "enum": [
+                  "static",
+                  "push_in",
+                  "pull_out",
+                  "pan_left",
+                  "pan_right",
+                  "orbit_subtle",
+                  "impact_shake",
+                  "handheld"
+                ],
+                "description": "Declarative camera preset applied from cam_start when cam_end is absent."
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "$defs": {
+    "vec3": {
+      "type": "array",
+      "items": {"type": "number"},
+      "minItems": 3,
+      "maxItems": 3,
+      "description": "[x, y, z] in meters, Z-up."
+    },
+    "rgb": {
+      "type": "array",
+      "items": {"type": "number", "minimum": 0, "maximum": 1},
+      "minItems": 3,
+      "maxItems": 3,
+      "description": "sRGB [r, g, b] floats 0..1."
+    },
+    "camera": {
+      "type": "object",
+      "required": ["pos", "look"],
+      "additionalProperties": true,
+      "properties": {
+        "pos": {"$ref": "#/$defs/vec3", "description": "Camera position [x, y, z]."},
+        "look": {"$ref": "#/$defs/vec3", "description": "Look-at target [x, y, z]."},
+        "lens": {"type": "number", "exclusiveMinimum": 0, "default": 45, "description": "Focal length in mm."},
+        "fstop": {"type": "number", "minimum": 0, "default": 2.4, "description": "Depth-of-field f-stop; 0 disables DoF."}
+      }
+    }
+  }
+}
