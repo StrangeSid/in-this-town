@@ -139,6 +139,31 @@ def collect_diagnostics(episode_arg, catalog_path=None, repo_root=None):
             if not (root / rel).exists():
                 add("ERROR", "assets.overlays", f"missing overlay preview: {rel}")
 
+        faces_v2 = cat.get("faces_v2")
+        if isinstance(faces_v2, dict):
+            layers_rel = str(faces_v2.get("layers_dir") or "assets/blender/faces/layers")
+            layers_dir = root / layers_rel
+            for state in faces_v2.get("brow_states") or []:
+                if not (layers_dir / "base_brows" / f"{state}.png").exists():
+                    add("ERROR", "assets.faces_v2", f"missing brow layer: {layers_rel}/base_brows/{state}.png")
+            eye_colors = faces_v2.get("eye_colors") or (
+                faces.get("colors") if isinstance(faces, dict) else None
+            ) or ["dark", "red", "blue", "green", "gold"]
+            for color in eye_colors:
+                for state in faces_v2.get("eye_states") or []:
+                    if not (layers_dir / "eyes" / f"{color}_{state}.png").exists():
+                        add("ERROR", "assets.faces_v2", f"missing eye layer: {layers_rel}/eyes/{color}_{state}.png")
+            for state in faces_v2.get("mouth_states") or []:
+                if not (layers_dir / "mouth" / f"{state}.png").exists():
+                    add("ERROR", "assets.faces_v2", f"missing mouth layer: {layers_rel}/mouth/{state}.png")
+            for flag in faces_v2.get("fx_flags") or []:
+                if not (layers_dir / "fx" / f"{flag}.png").exists():
+                    add("ERROR", "assets.faces_v2", f"missing fx layer: {layers_rel}/fx/{flag}.png")
+        outfit_dir = root / "assets" / "blender" / "outfits"
+        for outfit in cat.get("outfits") or []:
+            if isinstance(outfit, str) and not (outfit_dir / f"{outfit}.png").exists():
+                add("ERROR", "assets.outfits", f"missing outfit print: assets/blender/outfits/{outfit}.png")
+
     # ------------------------------------------------------------------ episode.json
     ep_file = ep_dir / "episode.json"
     if not ep_dir.is_dir():
@@ -354,6 +379,90 @@ def collect_diagnostics(episode_arg, catalog_path=None, repo_root=None):
                 if s not in referenced:
                     add("WARN", "scenes.unreferenced", f"line '{s}' is not referenced by any scene")
 
+    # ------------------------------------------------------------------ alert_words / overlays (v2)
+    if "alert_words" in data:
+        alert_words = data.get("alert_words")
+        if not isinstance(alert_words, list) or not all(isinstance(w, str) for w in alert_words):
+            add("ERROR", "overlays.alert_words", "'alert_words' must be a list of strings")
+
+    if "overlays" in data:
+        overlays_cfg = data.get("overlays")
+        default_overlay_types = [
+            "charge_bar", "hit_counter", "price_badge", "ranking_card",
+            "chapter_tag", "speedlines_radial", "speedlines_horiz", "impact_flash",
+        ]
+        overlay_types_cat = cat.get("overlay_types") or default_overlay_types
+        if not isinstance(overlays_cfg, list):
+            add("ERROR", "overlays", "'overlays' must be a list")
+        else:
+            hud_types = {"charge_bar", "hit_counter", "price_badge", "ranking_card", "chapter_tag"}
+            hud_intervals = []
+            for oidx, ov in enumerate(overlays_cfg):
+                what = f"overlays[{oidx}]"
+                if not isinstance(ov, dict):
+                    add("ERROR", "overlays.item", f"{what} must be an object")
+                    continue
+                otype = ov.get("type")
+                if not isinstance(otype, str) or not otype.strip():
+                    add("ERROR", "overlays.type", f"{what} requires nonempty string 'type'")
+                    otype = None
+                elif catalog is not None and otype not in overlay_types_cat:
+                    add(
+                        "ERROR",
+                        "overlays.type",
+                        f"{what} unknown overlay type '{otype}' (expected {overlay_types_cat})",
+                    )
+                if "scene" in ov:
+                    osc = ov["scene"]
+                    if not isinstance(osc, str) or not osc:
+                        add("ERROR", "overlays.scene", f"{what} 'scene' must be a nonempty string")
+                    elif scene_ids is not None and osc not in scene_ids:
+                        add("ERROR", "overlays.scene", f"{what} scene '{osc}' does not exist in scenes")
+                for tk in ("t0", "t1", "abs_t0", "abs_t1"):
+                    if tk in ov:
+                        tv = ov[tk]
+                        if not _is_num(tv):
+                            add("ERROR", "overlays.time", f"{what} '{tk}' must be numeric")
+                        elif tv < 0:
+                            add("ERROR", "overlays.time", f"{what} '{tk}' must be >= 0")
+                if _is_num(ov.get("t0")) and _is_num(ov.get("t1")) and ov["t1"] < ov["t0"]:
+                    add("ERROR", "overlays.time", f"{what} 't1' must be >= 't0'")
+                if _is_num(ov.get("abs_t0")) and _is_num(ov.get("abs_t1")) and ov["abs_t1"] < ov["abs_t0"]:
+                    add("ERROR", "overlays.time", f"{what} 'abs_t1' must be >= 'abs_t0'")
+                for fk in ("start_frame", "end_frame"):
+                    if fk in ov and not (_is_int(ov[fk]) and ov[fk] >= 0):
+                        add("ERROR", "overlays.frame", f"{what} '{fk}' must be an integer >= 0")
+                if _is_int(ov.get("start_frame")) and _is_int(ov.get("end_frame")) and ov["end_frame"] < ov["start_frame"]:
+                    add("ERROR", "overlays.frame", f"{what} 'end_frame' must be >= 'start_frame'")
+                if "vs_pair" in ov and not isinstance(ov["vs_pair"], bool):
+                    add("ERROR", "overlays.vs_pair", f"{what} 'vs_pair' must be boolean")
+                if otype in hud_types:
+                    a0 = a1 = None
+                    if _is_int(ov.get("start_frame")) and _is_int(ov.get("end_frame")):
+                        a0, a1 = ov["start_frame"], ov["end_frame"]
+                    elif _is_num(ov.get("abs_t0")) and _is_num(ov.get("abs_t1")):
+                        a0, a1 = ov["abs_t0"], ov["abs_t1"]
+                    elif _is_num(ov.get("t0")) and _is_num(ov.get("t1")):
+                        a0, a1 = ov["t0"], ov["t1"]
+                    if a0 is not None and a1 is not None:
+                        hud_intervals.append(
+                            (oidx, otype, ov.get("scene"), a0, a1, bool(ov.get("vs_pair")))
+                        )
+            for i in range(len(hud_intervals)):
+                oi, ti, si, a0, a1, vsi = hud_intervals[i]
+                for j in range(i + 1, len(hud_intervals)):
+                    oj, tj, sj, b0, b1, vsj = hud_intervals[j]
+                    if isinstance(si, str) and isinstance(sj, str) and si != sj:
+                        continue
+                    if isinstance(a0, int) != isinstance(b0, int):
+                        continue
+                    if max(a0, b0) < min(a1, b1) and not (vsi and vsj):
+                        add(
+                            "WARN",
+                            "overlays.overlap",
+                            f"overlays[{oi}] ({ti}) and overlays[{oj}] ({tj}) have overlapping HUD intervals; set both 'vs_pair': true to allow",
+                        )
+
     plan_path = ep_dir / "plan.json"
     if plan_path.exists():
         try:
@@ -513,12 +622,6 @@ def collect_diagnostics(episode_arg, catalog_path=None, repo_root=None):
             if aspect is not None and catalog is not None:
                 if aspect not in resolutions:
                     add("ERROR", "blender.aspect", f"aspect {aspect!r} not in catalog resolutions {list(resolutions)}")
-                elif aspect == "16:9":
-                    add(
-                        "WARN",
-                        "blender.aspect",
-                        "aspect 16:9: assemble.py currently targets 9:16; see docs/roadmap.md",
-                    )
 
             archetypes = cat.get("archetypes") or {}
             hairs = cat.get("hairs") or []
@@ -527,6 +630,15 @@ def collect_diagnostics(episode_arg, catalog_path=None, repo_root=None):
             faces_cat = cat.get("faces") or {}
             expressions = faces_cat.get("expressions") or []
             face_colors = faces_cat.get("colors") or []
+            faces_v2_cat = cat.get("faces_v2") or {}
+            v2_presets = list(faces_v2_cat.get("presets") or [])
+            v2_legacy = list(faces_v2_cat.get("legacy_presets") or [])
+            allowed_faces = list(expressions)
+            for fname in v2_presets + v2_legacy:
+                if fname not in allowed_faces:
+                    allowed_faces.append(fname)
+            tiers_cat = cat.get("tiers") or ["lead", "support", "crowd"]
+            outfits_cat = cat.get("outfits") or []
             anims_all = (cat.get("animations") or {}).get("all") or []
             poses_cat = cat.get("poses") or []
             sets_cat = cat.get("sets") or []
@@ -620,6 +732,34 @@ def collect_diagnostics(episode_arg, catalog_path=None, repo_root=None):
                         for bk in ("bandage", "hide_lapels"):
                             if bk in cdef and not isinstance(cdef[bk], bool):
                                 add("ERROR", "blender.characters", f"character '{cid}' '{bk}' must be boolean")
+                        if "tier" in cdef:
+                            if not isinstance(cdef["tier"], str) or (catalog is not None and cdef["tier"] not in tiers_cat):
+                                add(
+                                    "ERROR",
+                                    "blender.characters",
+                                    f"character '{cid}' invalid tier {cdef['tier']!r} (expected {tiers_cat})",
+                                )
+                        if "outfit" in cdef:
+                            outfit = cdef["outfit"]
+                            if not isinstance(outfit, str) or not outfit:
+                                add("ERROR", "blender.characters", f"character '{cid}' 'outfit' must be a nonempty string")
+                            elif catalog is not None and outfit not in outfits_cat:
+                                add(
+                                    "ERROR",
+                                    "blender.characters",
+                                    f"character '{cid}' unknown outfit '{outfit}' (expected {outfits_cat})",
+                                )
+                        if "short_sleeve" in cdef and not isinstance(cdef["short_sleeve"], bool):
+                            add("ERROR", "blender.characters", f"character '{cid}' 'short_sleeve' must be boolean")
+                        if "brow_color" in cdef and not _is_rgb(cdef["brow_color"]):
+                            add("ERROR", "blender.characters", f"character '{cid}' 'brow_color' must be [r,g,b] within 0..1")
+                        if "seat_top_z" in cdef and not (_is_num(cdef["seat_top_z"]) and cdef["seat_top_z"] >= 0):
+                            add("ERROR", "blender.characters", f"character '{cid}' 'seat_top_z' must be a number >= 0")
+                        for bk in ("auto_ground", "has_shoes"):
+                            if bk in cdef and not isinstance(cdef[bk], bool):
+                                add("ERROR", "blender.characters", f"character '{cid}' '{bk}' must be boolean")
+                        if "air_lift" in cdef and not _is_num(cdef["air_lift"]):
+                            add("ERROR", "blender.characters", f"character '{cid}' 'air_lift' must be numeric")
 
             shots = blender.get("shots")
             if shots is not None:
@@ -663,6 +803,11 @@ def collect_diagnostics(episode_arg, catalog_path=None, repo_root=None):
                                 )
                         if "duration" in shot and not _is_pos_number(shot["duration"]):
                             add("ERROR", "blender.shots", f"shot '{label}' 'duration' must be a number > 0")
+                        if "seat_top_z" in shot and not (_is_num(shot["seat_top_z"]) and shot["seat_top_z"] >= 0):
+                            add("ERROR", "blender.shots", f"shot '{label}' 'seat_top_z' must be a number >= 0")
+                        for gb in ("auto_ground", "has_shoes"):
+                            if gb in shot and not isinstance(shot[gb], bool):
+                                add("ERROR", "blender.shots", f"shot '{label}' '{gb}' must be boolean")
 
                         def check_common(obj, what):
                             if "pos" in obj and not _is_vec3(obj["pos"]):
@@ -760,12 +905,26 @@ def collect_diagnostics(episode_arg, catalog_path=None, repo_root=None):
                                         if yk in ch and not _is_num(ch[yk]):
                                             add("ERROR", "blender.shots", f"{what} '{yk}' must be numeric")
                                     if "face" in ch and catalog is not None:
-                                        if ch["face"] not in expressions:
+                                        if not isinstance(ch["face"], str) or ch["face"] not in allowed_faces:
                                             add(
                                                 "ERROR",
                                                 "blender.shots",
-                                                f"{what} face '{ch['face']}' not in catalog expressions {expressions}",
+                                                f"{what} face {ch['face']!r} not in catalog expressions/v2 presets {allowed_faces}",
                                             )
+                                    if "voice_slug" in ch:
+                                        vslug = ch["voice_slug"]
+                                        if not isinstance(vslug, str) or not LINE_SLUG_RE.match(vslug):
+                                            add(
+                                                "ERROR",
+                                                "blender.shots",
+                                                f"{what} 'voice_slug' must match {LINE_SLUG_RE.pattern}",
+                                            )
+                                        elif line_set and vslug not in line_set:
+                                            add("ERROR", "blender.shots", f"{what} voice_slug '{vslug}' not in episode lines")
+                                    if "seat_top_z" in ch and not (_is_num(ch["seat_top_z"]) and ch["seat_top_z"] >= 0):
+                                        add("ERROR", "blender.shots", f"{what} 'seat_top_z' must be a number >= 0")
+                                    if "air_lift" in ch and not _is_num(ch["air_lift"]):
+                                        add("ERROR", "blender.shots", f"{what} 'air_lift' must be numeric")
                                     if "anim" in ch and catalog is not None:
                                         if ch["anim"] not in anims_all:
                                             add(
@@ -782,9 +941,85 @@ def collect_diagnostics(episode_arg, catalog_path=None, repo_root=None):
                                                 "blender.shots",
                                                 f"{what} unknown {pk} '{ch[pk]}' (not in catalog poses)",
                                             )
-                                    for bk in ("talking", "auto_blink"):
+                                    for bk in ("talking", "auto_blink", "auto_ground", "has_shoes"):
                                         if bk in ch and not isinstance(ch[bk], bool):
                                             add("ERROR", "blender.shots", f"{what} '{bk}' must be boolean")
+
+                        for ckey in ("choreography", "choreo"):
+                            if ckey not in shot:
+                                continue
+                            clist = shot[ckey]
+                            if not isinstance(clist, list):
+                                add("ERROR", "blender.choreography", f"shot '{label}' '{ckey}' must be a list")
+                                continue
+                            for ci, item in enumerate(clist):
+                                cwhat = f"shot '{label}' {ckey}[{ci}]"
+                                if not isinstance(item, dict):
+                                    add("ERROR", "blender.choreography", f"{cwhat} must be an object")
+                                    continue
+                                mtype = item.get("type")
+                                if not isinstance(mtype, str) or not mtype:
+                                    add("ERROR", "blender.choreography", f"{cwhat} requires nonempty string 'type'")
+                                    mtype = None
+                                elif catalog is not None:
+                                    macros = cat.get("choreography_macros") or [
+                                        "power_charge", "beam_cast", "heal_pulse",
+                                        "impact_double_flash", "price_reveal", "counter_step",
+                                    ]
+                                    if mtype not in macros:
+                                        add(
+                                            "ERROR",
+                                            "blender.choreography",
+                                            f"{cwhat} unknown choreography macro '{mtype}' (expected {macros})",
+                                        )
+                                at = item.get("at_frame")
+                                if not (_is_int(at) and at >= 0):
+                                    add("ERROR", "blender.choreography", f"{cwhat} 'at_frame' must be an integer >= 0")
+                                actor = item.get("actor")
+                                if mtype in ("power_charge", "beam_cast", "heal_pulse", "impact_double_flash"):
+                                    if not isinstance(actor, str) or not actor:
+                                        add(
+                                            "ERROR",
+                                            "blender.choreography",
+                                            f"{cwhat} macro '{mtype}' requires string 'actor'",
+                                        )
+                                    elif char_ids and actor not in char_ids:
+                                        add(
+                                            "ERROR",
+                                            "blender.choreography",
+                                            f"{cwhat} actor '{actor}' not defined in blender.characters",
+                                        )
+                                elif "actor" in item and (not isinstance(actor, str) or not actor):
+                                    add("ERROR", "blender.choreography", f"{cwhat} 'actor' must be a nonempty string")
+                                if "target" in item and not isinstance(item["target"], str):
+                                    add("ERROR", "blender.choreography", f"{cwhat} 'target' must be a string")
+                                if "color" in item:
+                                    cv = item["color"]
+                                    if not ((isinstance(cv, str) and bool(cv)) or _is_rgb(cv)):
+                                        add(
+                                            "ERROR",
+                                            "blender.choreography",
+                                            f"{cwhat} 'color' must be a token string or [r,g,b] within 0..1",
+                                        )
+                                if "values" in item and not isinstance(item["values"], list):
+                                    add("ERROR", "blender.choreography", f"{cwhat} 'values' must be a list")
+                                for sk in ("text", "label"):
+                                    if sk in item and not isinstance(item[sk], str):
+                                        add("ERROR", "blender.choreography", f"{cwhat} '{sk}' must be a string")
+                                if "duration_frames" in item and not (_is_int(item["duration_frames"]) and item["duration_frames"] > 0):
+                                    add(
+                                        "ERROR",
+                                        "blender.choreography",
+                                        f"{cwhat} 'duration_frames' must be a positive integer",
+                                    )
+                                if "step_frames" in item and not (_is_int(item["step_frames"]) and item["step_frames"] > 0):
+                                    add(
+                                        "ERROR",
+                                        "blender.choreography",
+                                        f"{cwhat} 'step_frames' must be a positive integer",
+                                    )
+                                if "vfx_pos" in item and not _is_vec3(item["vfx_pos"]):
+                                    add("ERROR", "blender.choreography", f"{cwhat} 'vfx_pos' must be 3 numbers")
 
                         for cam_key in ("cam_start", "cam_end"):
                             if cam_key not in shot:

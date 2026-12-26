@@ -19,3 +19,5 @@ episodes/*/renders/*.mp4
 .pytest_cache/
 *.swp
 assets/external/packs/
+assets/blender/faces/cache/
+episodes/*/choreo_events/

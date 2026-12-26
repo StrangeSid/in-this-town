@@ -246,6 +246,68 @@
       "items": {"type": "string"},
       "description": "Character/place names highlighted yellow in captions."
     },
+    "alert_words": {
+      "type": "array",
+      "items": {"type": "string"},
+      "description": "Optional word/phrase list highlighted as alert words in captions (case-insensitive uppercase match)."
+    },
+    "overlays": {
+      "type": "array",
+      "description": "Optional WP5 v2 animated 2D overlays composited by assemble.py before captions. Merged with choreo_events/*.json overlay_cues.",
+      "items": {
+        "type": "object",
+        "required": ["type"],
+        "additionalProperties": true,
+        "properties": {
+          "type": {
+            "type": "string",
+            "enum": [
+              "charge_bar",
+              "hit_counter",
+              "price_badge",
+              "ranking_card",
+              "chapter_tag",
+              "speedlines_radial",
+              "speedlines_horiz",
+              "impact_flash"
+            ],
+            "description": "Overlay primitive from catalog.overlay_types."
+          },
+          "scene": {"type": "string", "description": "Optional scene ID for scene-relative cue timing."},
+          "t0": {"type": "number", "minimum": 0, "description": "Scene-relative start time in seconds."},
+          "t1": {"type": "number", "minimum": 0, "description": "Scene-relative end time in seconds."},
+          "abs_t0": {"type": "number", "minimum": 0, "description": "Absolute timeline start time in seconds."},
+          "abs_t1": {"type": "number", "minimum": 0, "description": "Absolute timeline end time in seconds."},
+          "start_frame": {"type": "integer", "minimum": 0, "description": "Explicit timeline start frame."},
+          "end_frame": {"type": "integer", "minimum": 0, "description": "Explicit timeline end frame."},
+          "vs_pair": {
+            "type": "boolean",
+            "default": false,
+            "description": "Allow this HUD interval to overlap another HUD cue as a paired VS/comparison display."
+          },
+          "label": {"type": "string"},
+          "value": {"type": ["string", "number"]},
+          "accent": {"type": "string"},
+          "title": {"type": "string"},
+          "eyebrow": {"type": "string"},
+          "text": {"type": "string"},
+          "values": {"type": "array", "items": {"type": ["number", "string"]}},
+          "rows": {"type": "array", "items": {"type": "object", "additionalProperties": true}},
+          "total": {"type": "integer", "minimum": 1},
+          "active": {"type": "integer", "minimum": 0},
+          "step_frames": {"type": "integer", "minimum": 1},
+          "pop_frames": {"type": "integer", "minimum": 1},
+          "preset": {"type": "string", "enum": ["white_double", "elemental_bloom", "hard_cut_dip"]},
+          "color": {"oneOf": [{"type": "string"}, {"$ref": "#/$defs/rgb"}]},
+          "pos": {
+            "type": "array",
+            "items": {"type": "number"},
+            "minItems": 2,
+            "maxItems": 3
+          }
+        }
+      }
+    },
     "end_card": {
       "type": ["object", "null"],
       "description": "Optional end-card overlay or null.",
@@ -334,6 +396,44 @@
                 "default": false,
                 "description": "Hide torso lapel meshes (used by baby)."
               },
+              "tier": {
+                "type": "string",
+                "enum": ["lead", "support", "crowd"],
+                "default": "lead",
+                "description": "Visual tier (catalog.tiers). crowd uses BouxR6_Crowd simplified rig with muted palette."
+              },
+              "outfit": {
+                "type": "string",
+                "description": "Optional outfit print template name from catalog.outfits (assets/blender/outfits/<outfit>.png)."
+              },
+              "short_sleeve": {
+                "type": "boolean",
+                "default": false,
+                "description": "Swap lower sleeve/cuff material to skin for short-sleeve outfits."
+              },
+              "brow_color": {
+                "$ref": "#/$defs/rgb",
+                "description": "Optional explicit brow tint (defaults to darken(hair, 0.25))."
+              },
+              "seat_top_z": {
+                "type": "number",
+                "minimum": 0,
+                "description": "Optional seat surface height in boux_studs for sit_idle grounding (default 1.25)."
+              },
+              "auto_ground": {
+                "type": "boolean",
+                "default": true,
+                "description": "Ground character root using solve_ground_root_z (disable for explicit air poses)."
+              },
+              "has_shoes": {
+                "type": "boolean",
+                "default": true,
+                "description": "Include shoe toe/sole extents when solving grounded root offset."
+              },
+              "air_lift": {
+                "type": "number",
+                "description": "Optional vertical root lift in boux_studs for airborne poses."
+              },
               "colors": {
                 "type": "object",
                 "description": "sRGB float triplets 0..1 per color key (converted to linear via c**2.2 in Blender).",
@@ -346,7 +446,8 @@
                   "pants": {"$ref": "#/$defs/rgb"},
                   "skirt": {"$ref": "#/$defs/rgb"},
                   "cap": {"$ref": "#/$defs/rgb"},
-                  "glow_cuff": {"$ref": "#/$defs/rgb"}
+                  "glow_cuff": {"$ref": "#/$defs/rgb"},
+                  "shoe": {"$ref": "#/$defs/rgb"}
                 }
               }
             }
@@ -451,7 +552,31 @@
                     "yaw_end": {"type": "number", "description": "Ending yaw about Z in degrees."},
                     "face": {
                       "type": "string",
-                      "description": "Base expression (neutral, determined, smile, smirk, grin, angry, shout, shocked, worried, sad, cry, wince, blink, talk_a, talk_b)."
+                      "description": "Base expression/preset (legacy 15: neutral, determined, smile, smirk, grin, angry, shout, shocked, worried, sad, cry, wince, blink, talk_a, talk_b; v2 presets add ko, power)."
+                    },
+                    "voice_slug": {
+                      "type": "string",
+                      "pattern": "^[a-z0-9_]+$",
+                      "description": "Optional line slug whose decoded voice WAV drives RMS lip-sync."
+                    },
+                    "seat_top_z": {
+                      "type": "number",
+                      "minimum": 0,
+                      "description": "Optional seat surface height in boux_studs for sit_idle grounding."
+                    },
+                    "auto_ground": {
+                      "type": "boolean",
+                      "default": true,
+                      "description": "Ground character root using solve_ground_root_z."
+                    },
+                    "has_shoes": {
+                      "type": "boolean",
+                      "default": true,
+                      "description": "Include shoe extents when solving grounded root offset."
+                    },
+                    "air_lift": {
+                      "type": "number",
+                      "description": "Optional vertical root lift in boux_studs for airborne poses."
                     },
                     "anim": {
                       "type": "string",
@@ -483,6 +608,31 @@
                   "handheld"
                 ],
                 "description": "Declarative camera preset applied from cam_start when cam_end is absent."
+              },
+              "choreography": {
+                "type": "array",
+                "description": "Declarative WP3 superpower choreography macros (canonical key). Macros append face overrides before final face timelines are built.",
+                "items": {"$ref": "#/$defs/choreography_macro"}
+              },
+              "choreo": {
+                "type": "array",
+                "description": "Alias for choreography[] accepted by the validator.",
+                "items": {"$ref": "#/$defs/choreography_macro"}
+              },
+              "seat_top_z": {
+                "type": "number",
+                "minimum": 0,
+                "description": "Shot-level default seat surface height in boux_studs."
+              },
+              "auto_ground": {
+                "type": "boolean",
+                "default": true,
+                "description": "Shot-level default grounding flag."
+              },
+              "has_shoes": {
+                "type": "boolean",
+                "default": true,
+                "description": "Shot-level default shoe-extents flag for grounding."
               }
             }
           }
@@ -514,6 +664,35 @@
         "look": {"$ref": "#/$defs/vec3", "description": "Look-at target [x, y, z]."},
         "lens": {"type": "number", "exclusiveMinimum": 0, "default": 45, "description": "Focal length in mm."},
         "fstop": {"type": "number", "minimum": 0, "default": 2.4, "description": "Depth-of-field f-stop; 0 disables DoF."}
+      }
+    },
+    "choreography_macro": {
+      "type": "object",
+      "required": ["type", "at_frame"],
+      "additionalProperties": true,
+      "properties": {
+        "type": {
+          "type": "string",
+          "enum": [
+            "power_charge",
+            "beam_cast",
+            "heal_pulse",
+            "impact_double_flash",
+            "price_reveal",
+            "counter_step"
+          ],
+          "description": "Choreography macro name from catalog.choreography_macros."
+        },
+        "at_frame": {"type": "integer", "minimum": 0, "description": "Shot-relative frame where the macro starts."},
+        "actor": {"type": "string", "description": "Character ID performing the macro; required for power_charge, beam_cast, heal_pulse, impact_double_flash."},
+        "target": {"type": "string", "description": "Optional target character ID."},
+        "color": {"oneOf": [{"type": "string"}, {"$ref": "#/$defs/rgb"}]},
+        "values": {"type": "array", "items": {"type": "number"}},
+        "text": {"type": "string"},
+        "label": {"type": "string"},
+        "duration_frames": {"type": "integer", "minimum": 1},
+        "vfx_pos": {"$ref": "#/$defs/vec3"},
+        "step_frames": {"type": "integer", "minimum": 1}
       }
     }
   }

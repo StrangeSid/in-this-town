@@ -16,7 +16,7 @@ The visual language is fast, legible, stylised R6 animation: face-first reaction
 1. Start clean scene; append `set` collection from `sets.blend` (default `set_town_street`).
 2. Apply `mood` lighting/world (`day`, `sunset`, `night`, `indoor`), AgX Medium High Contrast view (Filmic fallback), bloom via CPU compositor Glare (Threshold 2.5, Strength 0.35).
 3. Place `props` (`env_*` from `world.blend`, others from `vfx.blend`) at `pos`/`yaw`/`scale`/`color`.
-4. For each character in `shot.characters`: resolve `blender.characters[id]` spec + per-shot overrides, append `BouxR6` collection, apply `scale`, `head_scale`, colors (sRGB → linear `c**2.2`), hair, accessories (bone anchors), optional lapel hide; set face texture `<eye_color>_<expr>.png` (+ `_bandage` variant).
+4. For each character in `shot.characters`: resolve `blender.characters[id]` spec + per-shot overrides, append `BouxR6` (`BouxR6_Crowd` for `tier="crowd"`) collection, apply uniform `scale`, `head_scale`, colors (sRGB → linear via IEC 61966-2-1), hair, accessories (bone anchors), optional `outfit` print, `short_sleeve`, `brow_color`, lapel hide; build layered face v2 timelines (`resolve_preset`, `build_face_timeline_v2`) backed by `face_compositor.get_or_build_face_path`.
 5. Animate: valid `anim` clip (with `anim_speed`) **or** static `pose` → `pose_end` keyframes; optional `pos` → `pos_end` and `yaw` → `yaw_end`.
 6. Build face timeline (`frame_change_pre` handler) for talking and/or auto-blink on multi-frame renders.
 7. Place `vfx` assets from `vfx.blend`.
@@ -161,7 +161,13 @@ Run before approving `--stills-only` previews and again on the final render:
 
 ## 2D motion-graphics overlays
 
-`tools/overlays.py` provides `speedlines_radial()`, `speedlines_horiz()`, `charge_bar(total=8, active=5)`, `hit_counter("3")`, and `ranking_card(title, rows)`. Previews live in `assets/blender/overlays_preview/`. They are deterministic Pillow RGBA generators intended for action punctuation, rule meters, and ranking cards. **Current status:** manual; not yet wired into `assemble.py` ([roadmap.md](roadmap.md)).
+`tools/overlays.py` provides 8 primitives: `charge_bar`, `hit_counter`, `price_badge`, `ranking_card`, `chapter_tag`, `speedlines_radial`, `speedlines_horiz`, `impact_flash`. Previews live in `assets/blender/overlays_preview/` (8 PNGs at `1080×1920`). They are wired into `assemble.py` via `episode.json -> overlays[]` plus `<work>/choreo_events/*.json` cues (merged, composited before captions, 9:16 and 16:9 aware). Overlapping HUD cues warn unless both set `"vs_pair": true`.
+
+## Choreography macros & grounding (v2)
+
+- `blender.shots[].choreography[]` (alias `choreo[]`) accepts 6 macros from `catalog.choreography_macros`: `power_charge`, `beam_cast`, `heal_pulse`, `impact_double_flash`, `price_reveal`, `counter_step`. Each needs `type` + integer `at_frame >= 0`; rig macros require `actor`.
+- `sit_idle` uses `Leg.L/R -90°` with `seat_top_z = 1.25u` → `root_z = -0.26u` (flush on seats; thigh top clears `2.35u` table underside). `shake_head` twists spine/head yaw on local **Y**, never **Z**.
+- Choreography face overrides (`ko`, `power`, `closed_happy`) merge before final face timeline build; `build_face_timeline_v2` preserves the base brow state through blinks and talking. See [`VISUAL_STYLE_GUIDE.md`](VISUAL_STYLE_GUIDE.md).
 
 ## Staging checklist
 
@@ -170,7 +176,8 @@ Run before approving `--stills-only` previews and again on the final render:
 - [ ] `set` and `mood` support the beat; dark outfits have rim/background separation.
 - [ ] `face` matches the line emotion; `talking`/`anim` chosen; `auto_blink` on for full renders.
 - [ ] Camera moves (`cam_move` or `cam_start`+`cam_end`), lens/fstop vary by register.
-- [ ] Character signature look consistent with `blender.characters[id]`; background extras visually quieter than leads (Rule #284).
+- [ ] Character signature look consistent with `blender.characters[id]`; background extras use `tier="crowd"` (`BouxR6_Crowd`) and stay visually quieter than leads (Rule #284).
+- [ ] `sit_idle` characters sit flush on `1.25u` seats (`root_z = -0.26u`); furniture/props match `catalog.scale_table` dimensions.
 - [ ] All 7 gate points pass on stills; signs/captions inside safe box; no clipping.
 - [ ] Shot variety: no angle/location repeated >2 consecutive beats.
 

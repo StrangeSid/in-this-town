@@ -8,22 +8,23 @@ Pre-generated, episode-independent assets for the **Blender EEVEE primary visual
 
 | Pack | File | Collections | Contents |
 |---|---|---|---|
-| Rigs | `assets/blender/rigs.blend` | `BouxR6`, `HairLibrary`, `AccessoryLibrary` | `BouxR6_Rig` (`BouxR6_Armature`), 8 hair meshes, 10 snap-on accessories |
+| Rigs | `assets/blender/rigs.blend` | `BouxR6`, `BouxR6_Crowd`, `HairLibrary`, `AccessoryLibrary` | `BouxR6_Rig` (`BouxR6_Armature`), `BouxR6_Crowd_Rig` (`BouxR6_Crowd_Armature`), 8 hair meshes, 10 snap-on accessories |
 | World | `assets/blender/world.blend` | `NatureLibrary`, `BuildingLibrary`, `PropLibrary` | 21 reusable nature, building, town, vehicle, furniture, and pet props |
-| VFX | `assets/blender/vfx.blend` | `VFXLibrary` | 4 VFX objects + 4 story props |
+| VFX | `assets/blender/vfx.blend` | `VFXLibrary` | 6 VFX objects (`vfx_fireball`, `vfx_heal_ring`, `vfx_lightning`, `vfx_smoke_puff`, `vfx_beam`, `vfx_impact_burst`) + 4 story props |
 | Sets | `assets/blender/sets.blend` | `set_arena`, `set_great_hall`, `set_infirmary`, `set_town_street`, `set_grass_stage`, `set_living_room`, `set_classroom` | 7 modular sets |
-| Anime faces | `assets/blender/faces/` | — | 90 × 1024×1024 RGBA PNGs (`5` eye colors × `15` expressions, plus `dark` bandage variants) |
-| Overlay previews | `assets/blender/overlays_preview/` | — | 4 reference PNGs from `tools/overlays.py` generators |
+| Anime faces | `assets/blender/faces/` | — | 90 legacy 1024×1024 RGBA PNGs + `layers/` (7 brows, 50 eyes, 11 mouths, 6 FX) + `cache/` (gitignored) |
+| Outfits | `assets/blender/outfits/` | — | 8 clothing print PNGs: `tee`, `jacket_open`, `blazer_tie`, `hoodie`, `uniform`, `cardigan`, `onesie`, `hero_emblem` |
+| Overlay previews | `assets/blender/overlays_preview/` | — | 8 preview PNGs (1080×1920) for the 8 overlay primitives |
 | Drop-in hair | `assets/blender/hair/` | — | Empty (`.gitkeep`); optional UGC `.obj` / `.fbx` / `.glb` hair meshes |
 | Legacy Studio faces | `faces/` | — | 28 `m_`/`f_` expression PNGs + 3 `screen_*.png` references |
 
 ## Pack Invariants
 
-- **Units / axes**: meters, Z-up, right-handed Blender space. Characters face `-Y`.
+- **Units / axes**: `boux_studs` (`nominal_meters_per_unit: 0.3435`, `guy` = `5.24u`), Z-up, right-handed Blender space. Characters face `-Y`. Exact target dimensions live in `catalog.json -> scale_table`.
 - **Origin**: top-level world/VFX/set assets are normalized to **ground-center `Z = 0`** (`join_objects(... origin=(0,0,0))`), so placing `pos: [x, y, 0]` grounds them cleanly. `env_cloud` is authored above ground and usually placed at `z ≈ 14–16`.
 - **Asset Browser**: every top-level reusable asset and set collection is marked with `asset_mark()`.
 - **Beveled shapes**: geometry is built from beveled boxes, cones, ico-spheres, and ribbon curves (`add_beveled_box`, `build_hair_mesh`) for a consistent stylized R6 look; no raw sharp cubes in final props.
-- **Color conversion**: manifest colors are **sRGB floats `0..1`**. Blender materials convert to linear with `c ** 2.2` (`srgb_to_lin` in `build_assets.py`, `set_bsdf_color` in `render_blender.py`). Do not pre-linearize values in `episode.json`.
+- **Color conversion**: manifest colors are **sRGB floats `0..1`**. Blender materials convert to linear with exact piecewise **IEC 61966-2-1** (`exact_srgb_to_lin` in `build_assets.py`, matching `render_blender.py`). Do not pre-linearize values in `episode.json`.
 - **Face textures**: flat-lit emission/alpha-blended plane (`Mat_Face`), zero shadows; `{eye_color}_{expr}.png` with `{eye_color}_{expr}_bandage.png` for bandaged variants. Missing color falls back to `dark_{expr}.png`.
 - **Rig**: `BouxR6_Armature` bones are `Root`, `Torso`, `Head`, `Arm.L`, `Arm.R`, `Leg.L`, `Leg.R`; all animations/poses are defined as local Euler degrees on these bones.
 - **No per-episode edits**: episodes reference shared assets by name; episode-specific bespoke geometry belongs in `tools/blender/build_assets.py` only when promoted for reuse.
@@ -35,15 +36,15 @@ Defined in `tools/blender/render_blender.py` `ARCHETYPES`; override any field in
 | Archetype | Scale | Head scale | Hair | Eyes | Accessories | Palette (skin / hair / torso / sleeve / pants[/extra]) |
 |---|---|---|---|---|---|---|
 | `guy` | 1.0, 1.0, 1.0 | 1.0 | `hair_spiky` | `dark` | — | `[0.94,0.79,0.67]` / `[0.22,0.16,0.12]` / `[0.14,0.16,0.22]` / `[0.26,0.44,0.76]` / `[0.14,0.15,0.20]` |
-| `girl` | 0.93, 0.93, 0.96 | 1.03 | `hair_long_wave` | `blue` | `acc_skirt` | `[0.96,0.82,0.72]` / `[0.46,0.26,0.16]` / `[0.95,0.94,0.96]` / `[0.88,0.42,0.58]` / `[0.16,0.18,0.26]` + skirt `[0.22,0.26,0.48]` |
-| `dad` | 1.10, 1.08, 1.08 | 0.96 | `hair_slick` | `dark` | `acc_tie`, `acc_mustache` | `[0.91,0.75,0.62]` / `[0.20,0.15,0.12]` / `[0.92,0.94,0.96]` / `[0.20,0.26,0.36]` / `[0.16,0.18,0.24]` |
-| `mom` | 0.96, 0.96, 1.02 | 1.0 | `hair_bun` | `green` | `acc_skirt` | `[0.95,0.80,0.69]` / `[0.36,0.20,0.12]` / `[0.96,0.92,0.86]` / `[0.26,0.58,0.52]` / `[0.18,0.22,0.28]` + skirt `[0.18,0.42,0.40]` |
-| `grandpa` | 0.96, 0.96, 0.94 | 1.02 | `hair_slick` | `dark` | `acc_glasses`, `acc_beard`, `acc_cane` | `[0.92,0.78,0.68]` / `[0.82,0.83,0.86]` / `[0.48,0.36,0.26]` / `[0.44,0.32,0.22]` / `[0.24,0.22,0.20]` |
-| `grandma` | 0.92, 0.92, 0.90 | 1.03 | `hair_bun` | `dark` | `acc_glasses`, `acc_skirt` | `[0.94,0.80,0.70]` / `[0.85,0.86,0.89]` / `[0.86,0.76,0.88]` / `[0.64,0.44,0.72]` / `[0.26,0.22,0.32]` + skirt `[0.44,0.30,0.52]` |
-| `kid` | 0.74, 0.74, 0.72 | 1.16 | `hair_swept` | `gold` | `acc_cap`, `acc_backpack` | `[0.95,0.80,0.68]` / `[0.28,0.18,0.10]` / `[0.96,0.74,0.20]` / `[0.22,0.56,0.86]` / `[0.18,0.24,0.42]` + cap `[0.86,0.24,0.20]` |
-| `baby` | 0.48, 0.48, 0.44 | 1.40 | `hair_swept` | `blue` | `acc_pacifier` | `[0.97,0.84,0.75]` / `[0.58,0.40,0.22]` / `[0.56,0.84,0.98]` × sleeve/pants; `hide_lapels: true` |
+| `girl` | 0.94, 0.94, 0.94 | 1.03 | `hair_long_wave` | `blue` | `acc_skirt` | `[0.96,0.82,0.72]` / `[0.46,0.26,0.16]` / `[0.95,0.94,0.96]` / `[0.88,0.42,0.58]` / `[0.16,0.18,0.26]` + skirt `[0.22,0.26,0.48]` |
+| `dad` | 1.08, 1.08, 1.08 | 0.96 | `hair_slick` | `dark` | `acc_tie`, `acc_mustache` | `[0.91,0.75,0.62]` / `[0.20,0.15,0.12]` / `[0.92,0.94,0.96]` / `[0.20,0.26,0.36]` / `[0.16,0.18,0.24]` |
+| `mom` | 0.97, 0.97, 0.97 | 1.0 | `hair_bun` | `green` | `acc_skirt` | `[0.95,0.80,0.69]` / `[0.36,0.20,0.12]` / `[0.96,0.92,0.86]` / `[0.26,0.58,0.52]` / `[0.18,0.22,0.28]` + skirt `[0.18,0.42,0.40]` |
+| `grandpa` | 0.93, 0.93, 0.93 | 1.02 | `hair_slick` | `dark` | `acc_glasses`, `acc_beard`, `acc_cane` | `[0.92,0.78,0.68]` / `[0.82,0.83,0.86]` / `[0.48,0.36,0.26]` / `[0.44,0.32,0.22]` / `[0.24,0.22,0.20]` |
+| `grandma` | 0.90, 0.90, 0.90 | 1.03 | `hair_bun` | `dark` | `acc_glasses`, `acc_skirt` | `[0.94,0.80,0.70]` / `[0.85,0.86,0.89]` / `[0.86,0.76,0.88]` / `[0.64,0.44,0.72]` / `[0.26,0.22,0.32]` + skirt `[0.44,0.30,0.52]` |
+| `kid` | 0.74, 0.74, 0.74 | 1.14 | `hair_swept` | `gold` | `acc_cap`, `acc_backpack` | `[0.95,0.80,0.68]` / `[0.28,0.18,0.10]` / `[0.96,0.74,0.20]` / `[0.22,0.56,0.86]` / `[0.18,0.24,0.42]` + cap `[0.86,0.24,0.20]` |
+| `baby` | 0.48, 0.48, 0.48 | 1.30 | `hair_swept` | `blue` | `acc_pacifier` | `[0.97,0.84,0.75]` / `[0.58,0.40,0.22]` / `[0.56,0.84,0.98]` × sleeve/pants; `hide_lapels: true` |
 
-Color keys recognized in `colors`: `skin`, `hair`, `torso`, `sleeve`, `pants`, `skirt`, `cap`, `glow_cuff`.
+Color keys recognized in `colors`: `skin`, `hair`, `torso`, `sleeve`, `pants`, `skirt`, `cap`, `glow_cuff`, `shoe`. Optional character fields: `tier` (`lead`/`support`/`crowd`), `outfit` (one of 8 templates), `short_sleeve`, `brow_color`.
 
 ## Hairs (`rigs.blend` / `HairLibrary`)
 
@@ -93,17 +94,24 @@ Interaction props such as furniture (`env_sofa`, `env_table`, `env_tv_stand`) ar
 - **Expressions (15)**: `neutral`, `determined`, `smile`, `smirk`, `grin`, `angry`, `shout`, `shocked`, `worried`, `sad`, `cry`, `wince`, `blink`, `talk_a`, `talk_b`
 - **Bandage variants**: `dark` only (`dark_<expr>_bandage.png`)
 - **Pattern**: `{color}_{expr}.png` and `{color}_{expr}_bandage.png`; size `1024×1024` RGBA.
-- **Auto performance**: multi-frame Blender renders auto-blink (`auto_blink`, ~3-frame blink every ~78–100 frames) and lip-sync (`talking` or `talk`/`talk_excited`/`argue` anims) by swapping among `blink`, `talk_a`, `talk_b`, and the base expression.
+- **Layered v2 atlas (`assets/blender/faces/layers/`)**: 7 `base_brows`, 50 `eyes` (5 colors × 10 states), 11 `mouth`, 6 `fx`; composed by `tools/blender/face_compositor.py` in exact 4-layer Z-order; runtime cache in `assets/blender/faces/cache/` (gitignored).
+- **v2 presets (14 + 3 legacy aliases)**: adds `ko` and `power` to legacy expressions.
+- **Auto performance**: multi-frame Blender renders auto-blink and RMS lip-sync (`build_face_timeline_v2`), swapping only eyes/mouth and preserving the brow state; legacy `blink`, `talk_a`, `talk_b` textures remain in the 90-PNG atlas.
 
 ## Overlays (`assets/blender/overlays_preview/`)
 
-Generators in `tools/overlays.py` (RGBA Pillow images, not auto-composited by `assemble.py`):
+8 primitives in `tools/overlays.py` wired into `assemble.py` via `episode.json -> overlays[]` and `<work>/choreo_events/*.json` (composited before captions, 9:16 + 16:9):
 
-- `speedlines_radial` → `speedlines_radial.png`
-- `speedlines_horiz` (no preview committed)
 - `charge_bar` → `charge_bar.png`
 - `hit_counter` → `hit_counter.png`
+- `price_badge` → `price_badge.png`
 - `ranking_card` → `ranking_card.png`
+- `chapter_tag` → `chapter_tag.png`
+- `speedlines_radial` → `speedlines_radial.png`
+- `speedlines_horiz` → `speedlines_horiz.png`
+- `impact_flash` → `impact_flash_sample.png`
+
+Overlapping HUD intervals warn in `validate_episode.py` unless both cues set `"vs_pair": true`.
 
 ## Animations (`tools/blender/animations.py` — 20 clips)
 
@@ -170,14 +178,14 @@ Written to `<work>/audio/beds/<name>.wav`. `bed_numbers` and `bed_piano_soft` ar
 ## Regeneration Commands
 
 ```bash
-# 90 anime face PNGs -> assets/blender/faces/
+# 90 legacy anime face PNGs -> assets/blender/faces/
 python3 tools/make_anime_faces.py
 # optional: python3 tools/make_anime_faces.py --colors dark,red,blue,green,gold --bandage-colors dark
 
 # 4 .blend packs -> assets/blender/{rigs,world,vfx,sets}.blend
 blender --background --python tools/blender/build_assets.py
 
-# 4 overlay preview PNGs -> assets/blender/overlays_preview/
+# 8 overlay preview PNGs -> assets/blender/overlays_preview/
 python3 tools/overlays.py
 ```
 
@@ -185,7 +193,7 @@ python3 tools/overlays.py
 
 ## Repository Hygiene
 
-`.gitignore` excludes `*.blend1`, `__pycache__/`, `.DS_Store`, `models/`, `.venv/`, and per-episode render/frame/audio temp directories. Shared `assets/` packs, episode `renders/`, `stills/`, and `audio/lines_txt/` stay tracked. Avoid committing Blender backup `.blend1` files.
+`.gitignore` excludes `*.blend1`, `__pycache__/`, `.DS_Store`, `models/`, `.venv/`, `assets/blender/faces/cache/`, `episodes/*/choreo_events/`, and per-episode render/frame/audio temp directories. Shared `assets/` packs, episode `renders/`, `stills/`, and `audio/lines_txt/` stay tracked. Avoid committing Blender backup `.blend1` files.
 
 ## Known Caveats
 

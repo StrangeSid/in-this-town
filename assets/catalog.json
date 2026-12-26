@@ -1,8 +1,14 @@
 {
-  "version": "1.0.0",
+  "version": "2.0.0",
   "description": "Authoritative machine-readable registry of shared In This Town Blender/Studio asset packs, character archetypes, animations, camera presets, audio presets, and delivery contracts.",
   "conventions": {
-    "units": "meters",
+    "units": "boux_studs",
+    "nominal_meters_per_unit": 0.3435,
+    "reference_guy_height": 5.24,
+    "seat_top_z": 1.25,
+    "table_top_z": 2.50,
+    "table_underside_z": 2.35,
+    "color_transfer": "IEC-61966-2-1",
     "up_axis": "Z",
     "asset_origin": "ground_center_z0",
     "colors": "sRGB floats 0..1 (converted to linear via c**2.2 in Blender shaders)",
@@ -35,7 +41,7 @@
   "packs": {
     "rigs": {
       "file": "assets/blender/rigs.blend",
-      "collections": ["BouxR6", "HairLibrary", "AccessoryLibrary"],
+      "collections": ["BouxR6", "BouxR6_Crowd", "HairLibrary", "AccessoryLibrary"],
       "rig": "BouxR6_Rig",
       "armature": "BouxR6_Armature",
       "bones": ["Root", "Torso", "Head", "Arm.L", "Arm.R", "Leg.L", "Leg.R"]
@@ -77,7 +83,7 @@
       }
     },
     "girl": {
-      "scale": [0.93, 0.93, 0.96],
+      "scale": [0.94, 0.94, 0.94],
       "head_scale": 1.03,
       "hair": "hair_long_wave",
       "eye_color": "blue",
@@ -92,7 +98,7 @@
       }
     },
     "dad": {
-      "scale": [1.10, 1.08, 1.08],
+      "scale": [1.08, 1.08, 1.08],
       "head_scale": 0.96,
       "hair": "hair_slick",
       "eye_color": "dark",
@@ -106,7 +112,7 @@
       }
     },
     "mom": {
-      "scale": [0.96, 0.96, 1.02],
+      "scale": [0.97, 0.97, 0.97],
       "head_scale": 1.0,
       "hair": "hair_bun",
       "eye_color": "green",
@@ -121,7 +127,7 @@
       }
     },
     "grandpa": {
-      "scale": [0.96, 0.96, 0.94],
+      "scale": [0.93, 0.93, 0.93],
       "head_scale": 1.02,
       "hair": "hair_slick",
       "eye_color": "dark",
@@ -135,7 +141,7 @@
       }
     },
     "grandma": {
-      "scale": [0.92, 0.92, 0.90],
+      "scale": [0.90, 0.90, 0.90],
       "head_scale": 1.03,
       "hair": "hair_bun",
       "eye_color": "dark",
@@ -150,8 +156,8 @@
       }
     },
     "kid": {
-      "scale": [0.74, 0.74, 0.72],
-      "head_scale": 1.16,
+      "scale": [0.74, 0.74, 0.74],
+      "head_scale": 1.14,
       "hair": "hair_swept",
       "eye_color": "gold",
       "accessories": ["acc_cap", "acc_backpack"],
@@ -165,8 +171,8 @@
       }
     },
     "baby": {
-      "scale": [0.48, 0.48, 0.44],
-      "head_scale": 1.40,
+      "scale": [0.48, 0.48, 0.48],
+      "head_scale": 1.30,
       "hair": "hair_swept",
       "eye_color": "blue",
       "accessories": ["acc_pacifier"],
@@ -229,7 +235,9 @@
     "vfx_fireball",
     "vfx_heal_ring",
     "vfx_lightning",
-    "vfx_smoke_puff"
+    "vfx_smoke_puff",
+    "vfx_beam",
+    "vfx_impact_burst"
   ],
   "props": [
     "prop_statue",
@@ -276,15 +284,157 @@
       "speedlines_horiz",
       "charge_bar",
       "hit_counter",
-      "ranking_card"
+      "ranking_card",
+      "price_badge",
+      "chapter_tag",
+      "impact_flash"
     ],
     "previews": [
       "assets/blender/overlays_preview/speedlines_radial.png",
       "assets/blender/overlays_preview/charge_bar.png",
       "assets/blender/overlays_preview/hit_counter.png",
-      "assets/blender/overlays_preview/ranking_card.png"
+      "assets/blender/overlays_preview/ranking_card.png",
+      "assets/blender/overlays_preview/speedlines_horiz.png",
+      "assets/blender/overlays_preview/price_badge.png",
+      "assets/blender/overlays_preview/chapter_tag.png",
+      "assets/blender/overlays_preview/impact_flash_sample.png"
     ]
   },
+  "tiers": ["lead", "support", "crowd"],
+  "outfits": [
+    "tee",
+    "jacket_open",
+    "blazer_tie",
+    "hoodie",
+    "uniform",
+    "cardigan",
+    "onesie",
+    "hero_emblem"
+  ],
+  "faces_v2": {
+    "layers_dir": "assets/blender/faces/layers",
+    "cache_dir": "assets/blender/faces/cache",
+    "eye_colors": ["dark", "red", "blue", "green", "gold"],
+    "eye_states": [
+      "open",
+      "half_lid",
+      "narrow_fierce",
+      "wide_shock",
+      "closed_happy",
+      "closed_wince",
+      "blink",
+      "side_smug",
+      "ko_cross",
+      "glow_power"
+    ],
+    "brow_states": [
+      "relaxed",
+      "determined",
+      "angry",
+      "worried",
+      "raised_shock",
+      "smirk_asym",
+      "none"
+    ],
+    "mouth_states": [
+      "neutral_line",
+      "smile_curve",
+      "smirk_asym",
+      "grin_open",
+      "shout_wide",
+      "frown_curve",
+      "grit_teeth",
+      "shock_o",
+      "talk_small",
+      "talk_mid",
+      "talk_open"
+    ],
+    "fx_flags": [
+      "dread_shadow",
+      "blush",
+      "bandage",
+      "tears_well",
+      "tears_stream",
+      "sweat_drop"
+    ],
+    "presets": [
+      "neutral",
+      "determined",
+      "smile",
+      "smirk",
+      "grin",
+      "angry",
+      "shout",
+      "shocked",
+      "worried",
+      "sad",
+      "cry",
+      "wince",
+      "ko",
+      "power"
+    ],
+    "legacy_presets": ["blink", "talk_a", "talk_b"],
+    "counts": {
+      "legacy_faces": 90,
+      "eyes": 50,
+      "base_brows": 7,
+      "mouth": 11,
+      "fx": 6
+    }
+  },
+  "choreography_macros": [
+    "power_charge",
+    "beam_cast",
+    "heal_pulse",
+    "impact_double_flash",
+    "price_reveal",
+    "counter_step"
+  ],
+  "overlay_types": [
+    "charge_bar",
+    "hit_counter",
+    "price_badge",
+    "ranking_card",
+    "chapter_tag",
+    "speedlines_radial",
+    "speedlines_horiz",
+    "impact_flash"
+  ],
+  "scale_table": {
+    "env_house_small": [14.0, 12.0, 13.2],
+    "env_house_two_story": [16.5, 13.5, 17.2],
+    "env_shopfront": [16.0, 12.5, 10.5],
+    "env_car": [5.2, 11.2, 4.3],
+    "env_tree_oak": [10.0, 9.5, 14.5],
+    "env_tree_pine": [7.2, 7.2, 15.5],
+    "env_bush": [3.8, 2.8, 2.5],
+    "env_rock_cluster": [4.2, 2.8, 2.2],
+    "env_flower_patch": [2.6, 2.6, 0.85],
+    "env_cloud": [8.0, 4.5, 3.8],
+    "env_streetlamp": [1.1, 2.4, 13.5],
+    "env_fence": [5.6, 0.28, 2.8],
+    "env_bench": [5.2, 1.7, 2.85],
+    "env_mailbox": [0.9, 1.4, 3.3],
+    "env_trashcan": [1.5, 1.5, 2.6],
+    "env_chair": [2.1, 1.9, 3.4],
+    "env_table": [4.6, 2.8, 2.50],
+    "env_desk_pc": [4.6, 2.2, 4.1],
+    "env_sofa": [7.2, 2.8, 3.3],
+    "env_tv_stand": [5.2, 1.5, 4.2],
+    "env_dog": [1.4, 3.1, 2.0],
+    "vfx_fireball": [2.8, 3.3, 2.8],
+    "vfx_heal_ring": [3.2, 3.2, 1.2],
+    "vfx_lightning": [0.9, 0.6, 4.2],
+    "vfx_smoke_puff": [2.8, 2.2, 2.0],
+    "vfx_beam": [1.2, 12.0, 1.2],
+    "vfx_impact_burst": [4.6, 0.6, 4.6],
+    "prop_statue": [5.2, 4.0, 10.5],
+    "prop_sword": [0.95, 0.22, 3.8],
+    "prop_bed": [3.8, 6.8, 3.0],
+    "prop_sign": [4.6, 0.40, 5.4]
+  },
+  "crowd_rig": "BouxR6_Crowd",
+  "crowd_armature": "BouxR6_Crowd_Armature",
   "animations": {
     "loop": {
       "idle_breathe": 48,
@@ -435,7 +585,8 @@
     "pants",
     "skirt",
     "cap",
-    "glow_cuff"
+    "glow_cuff",
+    "shoe"
   ],
   "sfx_cue_types": ["word", "scene", "scene_end", "local"],
   "line_contract": {

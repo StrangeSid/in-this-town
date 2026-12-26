@@ -6,14 +6,14 @@
   "blender": {
     "aspect": "16:9",
     "characters": {
-      "baby":    {"archetype": "baby"},
-      "kid":     {"archetype": "kid"},
-      "girl":    {"archetype": "girl"},
-      "guy":     {"archetype": "guy"},
-      "mom":     {"archetype": "mom"},
+      "baby":    {"archetype": "baby",    "outfit": "onesie"},
+      "kid":     {"archetype": "kid",     "outfit": "hoodie"},
+      "girl":    {"archetype": "girl",    "outfit": "uniform"},
+      "guy":     {"archetype": "guy",     "outfit": "hero_emblem"},
+      "mom":     {"archetype": "mom",     "outfit": "cardigan"},
       "dad":     {"archetype": "dad"},
-      "grandma": {"archetype": "grandma"},
-      "grandpa": {"archetype": "grandpa"}
+      "grandma": {"archetype": "grandma", "outfit": "cardigan"},
+      "grandpa": {"archetype": "grandpa", "outfit": "cardigan"}
     },
     "shots": [
       {
@@ -22,26 +22,26 @@
         "mood": "day",
         "duration": 1.0,
         "characters": [
-          {"id": "baby",    "pos": [-12.6, -2.5, 0], "yaw": 8,   "face": "smile",      "pose": "relaxed"},
-          {"id": "kid",     "pos": [-9.4,  -2.5, 0], "yaw": 5,   "face": "grin",       "pose": "relaxed"},
-          {"id": "girl",    "pos": [-5.6,  -2.5, 0], "yaw": 2,   "face": "smile",      "pose": "relaxed"},
-          {"id": "guy",     "pos": [-1.8,  -2.5, 0], "yaw": 0,   "face": "determined", "pose": "relaxed"},
-          {"id": "mom",     "pos": [2.0,   -2.5, 0], "yaw": -2,  "face": "smile",      "pose": "relaxed"},
-          {"id": "dad",     "pos": [5.8,   -2.5, 0], "yaw": -4,  "face": "smirk",      "pose": "relaxed"},
-          {"id": "grandma", "pos": [9.6,   -2.5, 0], "yaw": -6,  "face": "smile",      "pose": "relaxed"},
-          {"id": "grandpa", "pos": [13.2,  -2.5, 0], "yaw": -8,  "face": "neutral",    "pose": "relaxed"}
+          {"id": "baby",    "pos": [-14.2, -2.5, 0], "yaw": 8,   "face": "smile",      "pose": "relaxed"},
+          {"id": "kid",     "pos": [-10.8, -2.5, 0], "yaw": 5,   "face": "grin",       "pose": "relaxed"},
+          {"id": "girl",    "pos": [-6.6,  -2.5, 0], "yaw": 2,   "face": "smile",      "pose": "relaxed"},
+          {"id": "guy",     "pos": [-2.2,  -2.5, 0], "yaw": 0,   "face": "determined", "pose": "relaxed"},
+          {"id": "mom",     "pos": [2.2,   -2.5, 0], "yaw": -2,  "face": "smile",      "pose": "relaxed"},
+          {"id": "dad",     "pos": [6.6,   -2.5, 0], "yaw": -4,  "face": "smirk",      "pose": "relaxed"},
+          {"id": "grandma", "pos": [11.0,  -2.5, 0], "yaw": -6,  "face": "smile",      "pose": "relaxed"},
+          {"id": "grandpa", "pos": [15.2,  -2.5, 0], "yaw": -8,  "face": "neutral",    "pose": "relaxed"}
         ],
         "props": [
-          {"asset": "env_tree_oak",        "pos": [-18, 9, 0]},
-          {"asset": "env_house_small",     "pos": [-5, 13, 0]},
-          {"asset": "env_house_two_story", "pos": [9, 14, 0]},
-          {"asset": "env_tree_pine",       "pos": [20, 10, 0]},
-          {"asset": "env_bush",            "pos": [-12, 5, 0]},
-          {"asset": "env_bush",            "pos": [16, 5, 0]},
+          {"asset": "env_tree_oak",        "pos": [-25, 5, 0]},
+          {"asset": "env_house_small",     "pos": [-9, 13, 0]},
+          {"asset": "env_house_two_story", "pos": [8, 14, 0]},
+          {"asset": "env_tree_pine",       "pos": [24, 10, 0]},
+          {"asset": "env_bush",            "pos": [-13, 5, 0]},
+          {"asset": "env_bush",            "pos": [17, 5, 0]},
           {"asset": "env_cloud",           "pos": [-11, 26, 14], "scale": 1.4},
           {"asset": "env_cloud",           "pos": [12, 28, 15],  "scale": 1.6}
         ],
-        "cam_start": {"pos": [0.3, -34.0, 4.6], "look": [0.3, -2.5, 2.7], "lens": 36, "fstop": 5.6}
+        "cam_start": {"pos": [0.5, -40.0, 8.2], "look": [0.5, -2.5, 5.2], "lens": 28, "fstop": 5.6}
       },
       {
         "id": "C2_world",
@@ -53,24 +53,24 @@
           {"id": "girl", "pos": [1.5,  -3.5, 0], "yaw": -18, "face": "smile", "pose": "idle"}
         ],
         "props": [
-          {"asset": "env_house_small",     "pos": [-12, 9, 0],  "yaw": 8},
-          {"asset": "env_house_two_story", "pos": [0,   10, 0], "yaw": 0},
-          {"asset": "env_shopfront",       "pos": [12,  9, 0],  "yaw": -8},
-          {"asset": "env_tree_oak",        "pos": [-19, 5, 0]},
-          {"asset": "env_tree_pine",       "pos": [19,  6, 0]},
-          {"asset": "env_tree_pine",       "pos": [-7,  16, 0]},
-          {"asset": "env_bush",            "pos": [-6,  4, 0]},
-          {"asset": "env_bush",            "pos": [6,   4, 0]},
-          {"asset": "env_rock_cluster",    "pos": [-14, 1, 0]},
-          {"asset": "env_flower_patch",    "pos": [-9,  2, 0]},
-          {"asset": "env_fence",           "pos": [-12, 3.2, 0]},
+          {"asset": "env_house_small",     "pos": [-17, 14, 0],  "yaw": 8},
+          {"asset": "env_house_two_story", "pos": [0,   15, 0],  "yaw": 0},
+          {"asset": "env_shopfront",       "pos": [18.5, 14, 0], "yaw": -8},
+          {"asset": "env_tree_oak",        "pos": [-29, 6, 0]},
+          {"asset": "env_tree_pine",       "pos": [28.5, 11, 0]},
+          {"asset": "env_tree_pine",       "pos": [-24.5, 11, 0]},
+          {"asset": "env_bush",            "pos": [-7,  4.2, 0]},
+          {"asset": "env_bush",            "pos": [7,   4.2, 0]},
+          {"asset": "env_rock_cluster",    "pos": [-15, 1.5, 0]},
+          {"asset": "env_flower_patch",    "pos": [-9,  2.2, 0]},
+          {"asset": "env_fence",           "pos": [-12, 4.5, 0]},
           {"asset": "env_bench",           "pos": [6.5, 0.5, 0]},
           {"asset": "env_streetlamp",      "pos": [9.5, 1.0, 0]},
-          {"asset": "env_car",             "pos": [-9.5, -3.5, 0], "yaw": 82},
+          {"asset": "env_car",             "pos": [-12.0, -4.0, 0], "yaw": 82},
           {"asset": "env_cloud",           "pos": [-12, 24, 15], "scale": 1.6},
           {"asset": "env_cloud",           "pos": [10,  26, 16], "scale": 1.8}
         ],
-        "cam_start": {"pos": [0, -28.0, 9.5], "look": [0, 4.0, 3.2], "lens": 34, "fstop": 0}
+        "cam_start": {"pos": [0, -38.0, 11.0], "look": [0, 4.0, 6.0], "lens": 28, "fstop": 0}
       }
     ]
   }

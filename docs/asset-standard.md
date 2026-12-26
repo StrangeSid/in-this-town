@@ -2,12 +2,13 @@
 
 > [!NOTE] Verified external animated packs: [`external-assets-catalog.md`](external-assets-catalog.md), machine list [`../assets/external/sources.json`](../assets/external/sources.json), helper [`../scripts/list_external_assets.py`](../scripts/list_external_assets.py) (`make external`). Never bypass CAPTCHAs/anti-bot/login walls for gated sources.
 
-Authoritative machine registry: [`assets/catalog.json`](../assets/catalog.json). Episodes select and configure these assets via `episode.json`; they do not rebuild infrastructure. Pack usage notes live in [`assets/README.md`](../assets/README.md).
+Authoritative machine registry: [`assets/catalog.json`](../assets/catalog.json). Episodes select and configure these assets via `episode.json`; they do not rebuild infrastructure. Pack usage notes live in [`assets/README.md`](../assets/README.md). v2 scale, layered-face, overlay and choreography contract summary: [`VISUAL_STYLE_GUIDE.md`](VISUAL_STYLE_GUIDE.md).
 
 ## Invariants
 
 - Every top-level asset in the `.blend` packs is marked with Blender's `asset_mark()` and normalized to origin `(0, 0, 0)`.
-- Colors in manifests are **sRGB `0..1`** and converted to linear via `c ** 2.2` in the renderer.
+- Units are **`boux_studs`** (`nominal_meters_per_unit: 0.3435`, `guy` height `5.24u`); `scale_table` holds exact target dimensions.
+- Colors in manifests are **sRGB `0..1`** and converted to linear via exact piecewise **IEC 61966-2-1** (`exact_srgb_to_lin`) in the renderer.
 - Character color/hair/accessory/eye/bandage fields live only in `blender.characters.<id>`; per-shot character entries override only staging/acting fields.
 - `props` routing: names starting with `env_` load from `world.blend`; all other props load from `vfx.blend`.
 - Never regenerate shared `.blend` packs while another worker is rendering from them (Rule #283). Regeneration rewrites whole files.
@@ -16,24 +17,25 @@ Authoritative machine registry: [`assets/catalog.json`](../assets/catalog.json).
 
 | Pack | Marked collections | Contents |
 |---|---|---|
-| [`rigs.blend`](../assets/blender/rigs.blend) | `BouxR6` (asset), `HairLibrary`, `AccessoryLibrary` | R6 character rig, 8 hair meshes, 10 snap-on accessories |
+| [`rigs.blend`](../assets/blender/rigs.blend) | `BouxR6` (asset), `BouxR6_Crowd`, `HairLibrary`, `AccessoryLibrary` | R6 character rig + muted crowd rig, 8 hair meshes, 10 snap-on accessories |
 | [`world.blend`](../assets/blender/world.blend) | `NatureLibrary`, `BuildingLibrary`, `PropLibrary` | 21 environment/building/interior assets |
-| [`vfx.blend`](../assets/blender/vfx.blend) | `VFXLibrary` | 4 VFX + 4 props |
+| [`vfx.blend`](../assets/blender/vfx.blend) | `VFXLibrary` | 6 VFX + 4 props |
 | [`sets.blend`](../assets/blender/sets.blend) | 7 marked set collections | 7 modular staging sets |
-| [`faces/`](../assets/blender/faces/) | — | 90 anime face PNGs, 1024×1024 RGBA |
+| [`faces/`](../assets/blender/faces/) | — | 90 legacy anime face PNGs (1024×1024 RGBA) + `layers/` 4-layer atlas (7 brows, 50 eyes, 11 mouths, 6 FX) |
+| [`outfits/`](../assets/blender/outfits/) | — | 8 clothing print templates (512×512 RGBA: `tee` … `hero_emblem`) |
 | [`hair/`](../assets/blender/hair/) | — | Drop-in UGC hair folder (`.obj`/`.fbx`/`.glb`/`.gltf`; empty by default) |
-| [`overlays_preview/`](../assets/blender/overlays_preview/) | — | Preview images for 4 of 5 overlay generators (`speedlines_horiz` has no committed preview) |
+| [`overlays_preview/`](../assets/blender/overlays_preview/) | — | 8 preview PNGs for the 8 overlay primitives (1080×1920) |
 
 ### Rig `BouxR6`
 
-- Armature object `BouxR6_Rig`, armature data `BouxR6_Armature`.
+- Armature object `BouxR6_Rig`, armature data `BouxR6_Armature` (crowd tier: `BouxR6_Crowd_Rig` / `BouxR6_Crowd_Armature` in `BouxR6_Crowd`).
 - 7 bones: `Root`, `Torso`, `Head`, `Arm.L`, `Arm.R`, `Leg.L`, `Leg.R`.
-- Meshes: `Torso`, `LapelL`, `LapelR`, `Collar`, `Head`, `Face` (material `Mat_Face`, node `FaceTexture`), `ArmL`, `ArmR`, `LegL`, `LegR`, `GlowCuff`.
-- `bandage` swaps the face texture to the bandaged variant; `hide_lapels` skips lapel meshes (used by `baby`).
+- Meshes: `Torso`, `LapelL`, `LapelR`, `Collar`, `Head`, `Face` (material `Mat_Face`, node `FaceTexture`), `ArmL`, `ArmR`, `LegL`, `LegR`, `GlowCuff` (split cuff/hand on v2 sleeves; `short_sleeve` swaps lower sleeve/cuff to skin).
+- `bandage` swaps the face texture to the bandaged variant; `hide_lapels` skips lapel meshes (used by `baby`); `tier`, `outfit`, `short_sleeve`, `brow_color` and `colors.shoe` are optional v2 character fields.
 
 ### 8 Character archetypes (`blender.characters.<id>.archetype`)
 
-Defaults live in `tools/blender/render_blender.py` (`ARCHETYPES`) and `assets/catalog.json`. Any field can be overridden per character: `scale`, `head_scale`, `hair`, `eye_color`, `bandage`, `accessories`, `hide_lapels`, `colors`.
+Defaults live in `tools/blender/render_blender.py` (`ARCHETYPES`) and `assets/catalog.json`. Archetype scales are uniform v2 triplets: `guy 1.0`, `girl 0.94`, `dad 1.08`, `mom 0.97`, `grandpa 0.93`, `grandma 0.90`, `kid 0.74` (`head_scale 1.14`), `baby 0.48` (`head_scale 1.30`). Any field can be overridden per character: `scale`, `head_scale`, `hair`, `eye_color`, `bandage`, `accessories`, `hide_lapels`, `tier`, `outfit`, `short_sleeve`, `brow_color`, `colors`.
 
 | Archetype | Default hair | Eye color | Signature accessories |
 |---|---|---|---|
@@ -46,7 +48,7 @@ Defaults live in `tools/blender/render_blender.py` (`ARCHETYPES`) and `assets/ca
 | `kid` | `hair_swept` | `gold` | `acc_cap`, `acc_backpack` |
 | `baby` | `hair_swept` | `blue` | `acc_pacifier` (+ `hide_lapels`) |
 
-Color keys available under `colors`: `skin`, `hair`, `torso`, `sleeve`, `pants`, `skirt`, `cap`, `glow_cuff`.
+Color keys available under `colors`: `skin`, `hair`, `torso`, `sleeve`, `pants`, `skirt`, `cap`, `glow_cuff`, `shoe`.
 
 ### 8 Hair meshes (`HairLibrary`)
 
@@ -80,11 +82,11 @@ Color keys available under `colors`: `skin`, `hair`, `torso`, `sleeve`, `pants`,
 | `BuildingLibrary` | `env_house_small`, `env_house_two_story`, `env_shopfront` |
 | `PropLibrary` | `env_streetlamp`, `env_bench`, `env_fence`, `env_car`, `env_table`, `env_sofa`, `env_chair`, `env_desk_pc`, `env_tv_stand`, `env_mailbox`, `env_trashcan`, `env_dog` |
 
-### 4 VFX + 4 props (`vfx.blend`)
+### 6 VFX + 4 props (`vfx.blend`)
 
 | Kind | Assets |
 |---|---|
-| VFX | `vfx_fireball` (linked child `vfx_fireball_core`; current renderer does **not** auto-append the child), `vfx_heal_ring`, `vfx_lightning`, `vfx_smoke_puff` |
+| VFX | `vfx_fireball` (linked child `vfx_fireball_core`; current renderer does **not** auto-append the child), `vfx_heal_ring`, `vfx_lightning`, `vfx_smoke_puff`, `vfx_beam` (extends `-Y` from origin), `vfx_impact_burst` (faces `-Y`) |
 | Props | `prop_statue`, `prop_sword`, `prop_bed`, `prop_sign` |
 
 ### 7 Sets (`sets.blend`)
@@ -95,7 +97,9 @@ Color keys available under `colors`: `skin`, `hair`, `torso`, `sleeve`, `pants`,
 
 ### Anime face atlas (`assets/blender/faces/`, primary)
 
-- 90 PNGs, 1024×1024 RGBA, generated by `tools/make_anime_faces.py`.
+- 90 legacy PNGs, 1024×1024 RGBA, retained for backwards compatibility (generated by `tools/make_anime_faces.py`).
+- Layered v2 atlas in `assets/blender/faces/layers/`: 7 `base_brows`, 50 `eyes` (5 colors × 10 states), 11 `mouth`, 6 `fx`; composed at runtime by `tools/blender/face_compositor.py` in 4-layer Z-order with SHA-1 cache in `assets/blender/faces/cache/` (gitignored).
+- v2 presets (14): `neutral`, `determined`, `smile`, `smirk`, `grin`, `angry`, `shout`, `shocked`, `worried`, `sad`, `cry`, `wince`, `ko`, `power` (+ legacy aliases `blink`, `talk_a`, `talk_b`).
 - Naming: `<iris_color>_<expression>.png`, plus `dark_<expression>_bandage.png` for bandaged variants.
 - Iris colors (5): `dark`, `red`, `blue`, `green`, `gold`.
 - Expressions (15): `neutral`, `determined`, `smile`, `smirk`, `grin`, `angry`, `shout`, `shocked`, `worried`, `sad`, `cry`, `wince`, `blink`, `talk_a`, `talk_b`.
@@ -138,17 +142,20 @@ Usage rules: valid `anim` takes precedence over `pose`/`pose_end`; `pose_end` ap
 
 `day`, `sunset`, `night`, `indoor` (soft area key/fill, no hotspots).
 
-## 5 2D overlay generators (`tools/overlays.py`)
+## 8 2D overlay primitives (`tools/overlays.py`)
 
 | Generator | Purpose |
 |---|---|
-| `speedlines_radial()` | Radial anime action lines around frame edges |
-| `speedlines_horiz()` | Horizontal anime dash lines |
-| `charge_bar(total=8, active=5)` | Draining charge/health HUD bar |
-| `hit_counter("3")` | Pop-in outlined hit counter |
-| `ranking_card(title, rows)` | Full-screen ranking/stat card |
+| `speedlines_radial` | Radial anime action lines around frame edges |
+| `speedlines_horiz` | Horizontal anime dash streaks (top/bottom bands) |
+| `charge_bar` | Draining charge/health HUD bar |
+| `hit_counter` | Pop-in outlined hit counter / stepped counter |
+| `price_badge` | Skewed ribbon price/reveal badge |
+| `ranking_card` | Floating ranking/stat card over dimmed scene |
+| `chapter_tag` | Skewed chapter ribbon |
+| `impact_flash` | Hit-stop flashes (`white_double`, `elemental_bloom`, `hard_cut_dip`) |
 
-Previews live in `assets/blender/overlays_preview/`. Current generators are manual and not yet wired into `assemble.py` ([roadmap.md](roadmap.md)).
+Previews live in `assets/blender/overlays_preview/` (8 PNGs at `1080×1920`). `episode.json -> overlays[]` and `<work>/choreo_events/*.json` cues are composited by `assemble.py` before captions at 9:16 and 16:9. Overlapping HUD cues require both cues to set `"vs_pair": true` (validator warns otherwise).
 
 ## Voice, SFX & beds
 
