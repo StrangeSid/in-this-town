@@ -1,0 +1,786 @@
+{
+  "schema": {
+    "name": "in-this-town/external-assets registry",
+    "version": "1.0.0",
+    "verified_date": "2026-12-26",
+    "source_fields": {
+      "id": "stable slug",
+      "category": "animations|characters|environments|props|vfx|textures_hdri|audio_sfx|audio_music|reference_repo",
+      "license": "CC0|MIT|CC-BY-4.0|Proprietary-Free-NoRedist|Mixed",
+      "commit_safe": "true only if raw files may be committed to this repo (CC0/MIT/CC-BY with attribution recorded); false = fetch at setup time / never commit raw",
+      "verified_via": "search_web|http_head|local_repo",
+      "compatibility.blender_5": "direct_import|retarget_required|reference_only",
+      "compatibility.boux_r6_fit": "direct|retarget_to_7_bone|kitbash_prop|audio|workflow"
+    },
+    "notes": "URLs verified 2026-12-26 via search_web and/or curl HEAD / GitHub API. No URL, license, or count is claimed beyond what those checks returned. Gated sources are listed in gated_sources and must never be bypassed."
+  },
+  "sources": [
+    {
+      "id": "quaternius-universal-animation-library",
+      "name": "Quaternius Universal Animation Library",
+      "category": "animations",
+      "url": "https://quaternius.itch.io/universal-animation-library",
+      "license": "CC0",
+      "commit_safe": true,
+      "requires_login": false,
+      "formats": ["FBX", "glTF", "GLB"],
+      "animated": true,
+      "verified_via": "http_head",
+      "verified_date": "2026-12-26",
+      "compatibility": {
+        "blender_5": "direct_import",
+        "boux_r6_fit": "retarget_to_7_bone",
+        "notes": "120+ humanoid clips (locomotion, combat, emotes) on Quaternius universal rig. HEAD 200 on 2026-12-26. Retarget upper-arm/upper-leg/spine/head channels onto BouxR6 single-bone limbs; see docs/external-assets-catalog.md retarget guide."
+      },
+      "highlights": ["120+ animations per itch.io listing", "Same rig as Universal Base Characters / Modular Outfits", "CC0, no attribution required"],
+      "recommended_use": "Primary clip-mining source: bake selected clips to BouxR6 Euler pose dicts in tools/blender/animations.py."
+    },
+    {
+      "id": "quaternius-universal-animation-library-2",
+      "name": "Quaternius Universal Animation Library 2",
+      "category": "animations",
+      "url": "https://quaternius.itch.io/universal-animation-library-2",
+      "license": "CC0",
+      "commit_safe": true,
+      "requires_login": false,
+      "formats": ["FBX", "glTF", "GLB"],
+      "animated": true,
+      "verified_via": "http_head",
+      "verified_date": "2026-12-26",
+      "compatibility": {
+        "blender_5": "direct_import",
+        "boux_r6_fit": "retarget_to_7_bone",
+        "notes": "130+ additional clips (parkour, combos, farming, fishing) per itch.io listing. HEAD 200 on 2026-12-26."
+      },
+      "highlights": ["130+ clips per listing", "Props/actions that fit town-life scenes (fishing, farming)", "CC0"],
+      "recommended_use": "Second clip-mining pass for episode-specific actions."
+    },
+    {
+      "id": "kaykit-character-animations",
+      "name": "KayKit Character Animations",
+      "category": "animations",
+      "url": "https://kaylousberg.itch.io/kaykit-character-animations",
+      "license": "CC0",
+      "commit_safe": true,
+      "requires_login": false,
+      "formats": ["FBX", "glTF", "GLB"],
+      "animated": true,
+      "verified_via": "http_head",
+      "verified_date": "2026-12-26",
+      "compatibility": {
+        "blender_5": "direct_import",
+        "boux_r6_fit": "retarget_to_7_bone",
+        "notes": "Animation pack built for KayKit characters (Adventurers/Skeletons rig family). HEAD 200 on 2026-12-26. Note: the itch slug for Character Pack: Adventurers returned 404 via HEAD; use the verified GitHub mirror below for that pack."
+      },
+      "highlights": ["Modular humanoid action set matched to KayKit rigs", "CC0 per KayKit pack licenses"],
+      "recommended_use": "Retarget to BouxR6 for stylized actions; or spawn KayKit characters as background crowd."
+    },
+    {
+      "id": "quaternius-ultimate-animated-character-pack",
+      "name": "Quaternius Ultimate Animated Character Pack (via quaternius.com hub)",
+      "category": "characters",
+      "url": "https://quaternius.com",
+      "license": "CC0",
+      "commit_safe": true,
+      "requires_login": false,
+      "formats": ["FBX", "glTF", "GLB", "blend"],
+      "animated": true,
+      "verified_via": "http_head",
+      "verified_date": "2026-12-26",
+      "compatibility": {
+        "blender_5": "direct_import",
+        "boux_r6_fit": "retarget_to_7_bone",
+        "notes": "quaternius.com HEAD 200; hub links the animated character packs and Universal Base Characters. Use hub to reach current pack pages rather than guessing itch slugs."
+      },
+      "highlights": ["Animated low-poly characters", "Universal rig shared with animation libraries"],
+      "recommended_use": "Background/crowd characters or motion-reference meshes; main cast stays BouxR6."
+    },
+    {
+      "id": "kaykit-character-pack-adventurers",
+      "name": "KayKit Character Pack: Adventurers 1.0 (GitHub mirror)",
+      "category": "characters",
+      "url": "https://github.com/KayKit-Game-Assets/KayKit-Character-Pack-Adventurers-1.0",
+      "license": "CC0",
+      "commit_safe": true,
+      "requires_login": false,
+      "formats": ["FBX", "glTF", "OBJ"],
+      "animated": true,
+      "verified_via": "http_head",
+      "verified_date": "2026-12-26",
+      "compatibility": {
+        "blender_5": "direct_import",
+        "boux_r6_fit": "retarget_to_7_bone",
+        "notes": "Repo exists per GitHub API org listing; its LICENSE file (fetched via GitHub API) states CC0, free for personal/educational/commercial use. Rigged characters + weapons; animations come from KayKit Character Animations. itch.io direct slug 404s at HEAD-check time — prefer this mirror."
+      },
+      "highlights": ["Knight/Mage/Barbarian/Rogue/Ranger variants", "25+ weapons/accessories per listing", "CC0 LICENSE verified in-repo"],
+      "recommended_use": "Crowd/creature characters and prop weapons; retarget actions to BouxR6."
+    },
+    {
+      "id": "kaykit-character-pack-skeletons",
+      "name": "KayKit Character Pack: Skeletons 1.0 (GitHub mirror)",
+      "category": "characters",
+      "url": "https://github.com/KayKit-Game-Assets/KayKit-Character-Pack-Skeletons-1.0",
+      "license": "CC0",
+      "commit_safe": true,
+      "requires_login": false,
+      "formats": ["FBX", "glTF", "OBJ"],
+      "animated": true,
+      "verified_via": "search_web",
+      "verified_date": "2026-12-26",
+      "compatibility": {
+        "blender_5": "direct_import",
+        "boux_r6_fit": "retarget_to_7_bone",
+        "notes": "Repo name verified via GitHub API org listing; CC0 per KayKit pack family (Adventurers LICENSE fetched directly — re-check this pack's LICENSE file before committing its files)."
+      },
+      "highlights": ["Skeleton variants with facial shapekeys per listing", "Swappable weapons across KayKit ecosystem"],
+      "recommended_use": "Halloween/spooky episode crowd and monsters."
+    },
+    {
+      "id": "kenney-animated-characters",
+      "name": "Kenney Animated Characters (Survivors / Protagonists / Retro, via itch.io)",
+      "category": "characters",
+      "url": "https://kenney.itch.io",
+      "license": "CC0",
+      "commit_safe": true,
+      "requires_login": false,
+      "formats": ["FBX", "OBJ", "glTF"],
+      "animated": true,
+      "verified_via": "http_head",
+      "verified_date": "2026-12-26",
+      "compatibility": {
+        "blender_5": "direct_import",
+        "boux_r6_fit": "retarget_to_7_bone",
+        "notes": "kenney.itch.io HEAD 200. kenney.nl returned HTTP 403 to curl HEAD (see gated_sources) — use itch.io mirror. All Kenney assets are CC0 1.0 per search results. Protagonists pack: 10 rigged/animated models; Retro: idle/jump/run."
+      },
+      "highlights": ["Three animated-character packs", "Blocky proportions closer to BouxR6 than realistic rigs", "CC0"],
+      "recommended_use": "Best external character fit for background cast; mine idle/run/jump cycles for BouxR6."
+    },
+    {
+      "id": "mixamo",
+      "name": "Adobe Mixamo (characters + animations)",
+      "category": "animations",
+      "url": "https://mixamo.com",
+      "license": "Proprietary-Free-NoRedist",
+      "commit_safe": false,
+      "requires_login": true,
+      "formats": ["FBX"],
+      "animated": true,
+      "verified_via": "search_web",
+      "verified_date": "2026-12-26",
+      "compatibility": {
+        "blender_5": "direct_import",
+        "boux_r6_fit": "retarget_to_7_bone",
+        "notes": "Free for commercial/non-commercial use inside finished projects/videos. STRICT: cannot redistribute raw or retargeted/baked FBX/blend animation files (asset stores, GitHub, Drive). Retargeting in Blender does not remove Adobe's rights in the motion data. curl HEAD failed (000); site requires Adobe login. Keep any downloaded FBX local-only and gitignored; ship renders only."
+      },
+      "highlights": ["Huge free mocap-derived clip library", "Auto-rigger for static meshes", "FBX Animation and Character download options"],
+      "recommended_use": "Setup-time/local use only for hard-to-author motions; never commit source or baked actions derived from it."
+    },
+    {
+      "id": "cmu-graphics-lab-mocap",
+      "name": "CMU Graphics Lab Motion Capture Database",
+      "category": "animations",
+      "url": "http://mocap.cs.cmu.edu/",
+      "license": "Mixed",
+      "commit_safe": false,
+      "requires_login": false,
+      "formats": ["ASF/AMC", "C3D", "BVH"],
+      "animated": true,
+      "verified_via": "search_web",
+      "verified_date": "2026-12-26",
+      "compatibility": {
+        "blender_5": "retarget_required",
+        "boux_r6_fit": "retarget_to_7_bone",
+        "notes": "Free for research and commercial products; may not resell the data directly even converted. Original ASF/AMC+C3D; BVH via community conversions. https HEAD failed (000) on 2026-12-26 — fetch via browser/maintained mirror if needed. Do not commit the raw dataset."
+      },
+      "highlights": ["Large professional mocap corpus", "Acknowledgment requested: data obtained from mocap.cs.cmu.edu, NSF EIA-0196217"],
+      "recommended_use": "Motion reference/mining for BouxR6 poses; keep raw BVH out of git."
+    },
+    {
+      "id": "bandai-namco-motion-dataset",
+      "name": "Bandai Namco Research Motion Dataset",
+      "category": "animations",
+      "url": "https://github.com/BandaiNamcoResearchInc/Bandai-Namco-Research-Motiondataset",
+      "license": "Mixed",
+      "commit_safe": false,
+      "requires_login": false,
+      "formats": ["BVH", "JSON"],
+      "animated": true,
+      "verified_via": "http_head",
+      "verified_date": "2026-12-26",
+      "compatibility": {
+        "blender_5": "retarget_required",
+        "boux_r6_fit": "reference_only",
+        "notes": "Repo verified via GitHub API (license field null in API; search results report CC BY-NC 4.0 terms in-repo). BVH with style labels (walk/run/bow/dance/fight across emotional styles); includes Blender/visualization utils. Treat as NON-COMMERCIAL unless upstream terms say otherwise — re-read repo license before any use. Do not commit BVH files."
+      },
+      "highlights": ["3000+ motions across two sub-datasets per search results", "BVH + content/style labels"],
+      "recommended_use": "Reference only for stylized acting beats; not for shipped commercial episodes until license confirmed."
+    },
+    {
+      "id": "rokoko-free-mocap",
+      "name": "Rokoko Free Mocap Resources / Rokoko Studio Starter",
+      "category": "animations",
+      "url": "https://www.rokoko.com",
+      "license": "Proprietary-Free-NoRedist",
+      "commit_safe": false,
+      "requires_login": true,
+      "formats": ["FBX", "BVH"],
+      "animated": true,
+      "verified_via": "http_head",
+      "verified_date": "2026-12-26",
+      "compatibility": {
+        "blender_5": "direct_import",
+        "boux_r6_fit": "retarget_to_7_bone",
+        "notes": "rokoko.com HEAD 200. Free mocap packs usable royalty-free inside finished projects; cannot resell/repackage raw animation files. Downloads/export typically via free Rokoko Studio account. Keep raw files local/gitignored."
+      },
+      "highlights": ["Free walk/run/sport/dance/superhero packs", "FBX/BVH export via Studio"],
+      "recommended_use": "Local motion mining only; do not commit raw clips."
+    },
+    {
+      "id": "sketchfab-cc0-downloadable",
+      "name": "Sketchfab downloadable CC0 models (per-asset)",
+      "category": "characters",
+      "url": "https://sketchfab.com",
+      "license": "Mixed",
+      "commit_safe": false,
+      "requires_login": true,
+      "formats": ["GLB", "FBX", "OBJ"],
+      "animated": true,
+      "verified_via": "http_head",
+      "verified_date": "2026-12-26",
+      "compatibility": {
+        "blender_5": "direct_import",
+        "boux_r6_fit": "kitbash_prop",
+        "notes": "sketchfab.com HEAD 200. Licenses are per-uploader (CC0 exists but must be confirmed on each asset page); downloads require a Sketchfab account. Never assume CC0 from search snippets alone."
+      },
+      "highlights": ["Downloadable + CC0 + Animated filters exist"],
+      "recommended_use": "One-off props/creatures after per-asset license check; record license per asset before any commit."
+    },
+    {
+      "id": "poly-pizza",
+      "name": "Poly Pizza low-poly models",
+      "category": "props",
+      "url": "https://poly.pizza",
+      "license": "Mixed",
+      "commit_safe": false,
+      "requires_login": false,
+      "formats": ["GLB", "GLTF", "OBJ"],
+      "animated": false,
+      "verified_via": "http_head",
+      "verified_date": "2026-12-26",
+      "compatibility": {
+        "blender_5": "direct_import",
+        "boux_r6_fit": "kitbash_prop",
+        "notes": "poly.pizza HEAD 200. Thousands of low-poly models; license is per-asset (CC0 and CC-BY both occur) — check each model page. Site has an Animated filter, but most prop models (e.g. food) are static meshes."
+      },
+      "highlights": ["Fast GLB prop browsing", "Engine-ready low-poly"],
+      "recommended_use": "Quick kitbash props after per-asset license record; static unless asset page says animated."
+    },
+    {
+      "id": "quaternius-stylized-nature",
+      "name": "Quaternius Stylized Nature MegaKit / Ultimate Nature Pack",
+      "category": "environments",
+      "url": "https://quaternius.com",
+      "license": "CC0",
+      "commit_safe": true,
+      "requires_login": false,
+      "formats": ["FBX", "glTF", "OBJ", "blend"],
+      "animated": false,
+      "verified_via": "http_head",
+      "verified_date": "2026-12-26",
+      "compatibility": {
+        "blender_5": "direct_import",
+        "boux_r6_fit": "kitbash_prop",
+        "notes": "Via quaternius.com hub (HEAD 200). Stylized Nature MegaKit lists 110+ nature models (trees/plants/rocks) per search results. CC0."
+      },
+      "highlights": ["Trees, plants, rocks, grass, bushes", "Matches world.blend env_tree/env_rock slots stylistically"],
+      "recommended_use": "Append into world.blend collections (NatureLibrary) as env_* props."
+    },
+    {
+      "id": "quaternius-medieval-village",
+      "name": "Quaternius Medieval Village MegaKit + Fantasy Props MegaKit",
+      "category": "environments",
+      "url": "https://quaternius.com",
+      "license": "CC0",
+      "commit_safe": true,
+      "requires_login": false,
+      "formats": ["FBX", "glTF", "OBJ", "blend"],
+      "animated": false,
+      "verified_via": "search_web",
+      "verified_date": "2026-12-26",
+      "compatibility": {
+        "blender_5": "direct_import",
+        "boux_r6_fit": "kitbash_prop",
+        "notes": "Via quaternius.com hub. Modular village pieces with simultaneous interior/exterior walls; 300+ pieces and 200+ props per listing descriptions in search results. CC0."
+      },
+      "highlights": ["Modular walls/roofs/stairs/doors/windows", "Walk-in interiors", "Market/blacksmith/furniture props"],
+      "recommended_use": "New sets for set_town_street-style shots; convert chosen modules into sets.blend collections."
+    },
+    {
+      "id": "kenney-city-kit",
+      "name": "Kenney City Kit family (City/Roads/Commercial/Industrial)",
+      "category": "environments",
+      "url": "https://kenney.itch.io",
+      "license": "CC0",
+      "commit_safe": true,
+      "requires_login": false,
+      "formats": ["FBX", "OBJ", "glTF"],
+      "animated": false,
+      "verified_via": "http_head",
+      "verified_date": "2026-12-26",
+      "compatibility": {
+        "blender_5": "direct_import",
+        "boux_r6_fit": "kitbash_prop",
+        "notes": "Via kenney.itch.io (HEAD 200); kenney.nl 403 to curl — see gated_sources. Modular buildings/roads/vehicles/streetlights. CC0."
+      },
+      "highlights": ["Buildings, roads, vehicles, signage", "Snap-together flat-shaded style"],
+      "recommended_use": "Town street set dressing; append pieces into world.blend BuildingLibrary."
+    },
+    {
+      "id": "kenney-nature-kit",
+      "name": "Kenney Nature Kit",
+      "category": "environments",
+      "url": "https://kenney.itch.io",
+      "license": "CC0",
+      "commit_safe": true,
+      "requires_login": false,
+      "formats": ["FBX", "OBJ", "glTF"],
+      "animated": false,
+      "verified_via": "http_head",
+      "verified_date": "2026-12-26",
+      "compatibility": {
+        "blender_5": "direct_import",
+        "boux_r6_fit": "kitbash_prop",
+        "notes": "Via kenney.itch.io (HEAD 200). Hundreds of low-poly outdoor models per search results. CC0."
+      },
+      "highlights": ["Trees/plants/rocks/cliffs/terrain blocks"],
+      "recommended_use": "NatureLibrary fill for outdoor sets."
+    },
+    {
+      "id": "kenney-furniture-kit",
+      "name": "Kenney Furniture Kit",
+      "category": "props",
+      "url": "https://kenney.itch.io",
+      "license": "CC0",
+      "commit_safe": true,
+      "requires_login": false,
+      "formats": ["FBX", "OBJ", "glTF"],
+      "animated": false,
+      "verified_via": "http_head",
+      "verified_date": "2026-12-26",
+      "compatibility": {
+        "blender_5": "direct_import",
+        "boux_r6_fit": "kitbash_prop",
+        "notes": "Via kenney.itch.io (HEAD 200). 100+ indoor models (chairs/tables/beds/appliances) per search results. CC0."
+      },
+      "highlights": ["Household furniture and appliances"],
+      "recommended_use": "Interior set dressing for living_room/classroom sets."
+    },
+    {
+      "id": "kaykit-city-builder-bits",
+      "name": "KayKit City Builder Bits 1.0 (GitHub mirror)",
+      "category": "environments",
+      "url": "https://github.com/KayKit-Game-Assets/KayKit-City-Builder-Bits-1.0",
+      "license": "CC0",
+      "commit_safe": true,
+      "requires_login": false,
+      "formats": ["FBX", "glTF", "OBJ"],
+      "animated": false,
+      "verified_via": "search_web",
+      "verified_date": "2026-12-26",
+      "compatibility": {
+        "blender_5": "direct_import",
+        "boux_r6_fit": "kitbash_prop",
+        "notes": "Repo name verified via GitHub API org listing. KayKit packs are CC0 (Adventurers LICENSE fetched directly confirms family terms; re-check this repo LICENSE before committing files)."
+      },
+      "highlights": ["Modular city bits in KayKit style"],
+      "recommended_use": "Town set modules; pair with Kenney City Kit."
+    },
+    {
+      "id": "kaykit-furniture-bits",
+      "name": "KayKit Furniture Bits 1.0 (GitHub mirror)",
+      "category": "props",
+      "url": "https://github.com/KayKit-Game-Assets/KayKit-Furniture-Bits-1.0",
+      "license": "CC0",
+      "commit_safe": true,
+      "requires_login": false,
+      "formats": ["FBX", "glTF", "OBJ"],
+      "animated": false,
+      "verified_via": "search_web",
+      "verified_date": "2026-12-26",
+      "compatibility": {
+        "blender_5": "direct_import",
+        "boux_r6_fit": "kitbash_prop",
+        "notes": "Repo name verified via GitHub API org listing; CC0 per KayKit family (re-check LICENSE before committing)."
+      },
+      "highlights": ["Stylized furniture bits matching KayKit characters"],
+      "recommended_use": "Interior props."
+    },
+    {
+      "id": "kaykit-dungeon-remastered",
+      "name": "KayKit Dungeon Remastered 1.0 (GitHub mirror)",
+      "category": "environments",
+      "url": "https://github.com/KayKit-Game-Assets/KayKit-Dungeon-Remastered-1.0",
+      "license": "CC0",
+      "commit_safe": true,
+      "requires_login": false,
+      "formats": ["FBX", "glTF", "OBJ"],
+      "animated": false,
+      "verified_via": "search_web",
+      "verified_date": "2026-12-26",
+      "compatibility": {
+        "blender_5": "direct_import",
+        "boux_r6_fit": "kitbash_prop",
+        "notes": "Repo name verified via GitHub API org listing; CC0 per KayKit family (re-check LICENSE before committing). Modular walls/floors/stairs/loot/potions."
+      },
+      "highlights": ["Modular dungeon pieces and loot props"],
+      "recommended_use": "Fantasy/dungeon episode sets."
+    },
+    {
+      "id": "poly-haven",
+      "name": "Poly Haven HDRIs, PBR textures, 3D models",
+      "category": "textures_hdri",
+      "url": "https://polyhaven.com",
+      "license": "CC0",
+      "commit_safe": true,
+      "requires_login": false,
+      "formats": ["HDR", "EXR", "PNG", "blend", "glTF"],
+      "animated": false,
+      "verified_via": "http_head",
+      "verified_date": "2026-12-26",
+      "compatibility": {
+        "blender_5": "direct_import",
+        "boux_r6_fit": "workflow",
+        "notes": "polyhaven.com HEAD 200. Every asset CC0 1.0: commercial use, modification and redistribution allowed, no attribution required. HDRI plugs into World Background in place of the flat mood colors in render_blender.py setup_world_and_sun."
+      },
+      "highlights": ["Up to 16k HDRIs", "8k+ PBR texture sets", "Scanned 3D models"],
+      "recommended_use": "Lighting moods (day/sunset/night) and ground/wall PBR for sets; prefer 1k-2k downloads for repo size."
+    },
+    {
+      "id": "ambientcg",
+      "name": "ambientCG PBR materials, HDRIs, 3D models",
+      "category": "textures_hdri",
+      "url": "https://ambientcg.com",
+      "license": "CC0",
+      "commit_safe": true,
+      "requires_login": false,
+      "formats": ["PNG", "JPG", "HDR", "EXR", "blend"],
+      "animated": false,
+      "verified_via": "http_head",
+      "verified_date": "2026-12-26",
+      "compatibility": {
+        "blender_5": "direct_import",
+        "boux_r6_fit": "workflow",
+        "notes": "ambientcg.com HEAD 200. All assets CC0, no registration required per site/search results. Use ColorSpace sRGB for basecolor, Non-Colour for roughness/normal/displacement."
+      },
+      "highlights": ["Large CC0 PBR library", "HDRIs and Substance-style materials"],
+      "recommended_use": "Ground/road/wall materials for sets; keep downloads at 1k-2k in-repo."
+    },
+    {
+      "id": "kenney-audio",
+      "name": "Kenney Audio packs (Impact Sounds, Interface Sounds, RPG Audio, etc.)",
+      "category": "audio_sfx",
+      "url": "https://kenney.itch.io",
+      "license": "CC0",
+      "commit_safe": true,
+      "requires_login": false,
+      "formats": ["WAV", "OGG"],
+      "animated": false,
+      "verified_via": "local_repo",
+      "verified_date": "2026-12-26",
+      "compatibility": {
+        "blender_5": "reference_only",
+        "boux_r6_fit": "audio",
+        "notes": "CC0 per Kenney terms and per town-story-engine assets/sfx/LICENSES.md (Impact/RPG/Interface packs listed as CC0 1.0). Map clips to existing catalog sfx names (boom, ching, gasp, ...)."
+      },
+      "highlights": ["UI/impact/footstep/cloth/door families", "Game-ready WAV"],
+      "recommended_use": "SFX cues in episode audio; the CC0-separable subset of town-story-engine sfx."
+    },
+    {
+      "id": "town-story-engine-sfx",
+      "name": "town-story-engine bundled assets/sfx (141 WAV)",
+      "category": "audio_sfx",
+      "url": "https://github.com/CocajolaOffical/town-story-engine",
+      "license": "Mixed",
+      "commit_safe": false,
+      "requires_login": false,
+      "formats": ["WAV"],
+      "animated": false,
+      "verified_via": "local_repo",
+      "verified_date": "2026-12-26",
+      "compatibility": {
+        "blender_5": "reference_only",
+        "boux_r6_fit": "audio",
+        "notes": "Local copy inspected read-only: 141 .wav files under assets/sfx. Its LICENSES.md: step/hit/punch/metal/wood/plate/cloth/door/ui families are Kenney CC0; bodyfall/whoosh/bird/fire_alarm/bus_pass/amb_* are BigSoundBank royalty-free with 'do not resell the raw sounds'. Commit only the Kenney-derived files (with LICENSES.md retained); keep BigSoundBank files local/setup-time."
+      },
+      "highlights": ["Ready-made town SFX families", "Per-family license split documented in LICENSES.md"],
+      "recommended_use": "Copy Kenney-derived WAVs into episode audio; do not commit the full folder wholesale."
+    },
+    {
+      "id": "freesound-cc0",
+      "name": "Freesound (filter: CC0)",
+      "category": "audio_sfx",
+      "url": "https://freesound.org",
+      "license": "Mixed",
+      "commit_safe": false,
+      "requires_login": true,
+      "formats": ["WAV", "MP3", "FLAC"],
+      "animated": false,
+      "verified_via": "http_head",
+      "verified_date": "2026-12-26",
+      "compatibility": {
+        "blender_5": "reference_only",
+        "boux_r6_fit": "audio",
+        "notes": "freesound.org HEAD 200, but downloads require a free account(login) even for CC0-filtered sounds. License is per-sound: only CC0-filtered items are commit-safe; CC-BY items need attribution recorded per file. See gated_sources."
+      },
+      "highlights": ["Huge CC0-filterable SFX/ambience corpus"],
+      "recommended_use": "Setup-time manual fetch with a personal account; record per-file license before committing."
+    },
+    {
+      "id": "opengameart-cc0-audio",
+      "name": "OpenGameArt CC0 audio (SFX and music collections)",
+      "category": "audio_sfx",
+      "url": "https://opengameart.org",
+      "license": "Mixed",
+      "commit_safe": false,
+      "requires_login": false,
+      "formats": ["WAV", "OGG", "MP3"],
+      "animated": false,
+      "verified_via": "http_head",
+      "verified_date": "2026-12-26",
+      "compatibility": {
+        "blender_5": "reference_only",
+        "boux_r6_fit": "audio",
+        "notes": "opengameart.org HEAD 200. Site mixes licenses (CC0, CC-BY, GPL, etc.) per submission — commit only items whose page states CC0; record attribution for CC-BY items individually."
+      },
+      "highlights": ["Community CC0 SFX/music packs (e.g. '100 CC0 SFX' collections)"],
+      "recommended_use": "Per-item CC0 verification, then audio cues/beds."
+    },
+    {
+      "id": "opengameart-cc0-music",
+      "name": "OpenGameArt CC0 music",
+      "category": "audio_music",
+      "url": "https://opengameart.org",
+      "license": "Mixed",
+      "commit_safe": false,
+      "requires_login": false,
+      "formats": ["OGG", "MP3", "WAV"],
+      "animated": false,
+      "verified_via": "http_head",
+      "verified_date": "2026-12-26",
+      "compatibility": {
+        "blender_5": "reference_only",
+        "boux_r6_fit": "audio",
+        "notes": "Same per-submission license caveat as the SFX entry. Map verified-CC0 loops to catalog beds (bed_piano_soft, bed_ukulele, etc.) and check loop points/loudness against delivery contract (-14 LUFS)."
+      },
+      "highlights": ["Filterable CC0 music submissions"],
+      "recommended_use": "Background beds after per-track license check."
+    },
+    {
+      "id": "cocajola-town-story-engine",
+      "name": "CocajolaOffical/town-story-engine",
+      "category": "reference_repo",
+      "url": "https://github.com/CocajolaOffical/town-story-engine",
+      "license": "MIT",
+      "commit_safe": true,
+      "requires_login": false,
+      "formats": ["blend", "py", "json", "wav"],
+      "animated": true,
+      "verified_via": "local_repo",
+      "verified_date": "2026-12-26",
+      "compatibility": {
+        "blender_5": "reference_only",
+        "boux_r6_fit": "workflow",
+        "notes": "MIT per GitHub API and local LICENSE file (Copyright 2026 Town Story Engine contributors). Local read-only inspection: 35 avatars/*.json + 34 avatars_classic/*.json, bounce/ engine (moves/scenes/render/camera), rbx/ Roblox import + anims, blender/rbx_import.py + props.py, audio_tools/, 152MB assets incl. 141 SFX WAV. Animated via bounce moves and R6-style rigs — reference/workflow source, not a drop-in BouxR6 pack. Bundled third-party assets keep their own licenses (see town-story-engine-sfx)."
+      },
+      "highlights": ["Complete In-This-Town Blender pipeline (plan->voice->render)", "428 stars at check time per GitHub API", "Cast/props/SFX libraries"],
+      "recommended_use": "Workflow reference: staging, camera, SFX cueing, bounce/jump/walk moves; port ideas, re-implement on BouxR6."
+    },
+    {
+      "id": "viewgum-in-this-town-story-skill",
+      "name": "viewgum/in-this-town-story-skill",
+      "category": "reference_repo",
+      "url": "https://github.com/viewgum/in-this-town-story-skill",
+      "license": "CC-BY-4.0",
+      "commit_safe": true,
+      "requires_login": false,
+      "formats": ["md"],
+      "animated": false,
+      "verified_via": "http_head",
+      "verified_date": "2026-12-26",
+      "compatibility": {
+        "blender_5": "reference_only",
+        "boux_r6_fit": "workflow",
+        "notes": "CC-BY-4.0 per GitHub API license field. Scriptwriting skill: rule premise, 11 measured beats, 7 twist kinds, pace/line checker. Attribution required if text is copied."
+      },
+      "highlights": ["Measured story-beat structure for shorts"],
+      "recommended_use": "Script structure reference for episodes."
+    },
+    {
+      "id": "lasenu-roblox-in-this-town",
+      "name": "laSenu/roblox-in-this-town",
+      "category": "reference_repo",
+      "url": "https://github.com/laSenu/roblox-in-this-town",
+      "license": "MIT",
+      "commit_safe": true,
+      "requires_login": false,
+      "formats": ["md"],
+      "animated": false,
+      "verified_via": "http_head",
+      "verified_date": "2026-12-26",
+      "compatibility": {
+        "blender_5": "reference_only",
+        "boux_r6_fit": "workflow",
+        "notes": "GitHub API reports NOASSERTION but the repo LICENSE file fetched via API is MIT (Copyright 2026 the roblox-in-this-town contributors) — trust the LICENSE file. Roblox Studio MCP workflow skill: R6 characters, faces, cameras, ~75 pitfalls. Studio-oriented; adapt concepts to Blender."
+      },
+      "highlights": ["478 stars at check time per GitHub API", "Pitfall checklist for R6 shorts"],
+      "recommended_use": "QA/pitfall reference for staging and cameras."
+    },
+    {
+      "id": "stupi9-snx-style-skills",
+      "name": "Stupi9/snx-style-skills",
+      "category": "reference_repo",
+      "url": "https://github.com/Stupi9/snx-style-skills",
+      "license": "MIT",
+      "commit_safe": true,
+      "requires_login": false,
+      "formats": ["md", "py"],
+      "animated": false,
+      "verified_via": "http_head",
+      "verified_date": "2026-12-26",
+      "compatibility": {
+        "blender_5": "reference_only",
+        "boux_r6_fit": "workflow",
+        "notes": "MIT per GitHub API. Blender 4.2+ skills for Roblox-look shorts: style measurement, blocky rigs, camera movement, 3D bug checks. Version target is older than Blender 5.x — treat measurements as reference, re-verify in 5.x."
+      },
+      "highlights": ["Blender-native blocky style/camera/bugcheck skills"],
+      "recommended_use": "Camera/style QA reference."
+    },
+    {
+      "id": "vladgermanyuk-in-this-town-3d",
+      "name": "vladgermanyuk/in-this-town-3d",
+      "category": "reference_repo",
+      "url": "https://github.com/vladgermanyuk/in-this-town-3d",
+      "license": "MIT",
+      "commit_safe": true,
+      "requires_login": false,
+      "formats": ["md"],
+      "animated": false,
+      "verified_via": "http_head",
+      "verified_date": "2026-12-26",
+      "compatibility": {
+        "blender_5": "reference_only",
+        "boux_r6_fit": "workflow",
+        "notes": "MIT per GitHub API. Claude Code skill: Blender Roblox-style shorts end-to-end (voice/captions/sound). 0 stars at check time — inspect before relying on any specifics."
+      },
+      "highlights": ["End-to-end Blender skill prompt"],
+      "recommended_use": "Secondary workflow reference; verify claims against this repo's own code/docs."
+    },
+    {
+      "id": "harishisonline-rblx-animates-skill",
+      "name": "Harishisonline/rblx-animates-skill",
+      "category": "reference_repo",
+      "url": "https://github.com/Harishisonline/rblx-animates-skill",
+      "license": "MIT",
+      "commit_safe": true,
+      "requires_login": false,
+      "formats": ["md", "py"],
+      "animated": false,
+      "verified_via": "http_head",
+      "verified_date": "2026-12-26",
+      "compatibility": {
+        "blender_5": "reference_only",
+        "boux_r6_fit": "workflow",
+        "notes": "GitHub API reports NOASSERTION but repo LICENSE file fetched via API is MIT (Copyright 2026 Harish Pradhan); repo also carries ASSET_LICENSES.md — read it before reusing bundled assets. Claude skill + Blender kit (kit/, skills/, scripts/)."
+      },
+      "highlights": ["Blender kit + story skill for rblxanimates-style reels"],
+      "recommended_use": "Workflow/kit reference; honor its ASSET_LICENSES.md per-asset terms."
+    },
+    {
+      "id": "blender-studio-open-movies",
+      "name": "Blender Studio open-movie production files",
+      "category": "reference_repo",
+      "url": "https://studio.blender.org",
+      "license": "CC-BY-4.0",
+      "commit_safe": false,
+      "requires_login": true,
+      "formats": ["blend"],
+      "animated": true,
+      "verified_via": "search_web",
+      "verified_date": "2026-12-26",
+      "compatibility": {
+        "blender_5": "reference_only",
+        "boux_r6_fit": "workflow",
+        "notes": "studio.blender.org HEAD 302. Open-movie assets are generally CC-BY (attribution to Blender Studio/contributors required), but bulk production-file downloads sit behind a paid Blender Studio subscription; some curated items are free via Blender Extensions. commit_safe=false here means 'do not bulk-commit; fetch selectively with attribution recorded'."
+      },
+      "highlights": ["Production rigs/scenes from open movies"],
+      "recommended_use": "Selective reference/technique study only."
+    },
+    {
+      "id": "blenderkit-free",
+      "name": "BlenderKit free tier (CC0 + Royalty-Free mixed)",
+      "category": "textures_hdri",
+      "url": "https://www.blenderkit.com",
+      "license": "Mixed",
+      "commit_safe": false,
+      "requires_login": true,
+      "formats": ["blend", "HDR", "PNG"],
+      "animated": true,
+      "verified_via": "search_web",
+      "verified_date": "2026-12-26",
+      "compatibility": {
+        "blender_5": "direct_import",
+        "boux_r6_fit": "kitbash_prop",
+        "notes": "blenderkit.com HEAD 301. Free account required to download via the add-on even for CC0 items. License is per-asset (CC0 vs Royalty-Free) — record it per asset; Royalty-Free assets must not be redistributed as stock. Animated items exist but verify per asset."
+      },
+      "highlights": ["In-Blender asset browser", "Models/materials/HDRI/scene assets"],
+      "recommended_use": "Manual setup-time pulls only; prefer Poly Haven/ambientCG for commit-safe equivalents."
+    }
+  ],
+  "gated_sources": [
+    {
+      "url": "https://kenney.nl",
+      "reason": "HTTP 403 to curl HEAD on 2026-12-26 (bot/origin protection). Use https://kenney.itch.io mirror instead. Do not attempt bypass.",
+      "action": "skip; use itch.io mirror"
+    },
+    {
+      "url": "https://mixamo.com",
+      "reason": "Requires Adobe account login; also Proprietary-Free-NoRedist (raw/retargeted FBX redistribution prohibited). curl HEAD returned 000.",
+      "action": "local/setup-time use only if a human logs in themselves; never commit files"
+    },
+    {
+      "url": "https://mocap.cs.cmu.edu",
+      "reason": "curl HEAD failed (000) on 2026-12-26; raw data also must not be resold/committed.",
+      "action": "skip direct fetch; use a maintained BVH conversion mirror if needed, keep out of git"
+    },
+    {
+      "url": "https://freesound.org (downloads)",
+      "reason": "Login required to download even CC0-filtered sounds.",
+      "action": "manual fetch by account holder; record per-file license"
+    },
+    {
+      "url": "https://www.blenderkit.com",
+      "reason": "Free account required via BlenderKit add-on to download free/CC0 items.",
+      "action": "manual setup-time fetch only"
+    },
+    {
+      "url": "https://sketchfab.com (downloads)",
+      "reason": "Account required to download; license is per-uploader.",
+      "action": "manual per-asset license check before any use"
+    },
+    {
+      "url": "https://www.rokoko.com (Studio downloads)",
+      "reason": "Free Rokoko Studio account typically required; raw-clip redistribution prohibited.",
+      "action": "local use only; never commit raw clips"
+    },
+    {
+      "url": "https://kaylousberg.itch.io/kaykit-character-pack-adventurers",
+      "reason": "HTTP 404 at HEAD-check time (slug stale/renamed).",
+      "action": "use verified GitHub mirror KayKit-Game-Assets/KayKit-Character-Pack-Adventures-1.0"
+    },
+    {
+      "url": "https://studio.blender.org (bulk files)",
+      "reason": "Bulk production-file downloads require paid Blender Studio subscription (content itself generally CC-BY).",
+      "action": "selective/manual only, with attribution"
+    }
+  ]
+}

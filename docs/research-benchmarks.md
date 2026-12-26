@@ -1,5 +1,7 @@
 # Research Benchmarks
 
+> [!NOTE] Distilled guides in [`../references/README.md`](../references/README.md): [`inthistown-io-teardown.md`](../references/inthistown-io-teardown.md), [`viral-look-bible.md`](../references/viral-look-bible.md), [`story-patterns-and-hooks.md`](../references/story-patterns-and-hooks.md), [`voice-and-music-recipes.md`](../references/voice-and-music-recipes.md), [`open-source-ecosystem.md`](../references/open-source-ecosystem.md).
+
 Evidence-based targets behind the pipeline's defaults. All figures below come from the production workspace's research archive (external to this repo; provenance only):
 
 - `research/inthistown_architecture.md` — site pipeline, sample film measurements, script stats, voice/audio tests

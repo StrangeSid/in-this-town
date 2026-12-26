@@ -63,12 +63,14 @@ in-this-town/
 ├── requirements.txt           # Python deps (kokoro-onnx, faster-whisper, soundfile, numpy, pillow)
 ├── .gitignore                 # Ignores .venv, models/, decoded/generated audio, frames, frames_final, renders/*.mp4, .tmp
 ├── .github/workflows/validate.yml  # CI: unit tests, manifest validation, beat check
-├── scripts/                   # Episode scaffolding, manifest validator, beat checker, unit tests
-├── docs/                      # Architecture, workflow, standards, story/audio/QA playbooks + roadmap
+├── scripts/                   # Episode scaffolding, manifest validator, beat checker, unit tests, list_external_assets.py
+├── references/                # 8 distilled creator/site reference guides (see references/README.md)
+├── docs/                      # Architecture, workflow, standards, story/audio/QA playbooks + roadmap + external-assets-catalog.md
 ├── skills/in-this-town/       # Agent skill + stage references (script, voice-and-audio, blender, camera-and-places, qa)
 ├── assets/
 │   ├── README.md              # Asset pack notes
 │   ├── catalog.json           # Authoritative machine asset registry
+│   ├── external/              # sources.json + README.md (downloaded packs/ gitignored)
 │   └── blender/               # rigs.blend, world.blend, vfx.blend, sets.blend, faces/, hair/, overlays_preview/
 ├── tools/                     # Pipeline CLIs (gen_voice, qa_transcribe, build_plan, gen_audio, assemble, qa_gate, ...)
 │   ├── blender/               # animations.py, build_assets.py, render_blender.py
@@ -160,6 +162,8 @@ Notes: pass `EPISODE=...` explicitly to Make targets (the default is `episodes/0
 | [docs/iteration-playbook.md](docs/iteration-playbook.md) | Fast change→command→gate matrix, previews/targeted renders, recovery, hygiene |
 | [docs/agent-playbook.md](docs/agent-playbook.md) | Agent roles, load-stage routing, focus checklist, handoff templates, lock protocol |
 | [docs/research-benchmarks.md](docs/research-benchmarks.md) | Evidence-based targets and scorecard vs measured reference |
+| [references/README.md](references/README.md) | 8 distilled creator/site reference guides: winning patterns, hooks, staging recipes, blueprints |
+| [docs/external-assets-catalog.md](docs/external-assets-catalog.md) | Verified CC0 external animated packs + gated-source policy (never bypass CAPTCHAs/anti-bot/login walls) |
 | [docs/roadmap.md](docs/roadmap.md) | Known gaps, P0/P1/P2 refactors and acceptance criteria |
 
 Known implementation gaps (legacy Ep1 scene-ID coupling, 16:9 encode path, unwired overlays, manual G3) are tracked with acceptance criteria in [docs/roadmap.md](docs/roadmap.md).

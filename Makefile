@@ -2,7 +2,7 @@ PYTHON ?= python3
 BLENDER ?= blender
 EPISODE ?= episodes/01-mini-tear-tax
 
-.PHONY: help new validate beat test stills render voice align plan audio assemble qa
+.PHONY: help new validate beat test stills render voice align plan audio assemble qa external
 
 help:
 	@echo "In This Town — production targets"
@@ -19,6 +19,7 @@ help:
 	@echo "  make render [EPISODE=...]              Blender full render -> frames/"
 	@echo "  make assemble [EPISODE=...]            Mix, caption, encode -> renders/"
 	@echo "  make qa [EPISODE=...]                  Run automated QA gates G1,G2,G4,G5,G6"
+	@echo "  make external                          List external asset packs (sources.json)"
 	@echo ""
 	@echo "Vars: EPISODE=$(EPISODE) PYTHON=$(PYTHON) BLENDER=$(BLENDER)"
 
@@ -58,3 +59,6 @@ assemble:
 
 qa:
 	$(PYTHON) tools/qa_gate.py --work $(EPISODE)
+
+external:
+	$(PYTHON) scripts/list_external_assets.py --list

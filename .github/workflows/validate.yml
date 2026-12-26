@@ -29,3 +29,8 @@ jobs:
 
       - name: Run story beat check
         run: python3 scripts/beat_check.py episodes/01-mini-tear-tax
+
+      - name: Validate external asset sources
+        run: |
+          python3 -m json.tool assets/external/sources.json >/dev/null
+          python3 scripts/list_external_assets.py --json >/dev/null

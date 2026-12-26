@@ -1,5 +1,7 @@
 # Asset Standard
 
+> [!NOTE] Verified external animated packs: [`external-assets-catalog.md`](external-assets-catalog.md), machine list [`../assets/external/sources.json`](../assets/external/sources.json), helper [`../scripts/list_external_assets.py`](../scripts/list_external_assets.py) (`make external`). Never bypass CAPTCHAs/anti-bot/login walls for gated sources.
+
 Authoritative machine registry: [`assets/catalog.json`](../assets/catalog.json). Episodes select and configure these assets via `episode.json`; they do not rebuild infrastructure. Pack usage notes live in [`assets/README.md`](../assets/README.md).
 
 ## Invariants

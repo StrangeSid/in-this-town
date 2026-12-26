@@ -17,6 +17,8 @@ Load **only** the reference file for the stage you are actively working on.
 | Blender assets, animation, cinematography (Primary) | `docs/asset-standard.md` + `docs/animation-and-cinematography.md` + `references/blender.md` + `assets/catalog.json` | `tools/blender/build_assets.py`, `tools/blender/animations.py`, `tools/blender/render_blender.py`, `tools/make_anime_faces.py`, `tools/overlays.py` |
 | Roblox Studio sets & stills (Secondary) | `references/camera-and-places.md` | `tools/stills.py`, `tools/render.py`, `tools/studio_client.py`, `tools/make_faces.py`, `tools/luau/boux_lib.lua` |
 | QA, render assembly, delivery | `docs/qa-gates.md` + `docs/workflow.md` + `references/qa.md` | `tools/qa_gate.py`, `tools/assemble.py`, `tools/render.py`, `templates/shot_card.md` |
+| Creative / staging / hook refs | `references/README.md` (8 distilled guides: patterns, hooks, staging recipes, blueprints) | — |
+| External animated packs | `docs/external-assets-catalog.md` + `assets/external/sources.json` (verified CC0 packs; never bypass gated sources — no CAPTCHA/anti-bot/login-wall bypass) | `scripts/list_external_assets.py` (`make external`) |
 
 ## Non-Negotiable Rules
 

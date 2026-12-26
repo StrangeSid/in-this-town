@@ -15,6 +15,7 @@ Load **only** the docs/references for the stage you are actively working on; use
 
 | Current stage / task | Load | Primary tools | Required evidence |
 |---|---|---|---|
+| Creative refs / external assets | [references/README.md](references/README.md) (winning film patterns, hooks, staging recipes, blueprints), [docs/external-assets-catalog.md](docs/external-assets-catalog.md) (CC0 animated packs & gated-source policy: never bypass CAPTCHAs/anti-bot/login walls) | `make external`, `scripts/list_external_assets.py` | Ref consulted before scripting/staging; external pack verified in catalog |
 | Scaffold / manifest | [docs/architecture.md](docs/architecture.md#episodejson-manifest), [schemas/episode.schema.json](schemas/episode.schema.json), [templates/episode.json](templates/episode.json) | `make new`, `make validate`, `make beat` | Schema validation pass |
 | 1. Script / story | [docs/story-format.md](docs/story-format.md), [skills/in-this-town/references/script.md](skills/in-this-town/references/script.md), [templates/script.md](templates/script.md), [templates/shot_card.md](templates/shot_card.md) | Edit `script.md`, `episode.json -> lines[]`, `audio/lines_txt/*.txt` | G1 pass (`make beat` + `qa_gate --gates G1`) |
 | 2–4. Voice, alignment, plan | [docs/voice-and-audio.md](docs/voice-and-audio.md), [skills/in-this-town/references/voice-and-audio.md](skills/in-this-town/references/voice-and-audio.md) | `gen_voice.py`, `qa_transcribe.py`, `build_plan.py` | G2 pass, narrator centroid `>= 1.15x`, valid `plan.json` |

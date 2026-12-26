@@ -18,3 +18,4 @@ episodes/*/renders/*.mp4
 *.blend1
 .pytest_cache/
 *.swp
+assets/external/packs/
