@@ -1,0 +1,582 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'><rect width='16' height='16' rx='2' fill='%230E101A'/><rect x='2' y='2' width='5' height='5' fill='%2338e4f0'/><rect x='9' y='2' width='5' height='5' fill='%23ff8266'/><rect x='2' y='9' width='5' height='5' fill='%237cd464'/><rect x='9' y='9' width='5' height='5' fill='%23ffd066'/></svg>" />
+  <title>STYLE-001 — True-3D Retro / HD-Pixel / PS2 / PS3 / Emerald / Wonderhop Comparison</title>
+  <style>
+    :root {
+      --bg: #0d0f19;
+      --panel: #151829;
+      --border: #272e4e;
+      --text: #f4efe6;
+      --muted: #93a4be;
+      --cyan: #4cc9f0;
+      --amber: #ffd166;
+      --coral: #ff8266;
+      --mint: #7cd464;
+    }
+    * { box-sizing: border-box; }
+    html, body {
+      margin: 0; padding: 0; width: 100%; height: 100%;
+      background: var(--bg); color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Avenir Next", "Segoe UI", sans-serif;
+      overflow: hidden;
+    }
+    #app {
+      display: grid;
+      grid-template-columns: 1fr 370px;
+      width: 100vw; height: 100vh;
+    }
+    #stage-wrap {
+      position: relative;
+      display: flex; flex-direction: column;
+      align-items: center; justify-content: center;
+      background: radial-gradient(circle at 50% 42%, #1e2444 0%, #0b0d16 84%);
+      overflow: hidden;
+      padding: 14px;
+    }
+    #hud-top {
+      position: absolute; top: 14px; left: 14px; z-index: 6;
+      display: flex; gap: 8px; flex-wrap: wrap; pointer-events: none;
+    }
+    .pill {
+      background: rgba(14, 16, 28, 0.88);
+      border: 1.5px solid #252c4a;
+      border-radius: 6px;
+      padding: 4px 9px;
+      font-size: 11.5px; font-weight: 700;
+      letter-spacing: 0.03em;
+      color: var(--text);
+      backdrop-filter: blur(6px);
+    }
+    .pill strong { color: var(--cyan); }
+    .pill.amber strong { color: var(--amber); }
+    .pill.mint strong { color: var(--mint); }
+    #stage-frame {
+      position: relative;
+      background: #0a0c14;
+      border: 2px solid var(--border);
+      border-radius: 10px;
+      overflow: hidden;
+      box-shadow: 0 20px 56px rgba(0, 0, 0, 0.65);
+      flex: 0 0 auto;
+    }
+    #gl-canvas {
+      display: block; width: 100%; height: 100%;
+      touch-action: none; cursor: grab; z-index: 1;
+    }
+    #gl-canvas:active { cursor: grabbing; }
+    #split-overlay {
+      position: absolute; inset: 0; pointer-events: none; z-index: 4; display: none;
+    }
+    #split-overlay.active { display: block; }
+    #split-line {
+      position: absolute; top: 0; bottom: 0; left: 50%; width: 2px;
+      background: rgba(255, 255, 255, 0.92);
+      box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.55);
+      transform: translateX(-1px);
+    }
+    #split-line::after {
+      content: "↔"; position: absolute; top: 50%; left: 50%;
+      transform: translate(-50%, -50%);
+      width: 28px; height: 28px; border-radius: 50%;
+      background: #ffffff; color: #101322;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 14px; font-weight: 800;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.5);
+    }
+    #split-badge-l, #split-badge-r {
+      position: absolute; bottom: 14px;
+      background: rgba(12, 14, 26, 0.86);
+      border: 1.5px solid rgba(255,255,255,0.24);
+      border-radius: 6px; padding: 4px 10px;
+      font-size: 11px; font-weight: 800; letter-spacing: 0.04em;
+      color: #fff;
+    }
+    #split-badge-l { left: 14px; }
+    #split-badge-r { right: 14px; }
+
+    #bottom-bar {
+      margin-top: 10px; width: 100%;
+      display: flex; align-items: center; justify-content: space-between;
+      gap: 10px; font-size: 11.5px; color: var(--muted);
+    }
+
+    #sidebar {
+      background: var(--panel);
+      border-left: 1px solid var(--border);
+      padding: 16px 15px;
+      overflow-y: auto;
+      display: flex; flex-direction: column; gap: 14px;
+    }
+    h1 {
+      margin: 0; font-size: 15.5px; letter-spacing: 0.04em;
+      font-weight: 800; color: var(--amber);
+    }
+    .sub { margin: 4px 0 0; font-size: 11.5px; color: var(--muted); line-height: 1.42; }
+    .section { display: flex; flex-direction: column; gap: 7px; }
+    .section-title {
+      font-size: 10.5px; font-weight: 800; letter-spacing: 0.1em;
+      text-transform: uppercase; color: var(--cyan);
+    }
+    .style-grid {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 6px;
+    }
+    .style-btn {
+      display: flex; flex-direction: column; align-items: flex-start; gap: 2px;
+      background: #1e2440; color: var(--text);
+      border: 2px solid #0c0f1d; border-radius: 7px;
+      padding: 7px 8px; cursor: pointer; text-align: left;
+      transition: transform 0.08s ease, background 0.12s ease, border-color 0.12s ease;
+    }
+    .style-btn:hover { background: #293158; }
+    .style-btn:active { transform: translateY(1px); }
+    .style-btn.active {
+      border-color: var(--cyan);
+      background: #24365e;
+    }
+    .style-btn .st-top {
+      display: flex; align-items: center; gap: 6px; width: 100%;
+    }
+    .style-btn .badge {
+      display: inline-flex; align-items: center; justify-content: center;
+      width: 18px; height: 18px; border-radius: 4px;
+      font-size: 11px; font-weight: 900; color: #0e101a;
+      flex: 0 0 auto;
+    }
+    .style-btn .st-name { font-size: 11px; font-weight: 800; line-height: 1.15; }
+    .style-btn .st-meta { font-size: 10px; color: var(--muted); line-height: 1.2; }
+
+    .row { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
+    .row-3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 5px; }
+    button.ctrl {
+      background: #22284a; color: var(--text);
+      border: 2px solid #0b0d18; border-radius: 6px;
+      padding: 6px 8px; font-size: 11.5px; font-weight: 700;
+      cursor: pointer; text-align: center;
+      transition: background 0.1s ease;
+    }
+    button.ctrl:hover { background: #2f3865; }
+    button.ctrl.active { background: var(--cyan); color: #101322; border-color: #101322; }
+    label.toggle {
+      display: flex; align-items: center; gap: 8px;
+      font-size: 12px; font-weight: 600; cursor: pointer;
+    }
+    label.toggle input { accent-color: var(--cyan); width: 15px; height: 15px; }
+    select {
+      width: 100%; background: #1b203c; color: var(--text);
+      border: 1.5px solid #2d355c; border-radius: 6px;
+      padding: 6px 8px; font-size: 11.5px; font-weight: 700;
+    }
+    input[type="range"] { width: 100%; accent-color: var(--cyan); }
+    .meta {
+      font-size: 11px; color: var(--muted); line-height: 1.55;
+      word-break: break-word;
+    }
+    .meta code { color: var(--amber); font-family: Menlo, monospace; font-size: 10px; }
+    #status-box {
+      background: rgba(10, 12, 22, 0.78);
+      border: 1px solid var(--border);
+      border-radius: 6px; padding: 8px 10px;
+      font-size: 11px; color: var(--mint); min-height: 34px; line-height: 1.45;
+    }
+    .swatches { display: flex; gap: 5px; margin-top: 3px; }
+    .swatch {
+      width: 18px; height: 14px; border-radius: 3px;
+      border: 1px solid rgba(255,255,255,0.28);
+    }
+    @media (max-width: 960px) {
+      #app { grid-template-columns: 1fr; grid-template-rows: 1fr auto; }
+      #sidebar { border-left: none; border-top: 1px solid var(--border); max-height: 46vh; }
+    }
+  </style>
+  <script type="importmap">
+  {
+    "imports": {
+      "three": "/vendor/three/build/three.module.js",
+      "three/addons/": "/vendor/three/examples/jsm/"
+    }
+  }
+  </script>
+</head>
+<body>
+  <div id="app">
+    <div id="stage-wrap">
+      <div id="hud-top">
+        <div class="pill">Style: <strong id="hud-style">A · Smooth N.SEKAI</strong></div>
+        <div class="pill">Res: <strong id="hud-res">--</strong></div>
+        <div class="pill amber">FPS: <strong id="hud-fps">--</strong></div>
+        <div class="pill amber">Draws: <strong id="hud-calls">--</strong></div>
+        <div class="pill mint">Tris: <strong id="hud-tris">--</strong></div>
+        <div class="pill">WebGL2: <strong id="hud-webgl2">--</strong></div>
+      </div>
+      <div id="stage-frame">
+        <canvas id="gl-canvas"></canvas>
+        <div id="split-overlay">
+          <div id="split-line"></div>
+          <div id="split-badge-l">A · Smooth N.SEKAI</div>
+          <div id="split-badge-r">B · Wonderhop Crisp Toy-Cel</div>
+        </div>
+      </div>
+      <div id="bottom-bar">
+        <span>Drag to orbit · Scroll to zoom · Right-drag to pan · Drag split handle when Split mode active</span>
+        <span id="hud-cam-mode">CAMS: WIDE DIORAMA</span>
+      </div>
+    </div>
+
+    <aside id="sidebar">
+      <div>
+        <h1>TRUE-3D STYLE MATRIX</h1>
+        <p class="sub">Identical 3D diorama (BouxR6 v2.5 + Gold Goblet + KayKit Castle + Oak Tree + Lantern) rendered in 6 distinct true-3D styles.</p>
+      </div>
+
+      <div class="section">
+        <div class="section-title">Style Presets (A–F)</div>
+        <div class="style-grid" id="style-buttons"></div>
+        <div class="swatches" id="style-swatches"></div>
+      </div>
+
+      <div class="section">
+        <div class="section-title">Split-Screen Compare</div>
+        <label class="toggle"><input id="chk-split" type="checkbox" /> Enable Split-Screen (A vs B)</label>
+        <div class="row">
+          <div>
+            <div class="meta" style="margin-bottom:3px;">Left Style</div>
+            <select id="sel-split-l"></select>
+          </div>
+          <div>
+            <div class="meta" style="margin-bottom:3px;">Right Style</div>
+            <select id="sel-split-r"></select>
+          </div>
+        </div>
+        <input id="rng-split" type="range" min="10" max="90" value="50" step="1" />
+      </div>
+
+      <div class="section">
+        <div class="section-title">Camera Framing</div>
+        <div class="row-3">
+          <button class="ctrl active" data-cam="wide">Wide</button>
+          <button class="ctrl" data-cam="closeup">Close-Up</button>
+          <button class="ctrl" data-cam="short">9:16 Short</button>
+        </div>
+        <button class="ctrl" id="btn-reset-cam">Reset Orbit Camera</button>
+      </div>
+
+      <div class="section">
+        <div class="section-title">Render Resolution</div>
+        <div class="row">
+          <button class="ctrl active" data-res="auto">Preset Auto</button>
+          <button class="ctrl" data-res="1080p">1080p</button>
+          <button class="ctrl" data-res="540p">540p crisp</button>
+          <button class="ctrl" data-res="360p">360p retro</button>
+        </div>
+      </div>
+
+      <div class="section">
+        <div class="section-title">Live Shader Overrides</div>
+        <label class="toggle"><input id="chk-dither" type="checkbox" /> Force 4×4 Bayer Dither + 5-bit</label>
+        <label class="toggle"><input id="chk-outlines" type="checkbox" /> Force 3D Ink Outlines (Hull / Edge)</label>
+      </div>
+
+      <div class="section">
+        <div class="section-title">Style Telemetry</div>
+        <div id="status-box">Loading CC0 assets &amp; building 6 true-3D styles...</div>
+        <div class="meta" id="style-specs"></div>
+        <div class="meta" id="gpu-info">Probing GPU...</div>
+      </div>
+    </aside>
+  </div>
+
+  <script type="module">
+    import * as THREE from "three";
+    import { OrbitControls } from "three/addons/controls/OrbitControls.js";
+    import {
+      STYLE_IDS,
+      STYLE_PRESETS,
+      loadSharedDioramaAssets,
+      StyleDioramaRenderer,
+    } from "./src/style_presets.mjs";
+
+    const glCanvas = document.getElementById("gl-canvas");
+    const frameEl = document.getElementById("stage-frame");
+    const splitOverlay = document.getElementById("split-overlay");
+    const splitLine = document.getElementById("split-line");
+    const splitBadgeL = document.getElementById("split-badge-l");
+    const splitBadgeR = document.getElementById("split-badge-r");
+    const hudStyle = document.getElementById("hud-style");
+    const hudRes = document.getElementById("hud-res");
+    const hudFps = document.getElementById("hud-fps");
+    const hudCalls = document.getElementById("hud-calls");
+    const hudTris = document.getElementById("hud-tris");
+    const hudWebgl2 = document.getElementById("hud-webgl2");
+    const hudCamMode = document.getElementById("hud-cam-mode");
+    const styleButtonsEl = document.getElementById("style-buttons");
+    const swatchesEl = document.getElementById("style-swatches");
+    const statusBox = document.getElementById("status-box");
+    const styleSpecs = document.getElementById("style-specs");
+    const gpuInfoEl = document.getElementById("gpu-info");
+    const chkSplit = document.getElementById("chk-split");
+    const selSplitL = document.getElementById("sel-split-l");
+    const selSplitR = document.getElementById("sel-split-r");
+    const rngSplit = document.getElementById("rng-split");
+    const chkDither = document.getElementById("chk-dither");
+    const chkOutlines = document.getElementById("chk-outlines");
+
+    let diorama = null;
+    let controls = null;
+    let loopPaused = false;
+    let lastTs = performance.now();
+    let fpsAcc = 0, fpsCount = 0;
+
+    function resizeStage() {
+      if (!diorama) return;
+      const wrap = document.getElementById("stage-wrap");
+      const rect = wrap.getBoundingClientRect();
+      const availW = Math.max(320, rect.width - 28);
+      const availH = Math.max(280, rect.height - 62);
+      const aspect = diorama.cameraMode === "short" ? 9 / 16 : 4 / 3;
+      let w = availW, h = w / aspect;
+      if (h > availH) { h = availH; w = h * aspect; }
+      frameEl.style.width = `${Math.floor(w)}px`;
+      frameEl.style.height = `${Math.floor(h)}px`;
+      const bufW = Math.min(1440, Math.round(w));
+      const bufH = Math.round(bufW / aspect);
+      diorama.setSize(bufW, bufH);
+    }
+
+    function updateTelemetryUI() {
+      if (!diorama) return;
+      const id = diorama.activeStyleId;
+      const p = STYLE_PRESETS[id];
+      hudStyle.textContent = `${p.letter} · ${p.title}`;
+      const [iw, ih] = diorama.getInternalResolution(id, diorama.width, diorama.height);
+      hudRes.textContent = `${iw}×${ih} → ${diorama.width}×${diorama.height}`;
+      hudCamMode.textContent = `CAM: ${diorama.cameraMode.toUpperCase()} (${(diorama.camera.aspect).toFixed(2)}:1)`;
+
+      swatchesEl.innerHTML = p.swatches
+        .map((c) => `<span class="swatch" style="background:${c}" title="${c}"></span>`)
+        .join("");
+
+      styleSpecs.innerHTML = `
+        <code>${p.tag}</code> · outline <code>${p.outlinePx}px</code><br />
+        Tex: <code>${p.textureRes.label}</code><br />
+        Dither: <code>${p.dither.enabled ? p.dither.bayer + " + 5-bit" : "None (8-bit)"}</code><br />
+        Tone: <code>${p.shaderParams.toneMapping}</code> · Exp <code>${p.shaderParams.exposure}</code>
+      `;
+
+      if (diorama.splitMode) {
+        const lp = STYLE_PRESETS[diorama.splitLeftId];
+        const rp = STYLE_PRESETS[diorama.splitRightId];
+        splitBadgeL.textContent = `${lp.letter} · ${lp.title}`;
+        splitBadgeR.textContent = `${rp.letter} · ${rp.title}`;
+      }
+    }
+
+    function buildUI() {
+      // Style buttons
+      styleButtonsEl.innerHTML = "";
+      for (const id of STYLE_IDS) {
+        const p = STYLE_PRESETS[id];
+        const btn = document.createElement("button");
+        btn.className = "style-btn";
+        btn.dataset.style = id;
+        btn.innerHTML = `
+          <div class="st-top">
+            <span class="badge" style="background:${p.badgeColor}">${p.letter}</span>
+            <span class="st-name">${p.title.split("(")[0].trim()}</span>
+          </div>
+          <span class="st-meta">${p.tag}</span>
+        `;
+        btn.addEventListener("click", () => {
+          diorama.setStyle(id);
+          document.querySelectorAll(".style-btn").forEach((b) => b.classList.toggle("active", b.dataset.style === id));
+          updateTelemetryUI();
+        });
+        styleButtonsEl.appendChild(btn);
+      }
+
+      // Split selectors
+      selSplitL.innerHTML = "";
+      selSplitR.innerHTML = "";
+      for (const id of STYLE_IDS) {
+        const p = STYLE_PRESETS[id];
+        const optL = document.createElement("option");
+        optL.value = id; optL.textContent = `${p.letter} · ${p.title}`;
+        selSplitL.appendChild(optL);
+        const optR = optL.cloneNode(true);
+        selSplitR.appendChild(optR);
+      }
+      selSplitL.value = "A_SMOOTH_NSEKAI";
+      selSplitR.value = "B_WONDERHOP_CEL";
+
+      chkSplit.addEventListener("change", () => {
+        diorama.setSplitMode(chkSplit.checked, selSplitL.value, selSplitR.value);
+        splitOverlay.classList.toggle("active", chkSplit.checked);
+        splitsyncUI();
+        updateTelemetryUI();
+      });
+      selSplitL.addEventListener("change", () => {
+        diorama.setSplitMode(chkSplit.checked, selSplitL.value, selSplitR.value);
+        updateTelemetryUI();
+      });
+      selSplitR.addEventListener("change", () => {
+        diorama.setSplitMode(chkSplit.checked, selSplitL.value, selSplitR.value);
+        updateTelemetryUI();
+      });
+      rngSplit.addEventListener("input", () => {
+        const pct = Number(rngSplit.value);
+        diorama.splitRatio = pct / 100;
+        splitLine.style.left = `${pct}%`;
+      });
+
+      // Camera mode buttons
+      document.querySelectorAll("[data-cam]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const mode = btn.dataset.cam;
+          document.querySelectorAll("[data-cam]").forEach((b) => b.classList.toggle("active", b === btn));
+          diorama.setCameraMode(mode, diorama.width / diorama.height);
+          controls.target.set(...diorama.camera.position.clone().sub(diorama.camera.position.clone().sub(new THREE.Vector3(
+            -0.05, 2.55, -0.35
+          ))));
+          // Sync OrbitControls target to mode
+          const cfgTarget = {
+            wide: new THREE.Vector3(-0.05, 2.55, -0.35),
+            closeup: new THREE.Vector3(-0.05, 4.06, 0.42),
+            short: new THREE.Vector3(-0.02, 2.72, -0.35),
+          }[mode];
+          controls.target.copy(cfgTarget);
+          controls.update();
+          resizeStage();
+          updateTelemetryUI();
+        });
+      });
+
+      document.getElementById("btn-reset-cam").addEventListener("click", () => {
+        diorama.setCameraMode(diorama.cameraMode, diorama.width / diorama.height);
+        const cfgTarget = {
+          wide: new THREE.Vector3(-0.05, 2.55, -0.35),
+          closeup: new THREE.Vector3(-0.05, 4.06, 0.42),
+          short: new THREE.Vector3(-0.02, 2.72, -0.35),
+        }[diorama.cameraMode];
+        controls.target.copy(cfgTarget);
+        controls.update();
+      });
+
+      // Resolution buttons
+      document.querySelectorAll("[data-res]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          document.querySelectorAll("[data-res]").forEach((b) => b.classList.toggle("active", b === btn));
+          diorama.setOverrides({ resolutionMode: btn.dataset.res });
+          updateTelemetryUI();
+        });
+      });
+
+      // Dither & Outlines toggles
+      chkDither.addEventListener("change", () => {
+        diorama.setOverrides({ bayerDither: chkDither.checked ? true : false });
+      });
+      chkOutlines.addEventListener("change", () => {
+        diorama.setOverrides({ outlines: chkOutlines.checked ? true : false });
+      });
+    }
+
+    function splitsyncUI() {
+      splitBadgeL.style.display = chkSplit.checked ? "block" : "none";
+      splitBadgeR.style.display = chkSplit.checked ? "block" : "none";
+    }
+
+    function tick(ts) {
+      requestAnimationFrame(tick);
+      const dt = ts - lastTs;
+      lastTs = ts;
+      if (dt > 0 && dt < 500) {
+        fpsAcc += 1000 / dt;
+        fpsCount++;
+        if (fpsCount >= 12) {
+          hudFps.textContent = (fpsAcc / fpsCount).toFixed(1);
+          fpsAcc = 0; fpsCount = 0;
+        }
+      }
+      if (!diorama || loopPaused) return;
+      controls.update();
+      diorama.renderFrame();
+      const info = diorama.renderer.info;
+      hudCalls.textContent = String(info.render.calls);
+      hudTris.textContent = info.render.triangles.toLocaleString();
+    }
+
+    async function init() {
+      buildUI();
+      statusBox.textContent = "Loading rigs.glb & CC0 KayKit/Mintdotgg assets...";
+      const sharedAssets = await loadSharedDioramaAssets({
+        glbBaseUrl: "/glb",
+        externalBaseUrl: "/external-packs",
+      });
+      statusBox.textContent = "Building 6 true-3D style scenes...";
+
+      diorama = new StyleDioramaRenderer({
+        canvas: glCanvas,
+        width: 1024,
+        height: 768,
+        sharedAssets,
+      });
+      await diorama.init();
+
+      const gpu = diorama.getGpuInfo();
+      window.__gpuInfo = gpu;
+      hudWebgl2.textContent = String(gpu.isWebGL2);
+      gpuInfoEl.innerHTML = `WebGL2: <code>${gpu.isWebGL2}</code><br />Renderer: <code>${gpu.renderer}</code>`;
+
+      controls = new OrbitControls(diorama.camera, glCanvas);
+      controls.enableDamping = true;
+      controls.dampingFactor = 0.08;
+      controls.minDistance = 2.2;
+      controls.maxDistance = 24.0;
+      controls.maxPolarAngle = Math.PI * 0.52;
+      controls.target.set(-0.05, 2.55, -0.35);
+      controls.update();
+
+      // Apply initial style button active state
+      document.querySelector(`.style-btn[data-style="${diorama.activeStyleId}"]`)?.classList.add("active");
+
+      resizeStage();
+      updateTelemetryUI();
+      diorama.renderFrame();
+
+      statusBox.textContent = `Ready · 6 true-3D styles loaded · ${diorama.getGpuInfo().renderer}`;
+      lastTs = performance.now();
+      requestAnimationFrame(tick);
+
+      window.__styleViewer = {
+        diorama,
+        presets: STYLE_PRESETS,
+        styleIds: STYLE_IDS,
+        gpuInfo: gpu,
+        pauseLoop: () => { loopPaused = true; },
+        resumeLoop: () => { loopPaused = false; lastTs = performance.now(); },
+        renderCaptureTile: (opts) => diorama.renderCaptureTile(opts),
+        verifyVisibility: (styleId, camMode, aspect) => diorama.verifyVisibility(styleId, camMode, aspect),
+        setStyle: (id) => { diorama.setStyle(id); updateTelemetryUI(); },
+        setSplitMode: (on, l, r) => {
+          chkSplit.checked = !!on;
+          if (l) selSplitL.value = l;
+          if (r) selSplitR.value = r;
+          diorama.setSplitMode(!!on, selSplitL.value, selSplitR.value);
+          splitOverlay.classList.toggle("active", !!on);
+          updateTelemetryUI();
+        },
+        setCameraMode: (mode) => { diorama.setCameraMode(mode, diorama.width / diorama.height); resizeStage(); updateTelemetryUI(); },
+        setOverrides: (o) => { diorama.setOverrides(o); updateTelemetryUI(); },
+      };
+    }
+
+    window.addEventListener("resize", resizeStage);
+    init().catch((err) => {
+      console.error(err);
+      statusBox.textContent = `Init error: ${err.message}`;
+    });
+  </script>
+</body>
+</html>

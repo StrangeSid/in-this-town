@@ -1,0 +1,506 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'><rect width='16' height='16' rx='2' fill='%23121322'/><rect x='3' y='3' width='5' height='5' fill='%23f4efe4'/><rect x='8' y='8' width='5' height='5' fill='%2338e4f0'/><rect x='8' y='3' width='5' height='5' fill='%23cf6f42'/></svg>" />
+  <title>In This Town: The Levitation Sneeze — Retro Voxel Three.js Viewer</title>
+  <style>
+    :root {
+      --bg: #10111f;
+      --panel: #181a2e;
+      --border: #2a3152;
+      --text: #f4efe4;
+      --muted: #93a7b8;
+      --cyan: #38e4f0;
+      --amber: #f7cf7d;
+      --orange: #cf6f42;
+      --green: #6f9e5e;
+    }
+    * { box-sizing: border-box; }
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      height: 100%;
+      background: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Avenir Next", "Segoe UI", sans-serif;
+      overflow: hidden;
+    }
+    #app {
+      display: grid;
+      grid-template-columns: 1fr 330px;
+      width: 100vw;
+      height: 100vh;
+    }
+    #stage-wrap {
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: radial-gradient(circle at 50% 42%, #222b52 0%, #0d0f1d 82%);
+      overflow: hidden;
+      padding: 16px;
+    }
+    #stage-frame {
+      position: relative;
+      background: #10111f;
+      border: 2px solid var(--border);
+      border-radius: 10px;
+      overflow: hidden;
+      box-shadow: 0 18px 54px rgba(0, 0, 0, 0.62);
+      flex: 0 0 auto;
+    }
+    #gl-canvas {
+      display: block;
+      width: 100%;
+      height: 100%;
+      touch-action: none;
+      cursor: grab;
+      z-index: 1;
+    }
+    #gl-canvas:active { cursor: grabbing; }
+    #overlay-layer {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 2;
+    }
+    #hud-top {
+      position: absolute;
+      top: 18px;
+      left: 18px;
+      z-index: 5;
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      pointer-events: none;
+    }
+    .pill {
+      background: rgba(18, 19, 34, 0.88);
+      border: 2px solid #090a14;
+      border-radius: 6px;
+      padding: 5px 10px;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.03em;
+      color: var(--text);
+      backdrop-filter: blur(6px);
+    }
+    .pill strong { color: var(--cyan); }
+    .pill.amber strong { color: var(--amber); }
+    #sidebar {
+      background: var(--panel);
+      border-left: 1px solid var(--border);
+      padding: 18px 16px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 15px;
+    }
+    h1 {
+      margin: 0;
+      font-size: 16px;
+      letter-spacing: 0.04em;
+      font-weight: 800;
+      color: var(--amber);
+    }
+    .sub {
+      margin: 5px 0 0;
+      font-size: 12px;
+      color: var(--muted);
+      line-height: 1.45;
+    }
+    .section {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .section-title {
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 0.09em;
+      text-transform: uppercase;
+      color: var(--cyan);
+    }
+    button {
+      background: #23284b;
+      color: var(--text);
+      border: 2px solid #090a14;
+      border-radius: 6px;
+      padding: 7px 10px;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      text-align: left;
+      transition: transform 0.08s ease, background 0.12s ease;
+    }
+    button:hover { background: #303863; }
+    button:active { transform: translateY(1px); }
+    button.active {
+      background: var(--cyan);
+      color: #121322;
+    }
+    .row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6px;
+    }
+    .beat-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6px;
+    }
+    .beat-grid button {
+      font-size: 11px;
+      padding: 6px 8px;
+    }
+    input[type="range"] {
+      width: 100%;
+      accent-color: var(--cyan);
+    }
+    .meta {
+      font-size: 11px;
+      color: var(--muted);
+      line-height: 1.55;
+      word-break: break-word;
+    }
+    .meta code {
+      color: var(--amber);
+      font-family: Menlo, monospace;
+      font-size: 10px;
+    }
+    label.toggle {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      color: var(--text);
+    }
+    #status-box {
+      background: rgba(12, 13, 24, 0.78);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 8px 10px;
+      font-size: 11px;
+      color: var(--green);
+      min-height: 36px;
+      line-height: 1.45;
+    }
+    @media (max-width: 960px) {
+      #app { grid-template-columns: 1fr; grid-template-rows: 1fr auto; }
+      #sidebar { border-left: none; border-top: 1px solid var(--border); max-height: 44vh; }
+    }
+  </style>
+  <script type="importmap">
+  {
+    "imports": {
+      "three": "/vendor/three/build/three.module.js",
+      "three/addons/": "/vendor/three/examples/jsm/"
+    }
+  }
+  </script>
+</head>
+<body>
+  <div id="app">
+    <div id="stage-wrap">
+      <div id="hud-top">
+        <div class="pill">FPS: <strong id="hud-fps">--</strong></div>
+        <div class="pill">Frame: <strong id="hud-frame">0/194</strong></div>
+        <div class="pill amber">Draw Calls: <strong id="hud-calls">--</strong></div>
+        <div class="pill amber">Tris: <strong id="hud-tris">--</strong></div>
+        <div class="pill">Palette: <strong id="hud-pal">--</strong></div>
+        <div class="pill">WebGL2: <strong id="hud-webgl2">--</strong></div>
+      </div>
+      <div id="stage-frame">
+        <canvas id="gl-canvas"></canvas>
+      </div>
+    </div>
+
+    <aside id="sidebar">
+      <div>
+        <h1>THE LEVITATION SNEEZE</h1>
+        <p class="sub">Clean Retro Voxel 3D · 195f @ 30fps (6.50s) · 1080×1920 9:16 · 24-Color Palette + AO Greedy Mesh + Micro-Bevel</p>
+      </div>
+
+      <div class="section">
+        <div class="section-title">Playback &amp; Framing</div>
+        <div class="row">
+          <button id="btn-play" class="wide">Pause</button>
+          <button id="btn-reset" class="wide">Reset</button>
+        </div>
+        <input id="scrubber" type="range" min="0" max="194" value="0" step="1" />
+        <div class="meta">Timeline: <span id="lbl-frame">f000 (0.00s) / 194</span></div>
+        <div class="row">
+          <button id="btn-aspect-916" class="active">9:16 (1080×1920)</button>
+          <button id="btn-aspect-169">16:9 (1920×1080)</button>
+        </div>
+        <label class="toggle"><input id="chk-caption" type="checkbox" checked /> S5 Caption Overlay ON</label>
+        <label class="toggle"><input id="chk-orbit" type="checkbox" /> Free OrbitControls (drag / zoom)</label>
+      </div>
+
+      <div class="section">
+        <div class="section-title">Key Beats</div>
+        <div class="beat-grid">
+          <button data-beat="12">f012 · S1 Street</button>
+          <button data-beat="42">f042 · 2-Step Walk</button>
+          <button data-beat="62">f062 · S2 Sneeze</button>
+          <button data-beat="82">f082 · S3 ACHOO!</button>
+          <button data-beat="105">f105 · Levitation</button>
+          <button data-beat="128">f128 · S4 Low-Angle</button>
+          <button data-beat="148">f148 · Snap-Back</button>
+          <button data-beat="182">f182 · S5 Caption</button>
+        </div>
+      </div>
+
+      <div class="section">
+        <div class="section-title">Scene Telemetry</div>
+        <div id="status-box">Initializing WebGL2 voxel engine...</div>
+        <div class="meta" id="gpu-info">Probing GPU...</div>
+      </div>
+    </aside>
+  </div>
+
+  <script type="module">
+    import {
+      VoxelSneezeExperiment,
+      TOTAL_FRAMES,
+      FPS,
+    } from "./src/voxel_scene.mjs";
+
+    const glCanvas = document.getElementById("gl-canvas");
+    const frameEl = document.getElementById("stage-frame");
+    const hudFps = document.getElementById("hud-fps");
+    const hudFrame = document.getElementById("hud-frame");
+    const hudCalls = document.getElementById("hud-calls");
+    const hudTris = document.getElementById("hud-tris");
+    const hudPal = document.getElementById("hud-pal");
+    const hudWebgl2 = document.getElementById("hud-webgl2");
+    const scrubber = document.getElementById("scrubber");
+    const lblFrame = document.getElementById("lbl-frame");
+    const btnPlay = document.getElementById("btn-play");
+    const btnReset = document.getElementById("btn-reset");
+    const btn916 = document.getElementById("btn-aspect-916");
+    const btn169 = document.getElementById("btn-aspect-169");
+    const chkCaption = document.getElementById("chk-caption");
+    const chkOrbit = document.getElementById("chk-orbit");
+    const gpuInfoEl = document.getElementById("gpu-info");
+    const statusBox = document.getElementById("status-box");
+
+    let exp = null;
+    let frameIdx = 0;
+    let frameAccum = 0;
+    let playing = true;
+    let loopPaused = false;
+    let aspectMode = "9:16";
+    let lastTs = performance.now();
+    let fpsAcc = 0, fpsCount = 0;
+
+    function resizeToDisplay() {
+      if (!exp) return;
+      const wrap = document.getElementById("stage-wrap");
+      const rect = wrap.getBoundingClientRect();
+      const availW = Math.max(240, rect.width - 36);
+      const availH = Math.max(240, rect.height - 36);
+      const targetW = aspectMode === "16:9" ? 1920 : 1080;
+      const targetH = aspectMode === "16:9" ? 1080 : 1920;
+      const aspect = targetW / targetH;
+
+      let cssW = availW;
+      let cssH = cssW / aspect;
+      if (cssH > availH) {
+        cssH = availH;
+        cssW = cssH * aspect;
+      }
+      frameEl.style.width = Math.floor(cssW) + "px";
+      frameEl.style.height = Math.floor(cssH) + "px";
+
+      // Render at crisp capped resolution (up to 1080x1920 / 1920x1080) for sharp live view
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      let w = Math.round(cssW * dpr);
+      let h = Math.round(cssH * dpr);
+      const maxW = targetW;
+      const maxH = targetH;
+      if (w > maxW) { w = maxW; h = Math.round(w / aspect); }
+      if (h > maxH) { h = maxH; w = Math.round(h * aspect); }
+      exp.setSize(w, h);
+    }
+
+    function updateLabels() {
+      const total = TOTAL_FRAMES - 1;
+      const sec = (frameIdx / FPS).toFixed(2);
+      hudFrame.textContent = `${frameIdx}/${total}`;
+      lblFrame.textContent = `f${String(frameIdx).padStart(3, "0")} (${sec}s) / ${total}`;
+      scrubber.value = frameIdx;
+    }
+
+    function tick(ts) {
+      requestAnimationFrame(tick);
+      const dt = ts - lastTs;
+      lastTs = ts;
+      if (dt > 0 && dt < 500) {
+        fpsAcc += 1000 / dt;
+        fpsCount++;
+        if (fpsCount >= 12) {
+          hudFps.textContent = (fpsAcc / fpsCount).toFixed(1);
+          fpsAcc = 0;
+          fpsCount = 0;
+        }
+      }
+      if (!exp || loopPaused) return;
+      if (playing) {
+        if (dt > 0 && dt < 500) frameAccum += (dt / 1000) * FPS;
+        frameIdx = Math.floor(frameAccum) % TOTAL_FRAMES;
+        updateLabels();
+      }
+      exp.renderFrame(frameIdx);
+    }
+
+    function init() {
+      exp = new VoxelSneezeExperiment({
+        canvas: glCanvas,
+        width: 540,
+        height: 960,
+        aspectMode,
+      });
+
+      // Attach overlay canvas as DOM overlay layer
+      exp.overlayCanvas.id = "overlay-layer";
+      frameEl.appendChild(exp.overlayCanvas);
+
+      // OrbitControls wiring
+      exp.controls.enabled = false;
+      exp.controls.addEventListener("start", () => {
+        if (exp.useOrbit) exp.freezeCamera = true;
+      });
+
+      const gpu = exp.getGpuInfo();
+      window.__gpuInfo = gpu;
+      hudWebgl2.textContent = String(gpu.isWebGL2);
+      gpuInfoEl.innerHTML = `WebGL2: <code>${gpu.isWebGL2}</code><br />Vendor: <code>${gpu.vendor}</code><br />Renderer: <code>${gpu.renderer}</code>`;
+
+      // Palette & scene telemetry
+      const pa = exp.paletteAudit;
+      hudPal.textContent = `${pa.totalUniqueUsed}/${pa.paletteCeiling}`;
+      const st = exp.measureSceneStats();
+      hudCalls.textContent = String(st.drawCalls);
+      hudTris.textContent = st.triangles.toLocaleString();
+      statusBox.textContent = `Palette ${pa.totalUniqueUsed}/24 OK (${pa.matteUsedCount} matte + ${pa.emissiveUsedCount} emissive) · ${st.drawCalls} draw calls · ${st.triangles.toLocaleString()} tris · ${st.staticTownStats.voxelCount.toLocaleString()} voxels -> ${st.staticTownStats.mergedQuads.toLocaleString()} quads.`;
+
+      frameIdx = 0;
+      frameAccum = 0;
+      resizeToDisplay();
+      exp.renderFrame(frameIdx);
+      updateLabels();
+      lastTs = performance.now();
+
+      window.__bouxViewer = {
+        exp,
+        pauseLoop: () => { playing = false; loopPaused = true; },
+        resumeLoop: () => { playing = true; loopPaused = false; btnPlay.textContent = "Pause"; lastTs = performance.now(); },
+        setSize: (w, h) => exp.setSize(w, h),
+        renderAt: (f) => { frameIdx = f; updateLabels(); exp.renderFrame(f); },
+        captureComposite: (mime = "image/png", q = 0.95) => exp.captureComposite(mime, q),
+        renderShowcase16x9: () => exp.renderShowcase16x9(),
+        measureSceneStats: () => exp.measureSceneStats(),
+        validateAllSceneGeometries: () => exp.validateAllSceneGeometries(),
+        measureCharacterProportions: () => exp.measureCharacterProportions(),
+        paletteAudit: exp.paletteAudit,
+        renderer: {
+          setSize: (w, h) => exp.setSize(w, h),
+          renderAt: (f) => { frameIdx = f; updateLabels(); exp.renderFrame(f); },
+          compositeAndEncode: (mime = "image/jpeg", q = 0.96) => exp.captureComposite(mime, q),
+          getContext: () => exp.renderer.getContext(),
+          info: exp.renderer.info,
+        },
+      };
+      window.__RENDER_FRAME__ = (f) => exp.renderFrame(f);
+
+      btnPlay.addEventListener("click", () => {
+        if (loopPaused) {
+          playing = true;
+          loopPaused = false;
+          frameAccum = frameIdx;
+          lastTs = performance.now();
+          btnPlay.textContent = "Pause";
+        } else {
+          playing = !playing;
+          btnPlay.textContent = playing ? "Pause" : "Play";
+          if (playing) { frameAccum = frameIdx; lastTs = performance.now(); }
+        }
+      });
+
+      btnReset.addEventListener("click", () => {
+        frameIdx = 0;
+        frameAccum = 0;
+        exp.freezeCamera = false;
+        exp.useOrbit = false;
+        chkOrbit.checked = false;
+        exp.controls.enabled = false;
+        btn916.classList.add("active");
+        btn169.classList.remove("active");
+        aspectMode = "9:16";
+        resizeToDisplay();
+        exp.renderFrame(0);
+        updateLabels();
+      });
+
+      const setAspect = (mode) => {
+        aspectMode = mode;
+        btn916.classList.toggle("active", mode === "9:16");
+        btn169.classList.toggle("active", mode === "16:9");
+        exp.aspectMode = mode;
+        resizeToDisplay();
+        exp.renderFrame(frameIdx);
+      };
+      btn916.addEventListener("click", () => setAspect("9:16"));
+      btn169.addEventListener("click", () => setAspect("16:9"));
+
+      scrubber.addEventListener("input", () => {
+        playing = false;
+        if (!loopPaused) btnPlay.textContent = "Play";
+        frameIdx = Number(scrubber.value);
+        frameAccum = frameIdx;
+        updateLabels();
+        exp.renderFrame(frameIdx);
+      });
+
+      chkCaption.addEventListener("change", () => {
+        exp.overlaysEnabled = chkCaption.checked;
+        exp.renderFrame(frameIdx);
+      });
+
+      chkOrbit.addEventListener("change", () => {
+        exp.useOrbit = chkOrbit.checked;
+        exp.freezeCamera = chkOrbit.checked;
+        exp.controls.enabled = chkOrbit.checked;
+        if (chkOrbit.checked && exp.lastLook) {
+          exp.controls.target.copy(exp.lastLook);
+          exp.controls.update();
+        }
+      });
+
+      document.querySelectorAll("[data-beat]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          playing = false;
+          if (!loopPaused) btnPlay.textContent = "Play";
+          frameIdx = Number(btn.dataset.beat);
+          frameAccum = frameIdx;
+          updateLabels();
+          exp.renderFrame(frameIdx);
+        });
+      });
+
+      window.addEventListener("resize", resizeToDisplay);
+      requestAnimationFrame(tick);
+    }
+
+    init();
+  </script>
+</body>
+</html>

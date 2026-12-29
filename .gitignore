@@ -21,3 +21,12 @@ episodes/*/renders/*.mp4
 assets/external/packs/
 assets/blender/faces/cache/
 episodes/*/choreo_events/
+
+# Voxel / Godot generated caches & local plugins
+**/.godot/
+*.import
+*.uid
+tools/voxel-pipeline/glb/
+tools/voxel-pipeline/parts/
+tools/voxel-pipeline/godot48_voxel_scene/assets/
+tools/voxel-pipeline/godot48_voxel_scene/addons/
