@@ -1,0 +1,743 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'><rect width='16' height='16' rx='3' fill='%23121A2B'/><circle cx='8' cy='9' r='4.2' fill='%23FFE0B2'/><circle cx='8' cy='4.8' r='3.2' fill='%236CD4FF'/></svg>" />
+  <title>Chibi v3 — Articulated Vinyl-Chibi Character Viewer (N.SEKAI x Reborn Gray)</title>
+  <style>
+    :root {
+      --bg: #0c111e;
+      --panel: #121a2b;
+      --panel-2: #19243c;
+      --border: #283856;
+      --text: #f4efe6;
+      --muted: #93a6c6;
+      --cyan: #6cd4ff;
+      --gold: #ffe0b2;
+      --coral: #f26f62;
+      --mint: #5ce6a0;
+    }
+    * { box-sizing: border-box; }
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      height: 100%;
+      background: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Avenir Next", "Segoe UI", sans-serif;
+      overflow: hidden;
+    }
+    #app {
+      display: grid;
+      grid-template-columns: 1fr 360px;
+      width: 100vw;
+      height: 100vh;
+    }
+    #stage-wrap {
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: linear-gradient(180deg, #121a2b 0%, #23304a 100%);
+      overflow: hidden;
+      padding: 14px;
+    }
+    #stage-frame {
+      position: relative;
+      background: #0d1322;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      overflow: hidden;
+      box-shadow: 0 18px 54px rgba(0, 0, 0, 0.6);
+      width: 100%;
+      height: 100%;
+      max-width: 100%;
+      max-height: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    #gl-canvas {
+      display: block;
+      width: 100%;
+      height: 100%;
+      touch-action: none;
+      cursor: grab;
+    }
+    #gl-canvas:active { cursor: grabbing; }
+    #hud-top {
+      position: absolute;
+      top: 14px;
+      left: 14px;
+      right: 14px;
+      z-index: 5;
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      pointer-events: none;
+    }
+    .pill {
+      background: rgba(13, 20, 36, 0.86);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 5px 10px;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      color: var(--text);
+      backdrop-filter: blur(6px);
+    }
+    .pill strong { color: var(--cyan); }
+    #sidebar {
+      background: var(--panel);
+      border-left: 1px solid var(--border);
+      padding: 14px 14px 20px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 13px;
+    }
+    h1 {
+      margin: 0;
+      font-size: 14px;
+      letter-spacing: 0.04em;
+      font-weight: 800;
+      color: var(--text);
+    }
+    .sub {
+      margin: 4px 0 0;
+      font-size: 11px;
+      color: var(--muted);
+      line-height: 1.45;
+    }
+    .section {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .section-title {
+      font-size: 10.5px;
+      font-weight: 800;
+      letter-spacing: 0.09em;
+      text-transform: uppercase;
+      color: var(--gold);
+    }
+    button {
+      background: var(--panel-2);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 6px 8px;
+      font-size: 11px;
+      font-weight: 700;
+      cursor: pointer;
+      text-align: left;
+      transition: background 0.12s ease, border-color 0.12s ease;
+    }
+    button:hover { background: #233356; border-color: #3d5685; }
+    button.active {
+      background: var(--cyan);
+      color: #09101d;
+      border-color: var(--cyan);
+    }
+    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 5px; }
+    .grid-3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 5px; }
+    .grid-1 { display: grid; grid-template-columns: 1fr; gap: 4px; }
+    .slider-row {
+      display: grid;
+      grid-template-columns: 96px 1fr 42px;
+      align-items: center;
+      gap: 8px;
+      font-size: 11px;
+      color: var(--muted);
+    }
+    .slider-row output {
+      font-family: Menlo, monospace;
+      font-size: 10px;
+      color: var(--cyan);
+      text-align: right;
+    }
+    input[type="range"] {
+      width: 100%;
+      accent-color: var(--cyan);
+    }
+    label.toggle {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 11.5px;
+      font-weight: 600;
+      cursor: pointer;
+      color: var(--text);
+    }
+    #status-box {
+      background: rgba(10, 15, 27, 0.82);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 8px 10px;
+      font-size: 10.5px;
+      font-family: Menlo, monospace;
+      color: var(--mint);
+      white-space: pre-wrap;
+      line-height: 1.45;
+    }
+    @media (max-width: 960px) {
+      #app { grid-template-columns: 1fr; grid-template-rows: 1fr auto; }
+      #sidebar { border-left: none; border-top: 1px solid var(--border); max-height: 46vh; }
+    }
+  </style>
+  <script type="importmap">
+  {
+    "imports": {
+      "three": "/vendor/three/build/three.module.js",
+      "three/addons/": "/vendor/three/examples/jsm/"
+    }
+  }
+  </script>
+</head>
+<body>
+  <div id="app">
+    <div id="stage-wrap">
+      <div id="hud-top">
+        <div class="pill">FPS: <strong id="hud-fps">--</strong></div>
+        <div class="pill">Cast: <strong id="hud-cast">ALL 6</strong></div>
+        <div class="pill">Expr: <strong id="hud-expr">warm_smile</strong></div>
+        <div class="pill">Pose: <strong id="hud-pose">relaxed</strong></div>
+        <div class="pill">WebGL2: <strong id="hud-webgl2">--</strong></div>
+      </div>
+      <div id="stage-frame">
+        <canvas id="gl-canvas"></canvas>
+      </div>
+    </div>
+
+    <aside id="sidebar">
+      <div>
+        <h1>CHIBI v3 VINYL RIG STUDIO</h1>
+        <p class="sub">Smooth articulated ~3.3-head vinyl-chibi rigs (N.SEKAI × Reborn Gray) · 512px animated anime faces · R15 limbs · 6-segment scarf · glowing cyan wrist bracelet</p>
+      </div>
+
+      <div class="section">
+        <div class="section-title">Cast Member</div>
+        <div class="grid-3" id="cast-grid"></div>
+      </div>
+
+      <div class="section">
+        <div class="section-title">Expression (512px CanvasTexture)</div>
+        <div class="grid-2" id="expr-grid"></div>
+      </div>
+
+      <div class="section">
+        <div class="section-title">Pose Preset</div>
+        <div class="grid-2" id="pose-grid"></div>
+      </div>
+
+      <div class="section">
+        <div class="section-title">Acting &amp; Eye/Head Controls</div>
+        <div class="slider-row"><span>Eye Look X</span><input id="s-lookx" type="range" min="-1" max="1" step="0.02" value="0" /><output id="v-lookx">0.00</output></div>
+        <div class="slider-row"><span>Eye Look Y</span><input id="s-looky" type="range" min="-1" max="1" step="0.02" value="0" /><output id="v-looky">0.00</output></div>
+        <div class="slider-row"><span>Head Yaw</span><input id="s-yaw" type="range" min="-70" max="70" step="1" value="0" /><output id="v-yaw">0°</output></div>
+        <div class="slider-row"><span>Blink</span><input id="s-blink" type="range" min="0" max="1" step="0.02" value="0" /><output id="v-blink">0.00</output></div>
+        <div class="slider-row"><span>Blush</span><input id="s-blush" type="range" min="0" max="1.2" step="0.02" value="0.45" /><output id="v-blush">0.45</output></div>
+        <div class="slider-row"><span>Pupil Scale</span><input id="s-pupil" type="range" min="0.55" max="1.4" step="0.02" value="1.0" /><output id="v-pupil">1.00</output></div>
+        <div class="slider-row"><span>Bracelet Glow</span><input id="s-bracelet" type="range" min="0" max="3.0" step="0.05" value="1.2" /><output id="v-bracelet">1.20</output></div>
+        <div class="slider-row"><span>Scarf Wind</span><input id="s-wind" type="range" min="0" max="5.0" step="0.1" value="0" /><output id="v-wind">0.0</output></div>
+        <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:4px">
+          <label class="toggle"><input id="chk-turn" type="checkbox" checked /> Swing &amp; Breathe</label>
+          <label class="toggle"><input id="chk-orbit" type="checkbox" /> Free Orbit</label>
+        </div>
+      </div>
+
+      <div class="section">
+        <div class="section-title">Telemetry &amp; GPU</div>
+        <div id="status-box">Initializing studio...</div>
+      </div>
+    </aside>
+  </div>
+
+  <script type="module">
+    import * as THREE from "three";
+    import { OrbitControls } from "three/addons/controls/OrbitControls.js";
+    import { EffectComposer } from "three/addons/postprocessing/EffectComposer.js";
+    import { RenderPass } from "three/addons/postprocessing/RenderPass.js";
+    import { UnrealBloomPass } from "three/addons/postprocessing/UnrealBloomPass.js";
+    import { OutputPass } from "three/addons/postprocessing/OutputPass.js";
+    import {
+      FACE_EXPRESSIONS,
+      ARCHETYPES_V3,
+      CHIBI_META,
+      CHIBI_POSES,
+      createChibiCharacter,
+      buildStudioEnvironment,
+      createContactShadowDisc,
+      createGobletProp,
+      measureCharacterStats,
+    } from "./src/chibi_v3.mjs";
+
+    const glCanvas = document.getElementById("gl-canvas");
+    const stageFrame = document.getElementById("stage-frame");
+    const hudFps = document.getElementById("hud-fps");
+    const hudCast = document.getElementById("hud-cast");
+    const hudExpr = document.getElementById("hud-expr");
+    const hudPose = document.getElementById("hud-pose");
+    const hudWebgl2 = document.getElementById("hud-webgl2");
+    const statusBox = document.getElementById("status-box");
+    const castGrid = document.getElementById("cast-grid");
+    const exprGrid = document.getElementById("expr-grid");
+    const poseGrid = document.getElementById("pose-grid");
+
+    // Renderer setup (WebGL2, ACESFilmic, PCFSoftShadowMap, MSAA 4x HDR composer)
+    const renderer = new THREE.WebGLRenderer({
+      canvas: glCanvas,
+      antialias: true,
+      alpha: false,
+      preserveDrawingBuffer: true,
+      powerPreference: "high-performance",
+    });
+    const gl = renderer.getContext();
+    const isWebGL2 = (typeof WebGL2RenderingContext !== "undefined") && (gl instanceof WebGL2RenderingContext);
+    renderer.setPixelRatio(1);
+    renderer.setSize(1280, 800, false);
+    renderer.outputColorSpace = THREE.SRGBColorSpace;
+    renderer.toneMapping = THREE.ACESFilmicToneMapping;
+    renderer.toneMappingExposure = 1.05;
+    renderer.shadowMap.enabled = true;
+    renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+
+    const dbgInfo = gl.getExtension("WEBGL_debug_renderer_info");
+    const gpuInfo = {
+      vendor: dbgInfo ? gl.getParameter(dbgInfo.UNMASKED_VENDOR_WEBGL) : gl.getParameter(gl.VENDOR),
+      renderer: dbgInfo ? gl.getParameter(dbgInfo.UNMASKED_RENDERER_WEBGL) : gl.getParameter(gl.RENDERER),
+      isWebGL2,
+      maxAnisotropy: renderer.capabilities.getMaxAnisotropy(),
+    };
+    window.__gpuInfo = gpuInfo;
+    hudWebgl2.textContent = isWebGL2 ? "YES" : "NO";
+
+    // Scene & Studio Environment
+    const scene = new THREE.Scene();
+    const studio = buildStudioEnvironment(scene, renderer);
+
+    const camera = new THREE.PerspectiveCamera(34, 1280 / 800, 0.1, 140);
+    camera.position.set(0.0, 1.48, 6.2);
+    camera.lookAt(0.0, 1.08, 0.0);
+
+    // Composer with 4x MSAA HalfFloat target for crisp bloom + anti-aliasing
+    const rt = new THREE.WebGLRenderTarget(1280, 800, {
+      type: THREE.HalfFloatType,
+      samples: 4,
+    });
+    const composer = new EffectComposer(renderer, rt);
+    const renderPass = new RenderPass(scene, camera);
+    composer.addPass(renderPass);
+    const bloomPass = new UnrealBloomPass(new THREE.Vector2(1280, 800), 0.24, 0.42, 1.9);
+    composer.addPass(bloomPass);
+    const outputPass = new OutputPass();
+    composer.addPass(outputPass);
+
+    const orbit = new OrbitControls(camera, glCanvas);
+    orbit.target.set(0, 1.08, 0);
+    orbit.enableDamping = true;
+    orbit.enabled = false;
+
+    // Helper to resize canvas + composer at exact capture resolution
+    let currentW = 1280;
+    let currentH = 800;
+    function setResolution(w, h) {
+      currentW = w;
+      currentH = h;
+      renderer.setPixelRatio(1);
+      renderer.setSize(w, h, false);
+      composer.setSize(w, h);
+      bloomPass.setSize(w, h);
+      camera.aspect = w / h;
+      camera.updateProjectionMatrix();
+    }
+
+    // Stage management
+    const stageGroup = new THREE.Group();
+    stageGroup.name = "StageCharacters";
+    scene.add(stageGroup);
+
+    let activeCharacters = [];
+    let activeShadows = [];
+    let extraProps = [];
+    let currentCast = "all";
+    let currentExpr = "warm_smile";
+    let currentPose = "relaxed";
+    let loopPaused = false;
+    let animateSwing = true;
+    let simTime = 0;
+
+    function clearStage() {
+      for (const c of activeCharacters) stageGroup.remove(c.root);
+      for (const s of activeShadows) stageGroup.remove(s);
+      for (const p of extraProps) stageGroup.remove(p);
+      activeCharacters = [];
+      activeShadows = [];
+      extraProps = [];
+    }
+
+    function spawnCharacter(archetype, opts = {}) {
+      const ch = createChibiCharacter(archetype, opts);
+      ch.root.position.set(opts.x ?? 0, opts.y ?? 0, opts.z ?? 0);
+      if (opts.yawDeg !== undefined) ch.root.rotation.y = opts.yawDeg * Math.PI / 180;
+      stageGroup.add(ch.root);
+      if (archetype !== "pug" && opts.contactShadow !== false) {
+        const disc = createContactShadowDisc(
+          archetype === "kid" ? 0.44 : archetype === "dad" ? 0.50 : 0.48,
+          0.42
+        );
+        disc.position.set(opts.x ?? 0, 0.004, opts.z ?? 0);
+        stageGroup.add(disc);
+        activeShadows.push(disc);
+      } else if (archetype === "pug" && opts.contactShadow !== false) {
+        const disc = createContactShadowDisc(0.42, 0.46);
+        disc.position.set(opts.x ?? 0, 0.004, opts.z ?? 0);
+        stageGroup.add(disc);
+        activeShadows.push(disc);
+      }
+      if (opts.pose) {
+        const basePose = typeof opts.pose === "string" ? { ...(CHIBI_POSES[opts.pose] || CHIBI_POSES.relaxed) } : { ...opts.pose };
+        if (opts.poseOverrides) Object.assign(basePose, opts.poseOverrides);
+        ch.setPose(basePose);
+      }
+      if (opts.expr) {
+        currentExpr = opts.expr;
+        ch.face.draw(opts.expr, opts.lookX ?? 0, opts.lookY ?? 0, opts.blink ?? 0, opts.blush, opts.pupilScale ?? 1.0);
+      }
+      if (opts.braceletGlow !== undefined && archetype === "hero") {
+        ch.setBraceletGlow(opts.braceletGlow);
+      }
+      activeCharacters.push(ch);
+      return ch;
+    }
+
+    function stageAllCast() {
+      clearStage();
+      // Row 1 studio cast: natural 3/4 poses, slight Z arc, NOT staring dead-on!
+      const h = spawnCharacter("hero", {
+        x: -3.55, z: 0.12, yawDeg: -22, pose: "relaxed", braceletGlow: 1.65,
+        expr: "warm_smile",
+      });
+      const d = spawnCharacter("dad", {
+        x: -2.08, z: -0.14, yawDeg: -26, pose: "relaxed",
+        poseOverrides: { upperArmR: [-42, -12, 2], forearmR: [-62, 0, -8], chestRotDeg: [1, -10, 0], headRotDeg: [3, 16, -3] },
+        expr: "warm_smile",
+      });
+      const g = spawnCharacter("grandma", {
+        x: -0.68, z: 0.16, yawDeg: 18, pose: "laugh_warm", expr: "happy_closed",
+      });
+      const sis = spawnCharacter("girl", {
+        x: 0.72, z: -0.10, yawDeg: -18, pose: "relaxed",
+        poseOverrides: { upperArmL: [-26, 12, -10], forearmL: [-62, 0, 16], headRotDeg: [0, 16, -6] },
+        expr: "warm_smile",
+      });
+      const k = spawnCharacter("kid", {
+        x: 2.06, z: 0.18, yawDeg: 26, pose: "laugh_warm",
+        poseOverrides: { upperArmR: [-48, -14, -10], forearmR: [-58, 0, -6], headRotDeg: [-6, 18, -4] },
+        expr: "happy_closed",
+      });
+      const p = spawnCharacter("pug", {
+        x: 2.94, z: 0.56, yawDeg: -44, pose: { sit: true, expr: "warm_smile", headRotDeg: [-10, 16, -4] },
+      });
+
+      // Off-axis look targets so nobody stares dead-on into camera lens!
+      h.lookAtWorld(new THREE.Vector3(-5.4, 1.72, 2.4), { weight: 0.55, expr: "warm_smile" });
+      d.lookAtWorld(new THREE.Vector3(-0.7, 0.95, 2.6), { weight: 0.55, expr: "warm_smile" });
+      sis.lookAtWorld(new THREE.Vector3(-1.0, 1.38, 2.6), { weight: 0.5, expr: "warm_smile" });
+      k.lookAtWorld(new THREE.Vector3(0.3, 1.42, 2.5), { weight: 0.5, expr: "happy_closed" });
+      p.lookAtWorld(new THREE.Vector3(1.3, 1.05, 1.9), { weight: 0.7, expr: "warm_smile" });
+
+      camera.fov = 25;
+      camera.position.set(-0.08, 1.04, 7.72);
+      camera.lookAt(-0.08, 0.96, 0.08);
+      camera.updateProjectionMatrix();
+    }
+
+    function stageSingle(arch, opts = {}) {
+      clearStage();
+      currentCast = arch;
+      const ch = spawnCharacter(arch, {
+        x: 0, z: 0, yawDeg: opts.yawDeg ?? -12, pose: opts.pose || "relaxed",
+        poseOverrides: opts.poseOverrides, expr: opts.expr || currentExpr,
+        braceletGlow: opts.braceletGlow ?? 1.35,
+      });
+      if (opts.lookTarget) {
+        ch.lookAtWorld(new THREE.Vector3(...opts.lookTarget), {
+          weight: opts.lookWeight ?? 1,
+          eyeWeight: opts.eyeWeight ?? 1,
+          headWeight: opts.headWeight ?? 0.72,
+          neckWeight: opts.neckWeight ?? 0.28,
+          chestWeight: opts.chestWeight ?? 0.14,
+          expr: opts.expr || currentExpr,
+          lookX: opts.lookX,
+          lookY: opts.lookY,
+        });
+      }
+      camera.fov = 32;
+      camera.position.set(-0.15, 1.38, 4.45);
+      camera.lookAt(0.0, 1.08, 0.0);
+      camera.updateProjectionMatrix();
+      return ch;
+    }
+
+    // UI Construction
+    const castOptions = [
+      ["all", "ALL 6 CAST"],
+      ["hero", "Hero (Kai)"],
+      ["dad", "Dad"],
+      ["grandma", "Grandma"],
+      ["girl", "Sister"],
+      ["kid", "Kid"],
+      ["pug", "Pug"],
+    ];
+    for (const [key, label] of castOptions) {
+      const b = document.createElement("button");
+      b.textContent = label;
+      b.dataset.cast = key;
+      if (key === "all") b.classList.add("active");
+      b.addEventListener("click", () => {
+        document.querySelectorAll("#cast-grid button").forEach((x) => x.classList.remove("active"));
+        b.classList.add("active");
+        currentCast = key;
+        if (key === "all") stageAllCast();
+        else stageSingle(key, { pose: currentPose, expr: currentExpr, yawDeg: key === "pug" ? -26 : -12 });
+        hudCast.textContent = key.toUpperCase();
+        updateStatus();
+        renderNow();
+      });
+      castGrid.appendChild(b);
+    }
+
+    for (const expr of FACE_EXPRESSIONS) {
+      const b = document.createElement("button");
+      b.textContent = expr;
+      b.addEventListener("click", () => {
+        currentExpr = expr;
+        hudExpr.textContent = expr;
+        for (const ch of activeCharacters) {
+          const lx = parseFloat(document.getElementById("s-lookx").value);
+          const ly = parseFloat(document.getElementById("s-looky").value);
+          const bl = parseFloat(document.getElementById("s-blink").value);
+          const blu = parseFloat(document.getElementById("s-blush").value);
+          const ps = parseFloat(document.getElementById("s-pupil").value);
+          ch.face.draw(expr, lx, ly, bl, blu, ps);
+        }
+        updateStatus();
+        renderNow();
+      });
+      exprGrid.appendChild(b);
+    }
+
+    for (const poseKey of Object.keys(CHIBI_POSES)) {
+      const b = document.createElement("button");
+      b.textContent = poseKey;
+      b.addEventListener("click", () => {
+        currentPose = poseKey;
+        hudPose.textContent = poseKey;
+        const yaw = parseFloat(document.getElementById("s-yaw").value);
+        for (const ch of activeCharacters) {
+          const p = { ...CHIBI_POSES[poseKey] };
+          if (yaw !== 0) {
+            p.rootRotDeg = [0, yaw + (p.pelvisRotDeg?.[1] || 0), 0];
+          }
+          ch.setPose(p);
+        }
+        updateStatus();
+        renderNow();
+      });
+      poseGrid.appendChild(b);
+    }
+
+    // Sliders
+    const bindSlider = (id, valId, fmt, handler) => {
+      const el = document.getElementById(id);
+      const out = document.getElementById(valId);
+      const refresh = () => {
+        const v = parseFloat(el.value);
+        out.textContent = fmt(v);
+        if (!loopPaused) {
+          handler(v);
+          renderNow();
+        }
+      };
+      el.addEventListener("input", refresh);
+    };
+    const redrawFaces = () => {
+      const expr = currentExpr;
+      const lx = parseFloat(document.getElementById("s-lookx").value);
+      const ly = parseFloat(document.getElementById("s-looky").value);
+      const bl = parseFloat(document.getElementById("s-blink").value);
+      const blu = parseFloat(document.getElementById("s-blush").value);
+      const ps = parseFloat(document.getElementById("s-pupil").value);
+      for (const ch of activeCharacters) ch.face.draw(expr, lx, ly, bl, blu, ps);
+    };
+    bindSlider("s-lookx", "v-lookx", (v) => v.toFixed(2), redrawFaces);
+    bindSlider("s-looky", "v-looky", (v) => v.toFixed(2), redrawFaces);
+    bindSlider("s-yaw", "v-yaw", (v) => `${Math.round(v)}°`, (v) => {
+      for (const ch of activeCharacters) {
+        ch.lookAtWorld(new THREE.Vector3(Math.sin(v * Math.PI / 180) * 3, 1.4, Math.cos(v * Math.PI / 180) * 3), {
+          expr: currentExpr,
+        });
+      }
+    });
+    bindSlider("s-blink", "v-blink", (v) => v.toFixed(2), redrawFaces);
+    bindSlider("s-blush", "v-blush", (v) => v.toFixed(2), redrawFaces);
+    bindSlider("s-pupil", "v-pupil", (v) => v.toFixed(2), redrawFaces);
+    bindSlider("s-bracelet", "v-bracelet", (v) => v.toFixed(2), (v) => {
+      for (const ch of activeCharacters) if (ch.archetype === "hero") ch.setBraceletGlow(v);
+    });
+    bindSlider("s-wind", "v-wind", (v) => v.toFixed(1), (v) => {
+      for (const ch of activeCharacters) ch.updateSecondary(-1, [0.2, 0.25, -v], 0, { snap: true, time: simTime });
+    });
+
+    document.getElementById("chk-turn").addEventListener("change", (e) => { animateSwing = e.target.checked; });
+    document.getElementById("chk-orbit").addEventListener("change", (e) => {
+      orbit.enabled = e.target.checked;
+      if (!orbit.enabled) {
+        if (currentCast === "all") stageAllCast();
+        else stageSingle(currentCast, { pose: currentPose, expr: currentExpr });
+      }
+    });
+
+    function resizeToFrame() {
+      if (loopPaused) return;
+      const rect = stageFrame.getBoundingClientRect();
+      const w = Math.max(320, Math.floor(rect.width));
+      const h = Math.max(240, Math.floor(rect.height));
+      if (w !== currentW || h !== currentH) setResolution(w, h);
+    }
+    window.addEventListener("resize", resizeToFrame);
+
+    function renderNow() {
+      composer.render();
+    }
+
+    function updateStatus() {
+      const first = activeCharacters[0];
+      const ch = first || activeCharacters[activeCharacters.length - 1];
+      const dbg = ch ? ch.getDebugState() : null;
+      const lines = [];
+      if (ch) {
+        lines.push(`Cast: ${ch.archetype} | H=${ch.height.toFixed(2)}u (${ch.meta.headRatio.toFixed(2)} heads)`);
+        lines.push(`Meshes: ${ch.meta.meshes} | Verts: ${ch.meta.vertices.toLocaleString()} | Tris: ${ch.meta.triangles.toLocaleString()}`);
+        lines.push(`RawSlabs: ${ch.meta.rawBoxSlabs} | SmoothBevel: ${ch.meta.smoothBevelMeshes}`);
+        if (dbg) lines.push(`HeadYaw: ${dbg.headWorldYawDeg.toFixed(1)}° | Pitch: ${dbg.headWorldPitchDeg.toFixed(1)}° | Look: (${dbg.look.lookX.toFixed(2)}, ${dbg.look.lookY.toFixed(2)})`);
+      }
+      lines.push(`GPU: ${gpuInfo.renderer.slice(0, 56)}`);
+      statusBox.textContent = lines.join("\n");
+    }
+
+    // Main loop
+    let lastTs = performance.now();
+    let fpsAcc = 0, fpsCount = 0;
+    function tick(ts) {
+      requestAnimationFrame(tick);
+      if (loopPaused) return;
+      const dt = Math.min(0.05, Math.max(0.001, (ts - lastTs) / 1000));
+      lastTs = ts;
+      simTime += dt;
+      if (dt > 0) {
+        fpsAcc += 1 / dt;
+        fpsCount++;
+        if (fpsCount >= 10) {
+          hudFps.textContent = (fpsAcc / fpsCount).toFixed(0);
+          fpsAcc = 0;
+          fpsCount = 0;
+        }
+      }
+      const wind = parseFloat(document.getElementById("s-wind").value);
+      if (animateSwing) {
+        for (const ch of activeCharacters) {
+          if (ch.archetype === "pug") {
+            ch.updateSecondary(dt, [0, 0, 0], 0);
+          } else {
+            ch.updateSecondary(dt, [Math.sin(simTime * 0.7) * 0.35, 0.15, -wind], Math.sin(simTime * 0.6) * 0.2);
+          }
+        }
+      }
+      if (orbit.enabled) orbit.update();
+      composer.render();
+    }
+
+    // Initial stage
+    stageAllCast();
+    updateStatus();
+    renderNow();
+    requestAnimationFrame(tick);
+
+    // Expose programmatic API for headless renderer & QA
+    window.__chibiViewer = {
+      THREE,
+      scene,
+      camera,
+      renderer,
+      composer,
+      bloomPass,
+      studio,
+      gpuInfo,
+      FACE_EXPRESSIONS,
+      ARCHETYPES_V3,
+      CHIBI_META,
+      CHIBI_POSES,
+      createChibiCharacter,
+      createGobletProp,
+      createContactShadowDisc,
+      measureCharacterStats,
+      pauseLoop() {
+        loopPaused = true;
+      },
+      resumeLoop() {
+        loopPaused = false;
+        lastTs = performance.now();
+      },
+      setResolution,
+      renderNow,
+      renderAt(w, h, camPos, camLook, fov = 34) {
+        setResolution(w, h);
+        if (camPos) camera.position.set(...camPos);
+        if (camLook) camera.lookAt(...camLook);
+        camera.fov = fov;
+        camera.updateProjectionMatrix();
+        camera.updateMatrixWorld(true);
+        composer.render();
+        return {
+          w,
+          h,
+          renderCalls: renderer.info.render.calls,
+          triangles: renderer.info.render.triangles,
+        };
+      },
+      clearStage,
+      spawnCharacter,
+      addProp(g) {
+        stageGroup.add(g);
+        extraProps.push(g);
+        return g;
+      },
+      stageAllCast,
+      stageSingle,
+      aimBoneDown(rootObj, targetDir) {
+        // Orient a limb bone (rest along local -Y) to point along world-space targetDir
+        rootObj.quaternion.identity();
+        rootObj.updateMatrixWorld(true);
+        const parentQ = new THREE.Quaternion();
+        rootObj.parent.getWorldQuaternion(parentQ);
+        const dirW = (targetDir.isVector3 ? targetDir.clone() : new THREE.Vector3(...targetDir)).normalize();
+        const dirL = dirW.applyQuaternion(parentQ.invert());
+        rootObj.quaternion.setFromUnitVectors(new THREE.Vector3(0, -1, 0), dirL);
+        rootObj.updateMatrixWorld(true);
+      },
+      capturePngDataUrl() {
+        composer.render();
+        return glCanvas.toDataURL("image/png");
+      },
+      getActiveCharacters() {
+        return activeCharacters;
+      },
+    };
+  </script>
+</body>
+</html>

@@ -1,0 +1,442 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'><rect width='16' height='16' rx='3' fill='%230E1525'/><circle cx='8' cy='8' r='4' fill='%234CC9F0'/></svg>" />
+  <title>In This Town — Three.js WebGL2 Live Viewer</title>
+  <style>
+    :root {
+      --bg: #0b0e16;
+      --panel: #121826;
+      --border: #26324c;
+      --text: #f4efe6;
+      --muted: #93a3c2;
+      --cyan: #4cc9f0;
+      --gold: #f5c842;
+      --coral: #f05248;
+    }
+    * { box-sizing: border-box; }
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      height: 100%;
+      background: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Avenir Next", "Segoe UI", sans-serif;
+      overflow: hidden;
+    }
+    #app {
+      display: grid;
+      grid-template-columns: 1fr 300px;
+      width: 100vw;
+      height: 100vh;
+    }
+    #stage-wrap {
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: radial-gradient(circle at 50% 45%, #182136 0%, #090c13 80%);
+      overflow: hidden;
+      padding: 16px;
+    }
+    #stage-frame {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      max-width: 100%;
+      max-height: 100%;
+      background: #05070c;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      overflow: hidden;
+      box-shadow: 0 18px 52px rgba(0, 0, 0, 0.55);
+      flex: 0 0 auto;
+    }
+    #gl-canvas, #overlay-canvas {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+    #gl-canvas {
+      touch-action: none;
+      cursor: grab;
+      z-index: 1;
+    }
+    #gl-canvas:active { cursor: grabbing; }
+    #overlay-canvas {
+      pointer-events: none;
+      z-index: 2;
+    }
+    #hud-top {
+      position: absolute;
+      top: 24px;
+      left: 24px;
+      z-index: 5;
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .pill {
+      background: rgba(14, 21, 37, 0.86);
+      border: 2px solid #070a12;
+      border-radius: 6px;
+      padding: 5px 10px;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      color: var(--text);
+      backdrop-filter: blur(6px);
+    }
+    .pill strong { color: var(--cyan); }
+    #sidebar {
+      background: var(--panel);
+      border-left: 1px solid var(--border);
+      padding: 18px 16px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+    h1 {
+      margin: 0;
+      font-size: 16px;
+      letter-spacing: 0.04em;
+      font-weight: 800;
+      color: var(--text);
+    }
+    .sub {
+      margin: 4px 0 0;
+      font-size: 12px;
+      color: var(--muted);
+      line-height: 1.45;
+    }
+    .section {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .section-title {
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 0.09em;
+      text-transform: uppercase;
+      color: var(--gold);
+    }
+    button {
+      background: #1a2338;
+      color: var(--text);
+      border: 2px solid #070a12;
+      border-radius: 6px;
+      padding: 8px 10px;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      text-align: left;
+      transition: transform 0.08s ease, background 0.12s ease;
+    }
+    button:hover { background: #24314f; }
+    button:active { transform: translateY(1px); }
+    button.active {
+      background: var(--cyan);
+      color: #070a12;
+    }
+    button.wide { text-align: center; }
+    .row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6px;
+    }
+    input[type="range"] {
+      width: 100%;
+      accent-color: var(--cyan);
+    }
+    .meta {
+      font-size: 11px;
+      color: var(--muted);
+      line-height: 1.5;
+      word-break: break-word;
+    }
+    .meta code {
+      color: var(--cyan);
+      font-family: Menlo, monospace;
+      font-size: 10px;
+    }
+    label.toggle {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      color: var(--text);
+    }
+    @media (max-width: 900px) {
+      #app { grid-template-columns: 1fr; grid-template-rows: 1fr auto; }
+      #sidebar {
+        border-left: none;
+        border-top: 1px solid var(--border);
+        max-height: 44vh;
+      }
+    }
+  </style>
+  <script type="importmap">
+  {
+    "imports": {
+      "three": "/vendor/three/build/three.module.js",
+      "three/addons/": "/vendor/three/examples/jsm/"
+    }
+  }
+  </script>
+</head>
+<body>
+  <div id="app">
+    <div id="stage-wrap">
+      <div id="hud-top">
+        <div class="pill">FPS: <strong id="hud-fps">--</strong></div>
+        <div class="pill">Frame: <strong id="hud-frame">0/0</strong></div>
+        <div class="pill">Shot: <strong id="hud-shot">--</strong></div>
+      </div>
+      <div id="stage-frame">
+        <canvas id="gl-canvas"></canvas>
+        <canvas id="overlay-canvas"></canvas>
+      </div>
+    </div>
+
+    <aside id="sidebar">
+      <div>
+        <h1>IN THIS TOWN — THREE.JS</h1>
+        <p class="sub">Real-time WebGL2 renderer from v2 <code>.glb</code> packs + PNG faces &amp; outfits.</p>
+      </div>
+
+      <div class="section">
+        <div class="section-title">Shots</div>
+        <button data-shot="family_day">Family Day (C1_family still)</button>
+        <button data-shot="anim_showcase">Anim Showcase (A1 Street + A2 Living)</button>
+        <button data-shot="superpower_nsekai">N.SEKAI Arena Duel (9:16)</button>
+      </div>
+
+      <div class="section">
+        <div class="section-title">Playback</div>
+        <div class="row">
+          <button id="btn-play" class="wide">Pause</button>
+          <button id="btn-reset" class="wide">Reset</button>
+        </div>
+        <input id="scrubber" type="range" min="0" max="119" value="0" step="1" />
+        <div class="meta">Timeline: <span id="lbl-frame">0 / 0</span></div>
+        <label class="toggle"><input id="chk-overlay" type="checkbox" checked /> Overlays ON</label>
+        <label class="toggle"><input id="chk-orbit" type="checkbox" /> Free OrbitControls (drag/zoom)</label>
+      </div>
+
+      <div class="section">
+        <div class="section-title">WebGL2 GPU</div>
+        <div class="meta" id="gpu-info">Probing WebGL2...</div>
+      </div>
+
+      <div class="section">
+        <div class="section-title">Run CLI</div>
+        <div class="meta">
+          Export GLBs:<br /><code>blender --background --python tools/threejs/export_glb.py -- --out /tmp/itt_threejs_env/glb</code><br /><br />
+          Render samples:<br /><code>node tools/threejs/render_video.mjs</code>
+        </div>
+      </div>
+    </aside>
+  </div>
+
+  <script type="module">
+    import { BouxRenderer } from "./src/scene_core.mjs";
+    import { buildFamilyDayShot, buildAnimShowcaseShot, buildSuperpowerShot } from "./src/shots.mjs";
+
+    const glCanvas = document.getElementById("gl-canvas");
+    const overlayCanvas = document.getElementById("overlay-canvas");
+    const frameEl = document.getElementById("stage-frame");
+    const hudFps = document.getElementById("hud-fps");
+    const hudFrame = document.getElementById("hud-frame");
+    const hudShot = document.getElementById("hud-shot");
+    const scrubber = document.getElementById("scrubber");
+    const lblFrame = document.getElementById("lbl-frame");
+    const btnPlay = document.getElementById("btn-play");
+    const btnReset = document.getElementById("btn-reset");
+    const chkOverlay = document.getElementById("chk-overlay");
+    const chkOrbit = document.getElementById("chk-orbit");
+    const gpuInfo = document.getElementById("gpu-info");
+
+    const SHOT_BUILDERS = {
+      family_day: buildFamilyDayShot,
+      anim_showcase: buildAnimShowcaseShot,
+      superpower_nsekai: buildSuperpowerShot,
+    };
+
+    let renderer = null;
+    let currentKey = null;
+    let currentDef = null;
+    let frameIdx = 0;
+    let frameAccum = 0;
+    let playing = true;
+    let loopPaused = false;
+    let lastTs = performance.now();
+    let fpsAcc = 0, fpsCount = 0;
+
+    function resizeToDisplay() {
+      if (!renderer || !currentDef) return;
+      const wrap = document.getElementById("stage-wrap");
+      const rect = wrap.getBoundingClientRect();
+      const availW = Math.max(240, rect.width - 32);
+      const availH = Math.max(240, rect.height - 32);
+      const aspect = currentDef.width / currentDef.height;
+      let cssW = availW;
+      let cssH = cssW / aspect;
+      if (cssH > availH) {
+        cssH = availH;
+        cssW = cssH * aspect;
+      }
+      frameEl.style.width = Math.floor(cssW) + "px";
+      frameEl.style.height = Math.floor(cssH) + "px";
+
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      let w = Math.round(cssW * dpr);
+      let h = Math.round(cssH * dpr);
+      if (w > currentDef.width) {
+        w = currentDef.width;
+        h = Math.round(w / aspect);
+      }
+      renderer.setSize(w, h);
+    }
+
+    async function loadShotByKey(key) {
+      playing = false;
+      btnPlay.textContent = "Play";
+      hudShot.textContent = "loading...";
+      const def = SHOT_BUILDERS[key]();
+      currentKey = key;
+      currentDef = def;
+      frameEl.style.aspectRatio = `${def.width} / ${def.height}`;
+      await renderer.prepareShot(def);
+      frameIdx = 0;
+      frameAccum = 0;
+      scrubber.min = 0;
+      scrubber.max = Math.max(0, def.frames - 1);
+      scrubber.value = 0;
+      hudShot.textContent = def.title;
+      renderer.overlaysEnabled = chkOverlay.checked;
+      resizeToDisplay();
+      renderer.renderAt(frameIdx);
+      updateLabels();
+      lastTs = performance.now();
+      if (def.frames > 1) {
+        playing = true;
+        btnPlay.textContent = "Pause";
+      }
+      document.querySelectorAll("[data-shot]").forEach((b) => {
+        b.classList.toggle("active", b.dataset.shot === key);
+      });
+    }
+
+    function updateLabels() {
+      const total = Math.max(0, (currentDef?.frames || 1) - 1);
+      const label = `f${String(frameIdx).padStart(3, "0")} (${(frameIdx / (currentDef?.fps || 30)).toFixed(2)}s)`;
+      hudFrame.textContent = `${frameIdx}/${total}`;
+      lblFrame.textContent = `${label} / ${total}`;
+      scrubber.value = frameIdx;
+    }
+
+    function tick(ts) {
+      requestAnimationFrame(tick);
+      const dt = ts - lastTs;
+      lastTs = ts;
+      if (dt > 0 && dt < 500) {
+        fpsAcc += 1000 / dt;
+        fpsCount++;
+        if (fpsCount >= 12) {
+          hudFps.textContent = (fpsAcc / fpsCount).toFixed(1);
+          fpsAcc = 0;
+          fpsCount = 0;
+        }
+      }
+      if (!renderer || !currentDef || loopPaused) return;
+      if (playing && currentDef.frames > 1) {
+        if (dt > 0 && dt < 500) frameAccum += (dt / 1000) * (currentDef.fps || 30);
+        frameIdx = Math.floor(frameAccum) % currentDef.frames;
+        updateLabels();
+      }
+      if (currentDef.frames > 1 || !playing) {
+        renderer.renderAt(frameIdx);
+      }
+    }
+
+    async function init() {
+      const def0 = SHOT_BUILDERS.family_day();
+      renderer = new BouxRenderer({ glCanvas, overlayCanvas, width: 1920, height: 1080 });
+      const controls = renderer.enableOrbitControls();
+      controls.addEventListener("start", () => {
+        if (renderer.useOrbit) renderer.freezeCamera = true;
+      });
+      const info = renderer.getRendererInfo();
+      window.__gpuInfo = info;
+      gpuInfo.innerHTML = `WebGL2: <code>${info.isWebGL2}</code><br />Vendor: <code>${info.vendor}</code><br />Renderer: <code>${info.renderer}</code>`;
+      hudShot.textContent = "loading GLBs...";
+      await renderer.loadPacks();
+      await loadShotByKey("family_day");
+      window.__bouxViewer = {
+        renderer,
+        loadShotByKey,
+        shotBuilders: SHOT_BUILDERS,
+        pauseLoop: () => { playing = false; loopPaused = true; },
+      };
+
+      document.querySelectorAll("[data-shot]").forEach((btn) => {
+        btn.addEventListener("click", () => loadShotByKey(btn.dataset.shot));
+      });
+      btnPlay.addEventListener("click", () => {
+        if ((currentDef?.frames || 1) <= 1) return;
+        playing = !playing;
+        btnPlay.textContent = playing ? "Pause" : "Play";
+        frameAccum = frameIdx;
+        lastTs = performance.now();
+      });
+      btnReset.addEventListener("click", () => {
+        frameIdx = 0;
+        frameAccum = 0;
+        renderer.freezeCamera = false;
+        renderer.useOrbit = false;
+        chkOrbit.checked = false;
+        if (controls) controls.enabled = false;
+        renderer.renderAt(frameIdx);
+        updateLabels();
+      });
+      scrubber.addEventListener("input", () => {
+        frameIdx = Number(scrubber.value);
+        frameAccum = frameIdx;
+        updateLabels();
+        renderer.renderAt(frameIdx);
+      });
+      chkOverlay.addEventListener("change", () => {
+        renderer.overlaysEnabled = chkOverlay.checked;
+        renderer.renderAt(frameIdx);
+      });
+      chkOrbit.addEventListener("change", () => {
+        renderer.useOrbit = chkOrbit.checked;
+        renderer.freezeCamera = chkOrbit.checked;
+        if (controls) {
+          controls.enabled = chkOrbit.checked;
+          if (chkOrbit.checked && renderer.lastLook) {
+            controls.target.copy(renderer.lastLook);
+            controls.update();
+          }
+        }
+      });
+      window.addEventListener("resize", resizeToDisplay);
+      requestAnimationFrame(tick);
+    }
+
+    init().catch((err) => {
+      console.error(err);
+      gpuInfo.textContent = `Init error: ${err.message}`;
+    });
+  </script>
+</body>
+</html>
