@@ -7,7 +7,7 @@ Authoritative machine registry: [`assets/catalog.json`](../assets/catalog.json).
 ## Invariants
 
 - Every top-level asset in the `.blend` packs is marked with Blender's `asset_mark()` and normalized to origin `(0, 0, 0)`.
-- Units are **`boux_studs`** (`nominal_meters_per_unit: 0.3435`, `guy` height `5.24u`); `scale_table` holds exact target dimensions.
+- Units are **`robux_studs`** (`nominal_meters_per_unit: 0.3435`, `guy` height `5.24u`); `scale_table` holds exact target dimensions.
 - Colors in manifests are **sRGB `0..1`** and converted to linear via exact piecewise **IEC 61966-2-1** (`exact_srgb_to_lin`) in the renderer.
 - Character color/hair/accessory/eye/bandage fields live only in `blender.characters.<id>`; per-shot character entries override only staging/acting fields.
 - `props` routing: names starting with `env_` load from `world.blend`; all other props load from `vfx.blend`.
@@ -29,6 +29,7 @@ Authoritative machine registry: [`assets/catalog.json`](../assets/catalog.json).
 ### Rig `BouxR6`
 
 - Armature object `BouxR6_Rig`, armature data `BouxR6_Armature` (crowd tier: `BouxR6_Crowd_Rig` / `BouxR6_Crowd_Armature` in `BouxR6_Crowd`).
+- Naming exception (2027-01-02 rename): the `BouxR6*` identifiers above are baked into the prebuilt `rigs.blend` pack (collections/objects/armature) and looked up by name in `render_blender.py`/`export_glb.py` + `assets/catalog.json`, so they deliberately keep the `BouxR6` spelling until the pack is regenerated under the Rule #283 lock. Everything else in the repo was renamed `boux→robux`; do not rename these strings alone — rename pack + code + catalog together, then re-verify stills.
 - 7 bones: `Root`, `Torso`, `Head`, `Arm.L`, `Arm.R`, `Leg.L`, `Leg.R`.
 - Meshes: `Torso`, `LapelL`, `LapelR`, `Collar`, `Head`, `Face` (material `Mat_Face`, node `FaceTexture`), `ArmL`, `ArmR`, `LegL`, `LegR`, `GlowCuff` (split cuff/hand on v2 sleeves; `short_sleeve` swaps lower sleeve/cuff to skin).
 - `bandage` swaps the face texture to the bandaged variant; `hide_lapels` skips lapel meshes (used by `baby`); `tier`, `outfit`, `short_sleeve`, `brow_color` and `colors.shoe` are optional v2 character fields.
@@ -108,7 +109,7 @@ Color keys available under `colors`: `skin`, `hair`, `torso`, `sleeve`, `pants`,
 ### Legacy Roblox Studio faces (`faces/`, root)
 
 - 28 PNGs: `m_*` / `f_*` × 14 expressions (`neutral`, `smile`, `grin`, `laugh`, `cry`, `sad`, `worried`, `angry`, `shocked`, `smirk`, `blink`, `talk_a`, `talk_b`, `talk_c`), plus legacy `screen_*` images (e.g. `screen_face.png`, `screen_cry.png`, `screen_cry2.png`).
-- Used only by the secondary/legacy Studio route (`tools/make_faces.py`, `tools/stills.py`, `tools/luau/boux_lib.lua`). `make_faces.py` does not generate `screen_face.png`; treat `screen_*` as static legacy assets.
+- Used only by the secondary/legacy Studio route (`tools/make_faces.py`, `tools/stills.py`, `tools/luau/robux_lib.lua`). `make_faces.py` does not generate `screen_face.png`; treat `screen_*` as static legacy assets.
 
 ## 20 Standardized animations (`tools/blender/animations.py`)
 

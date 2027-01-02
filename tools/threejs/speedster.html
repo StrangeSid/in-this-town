@@ -274,7 +274,7 @@
   </div>
 
   <script type="module">
-    import { BouxRenderer } from "./src/scene_core.mjs";
+    import { RobuxRenderer } from "./src/scene_core.mjs";
     import {
       buildSpeedsterShot,
       prepareSpeedsterForRender,
@@ -365,7 +365,7 @@
     }
 
     async function init() {
-      renderer = new BouxRenderer({ glCanvas, overlayCanvas, width: 1920, height: 1080 });
+      renderer = new RobuxRenderer({ glCanvas, overlayCanvas, width: 1920, height: 1080 });
       const controls = renderer.enableOrbitControls();
       controls.addEventListener("start", () => {
         if (renderer.useOrbit) renderer.freezeCamera = true;
@@ -393,7 +393,7 @@
       statusBox.textContent = `Loaded 300f (${info.isWebGL2 ? "WebGL2" : "WebGL"}) ready.`;
       lastTs = performance.now();
 
-      window.__bouxViewer = {
+      window.__robuxViewer = {
         renderer,
         loadShotByKey: async () => {
           await prepareSpeedsterForRender(renderer);

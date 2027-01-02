@@ -384,7 +384,7 @@ export function evalCameraPreset(c0, preset, f0, f1, frame) {
 // ---------------------------------------------------------------------------
 // Main Renderer Class
 // ---------------------------------------------------------------------------
-export class BouxRenderer {
+export class RobuxRenderer {
   constructor({ glCanvas, overlayCanvas, width = 1920, height = 1080 }) {
     this.glCanvas = glCanvas;
     this.overlayCanvas = overlayCanvas;
@@ -550,7 +550,7 @@ export class BouxRenderer {
     const pack = asset.startsWith("vfx_") ? this.packs.vfx_props : this.packs.world_props;
     const src = pack.map.get(asset);
     if (!src) {
-      console.warn(`[BouxRenderer] Missing prop ${asset}`);
+      console.warn(`[RobuxRenderer] Missing prop ${asset}`);
       return null;
     }
     const obj = cloneAssetWithTunedMaterials(src, { isVfx: isVfx || asset.startsWith("vfx_") });

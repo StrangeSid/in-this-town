@@ -30,10 +30,10 @@ Rendered outputs live outside git in:
 
 ```bash
 # Full pipeline (orchestrates Blender Scene 1 + Scene 2 + host-Python Wonderhop HUD + ffmpeg encode + sheet + timing.json)
-/Users/sid/Documents/proj/boux/.venv/bin/python episodes/02-speedster-castle/build_and_render.py --mode all --samples 16 --cleanup
+/Users/sid/Documents/proj/robux/.venv/bin/python episodes/02-speedster-castle/build_and_render.py --mode all --samples 16 --cleanup
 
 # Fast 12-beat visual check + programmatic gate into /tmp/qsbl_check2/
-/Users/sid/Documents/proj/boux/.venv/bin/python episodes/02-speedster-castle/build_and_render.py --mode preview --samples 16
+/Users/sid/Documents/proj/robux/.venv/bin/python episodes/02-speedster-castle/build_and_render.py --mode preview --samples 16
 ```
 
 Notes:

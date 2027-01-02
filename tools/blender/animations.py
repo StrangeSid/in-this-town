@@ -244,10 +244,10 @@ def solve_ground_root_z(
 
 def _cache_rot_key(arm, bone_name: str, frame: int, deg):
     try:
-        cache = getattr(arm, "_boux_rot_cache", None)
+        cache = getattr(arm, "_robux_rot_cache", None)
         if cache is None:
             cache = {}
-            setattr(arm, "_boux_rot_cache", cache)
+            setattr(arm, "_robux_rot_cache", cache)
         cache[(bone_name, int(frame))] = (float(deg[0]), float(deg[1]), float(deg[2]))
     except Exception:
         pass
@@ -342,7 +342,7 @@ def _snapshot_base_pose(arm, frames: Iterable[int]) -> dict[int, dict[str, tuple
     if bpy is not None:
         ctx = getattr(bpy, "context", None)
         scn = getattr(ctx, "scene", None) if ctx is not None else None
-    cache = getattr(arm, "_boux_rot_cache", None)
+    cache = getattr(arm, "_robux_rot_cache", None)
     if cache and bpy is None:
         # Pure-Python mock support: linearly evaluate cached keyed rotations at each frame.
         by_bone: dict[str, list[tuple[int, tuple[float, float, float]]]] = {}

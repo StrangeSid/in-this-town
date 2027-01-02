@@ -418,7 +418,7 @@
               "seat_top_z": {
                 "type": "number",
                 "minimum": 0,
-                "description": "Optional seat surface height in boux_studs for sit_idle grounding (default 1.25)."
+                "description": "Optional seat surface height in robux_studs for sit_idle grounding (default 1.25)."
               },
               "auto_ground": {
                 "type": "boolean",
@@ -432,7 +432,7 @@
               },
               "air_lift": {
                 "type": "number",
-                "description": "Optional vertical root lift in boux_studs for airborne poses."
+                "description": "Optional vertical root lift in robux_studs for airborne poses."
               },
               "colors": {
                 "type": "object",
@@ -562,7 +562,7 @@
                     "seat_top_z": {
                       "type": "number",
                       "minimum": 0,
-                      "description": "Optional seat surface height in boux_studs for sit_idle grounding."
+                      "description": "Optional seat surface height in robux_studs for sit_idle grounding."
                     },
                     "auto_ground": {
                       "type": "boolean",
@@ -576,7 +576,7 @@
                     },
                     "air_lift": {
                       "type": "number",
-                      "description": "Optional vertical root lift in boux_studs for airborne poses."
+                      "description": "Optional vertical root lift in robux_studs for airborne poses."
                     },
                     "anim": {
                       "type": "string",
@@ -622,7 +622,7 @@
               "seat_top_z": {
                 "type": "number",
                 "minimum": 0,
-                "description": "Shot-level default seat surface height in boux_studs."
+                "description": "Shot-level default seat surface height in robux_studs."
               },
               "auto_ground": {
                 "type": "boolean",

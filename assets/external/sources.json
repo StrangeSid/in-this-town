@@ -10,7 +10,7 @@
       "commit_safe": "true only if raw files may be committed to this repo (CC0/MIT/CC-BY with attribution recorded); false = fetch at setup time / never commit raw",
       "verified_via": "search_web|http_head|local_repo",
       "compatibility.blender_5": "direct_import|retarget_required|reference_only",
-      "compatibility.boux_r6_fit": "direct|retarget_to_7_bone|kitbash_prop|audio|workflow"
+      "compatibility.robux_r6_fit": "direct|retarget_to_7_bone|kitbash_prop|audio|workflow"
     },
     "notes": "URLs verified 2026-12-26 via search_web and/or curl HEAD / GitHub API. No URL, license, or count is claimed beyond what those checks returned. Gated sources are listed in gated_sources and must never be bypassed."
   },
@@ -29,7 +29,7 @@
       "verified_date": "2026-12-26",
       "compatibility": {
         "blender_5": "direct_import",
-        "boux_r6_fit": "retarget_to_7_bone",
+        "robux_r6_fit": "retarget_to_7_bone",
         "notes": "120+ humanoid clips (locomotion, combat, emotes) on Quaternius universal rig. HEAD 200 on 2026-12-26. Retarget upper-arm/upper-leg/spine/head channels onto BouxR6 single-bone limbs; see docs/external-assets-catalog.md retarget guide."
       },
       "highlights": ["120+ animations per itch.io listing", "Same rig as Universal Base Characters / Modular Outfits", "CC0, no attribution required"],
@@ -49,7 +49,7 @@
       "verified_date": "2026-12-26",
       "compatibility": {
         "blender_5": "direct_import",
-        "boux_r6_fit": "retarget_to_7_bone",
+        "robux_r6_fit": "retarget_to_7_bone",
         "notes": "130+ additional clips (parkour, combos, farming, fishing) per itch.io listing. HEAD 200 on 2026-12-26."
       },
       "highlights": ["130+ clips per listing", "Props/actions that fit town-life scenes (fishing, farming)", "CC0"],
@@ -69,7 +69,7 @@
       "verified_date": "2026-12-26",
       "compatibility": {
         "blender_5": "direct_import",
-        "boux_r6_fit": "retarget_to_7_bone",
+        "robux_r6_fit": "retarget_to_7_bone",
         "notes": "Animation pack built for KayKit characters (Adventurers/Skeletons rig family). HEAD 200 on 2026-12-26. Note: the itch slug for Character Pack: Adventurers returned 404 via HEAD; use the verified GitHub mirror below for that pack."
       },
       "highlights": ["Modular humanoid action set matched to KayKit rigs", "CC0 per KayKit pack licenses"],
@@ -89,7 +89,7 @@
       "verified_date": "2026-12-26",
       "compatibility": {
         "blender_5": "direct_import",
-        "boux_r6_fit": "retarget_to_7_bone",
+        "robux_r6_fit": "retarget_to_7_bone",
         "notes": "quaternius.com HEAD 200; hub links the animated character packs and Universal Base Characters. Use hub to reach current pack pages rather than guessing itch slugs."
       },
       "highlights": ["Animated low-poly characters", "Universal rig shared with animation libraries"],
@@ -109,7 +109,7 @@
       "verified_date": "2026-12-26",
       "compatibility": {
         "blender_5": "direct_import",
-        "boux_r6_fit": "retarget_to_7_bone",
+        "robux_r6_fit": "retarget_to_7_bone",
         "notes": "Repo exists per GitHub API org listing; its LICENSE file (fetched via GitHub API) states CC0, free for personal/educational/commercial use. Rigged characters + weapons; animations come from KayKit Character Animations. itch.io direct slug 404s at HEAD-check time — prefer this mirror."
       },
       "highlights": ["Knight/Mage/Barbarian/Rogue/Ranger variants", "25+ weapons/accessories per listing", "CC0 LICENSE verified in-repo"],
@@ -129,7 +129,7 @@
       "verified_date": "2026-12-26",
       "compatibility": {
         "blender_5": "direct_import",
-        "boux_r6_fit": "retarget_to_7_bone",
+        "robux_r6_fit": "retarget_to_7_bone",
         "notes": "Repo name verified via GitHub API org listing; CC0 per KayKit pack family (Adventurers LICENSE fetched directly — re-check this pack's LICENSE file before committing its files)."
       },
       "highlights": ["Skeleton variants with facial shapekeys per listing", "Swappable weapons across KayKit ecosystem"],
@@ -149,7 +149,7 @@
       "verified_date": "2026-12-26",
       "compatibility": {
         "blender_5": "direct_import",
-        "boux_r6_fit": "retarget_to_7_bone",
+        "robux_r6_fit": "retarget_to_7_bone",
         "notes": "kenney.itch.io HEAD 200. kenney.nl returned HTTP 403 to curl HEAD (see gated_sources) — use itch.io mirror. All Kenney assets are CC0 1.0 per search results. Protagonists pack: 10 rigged/animated models; Retro: idle/jump/run."
       },
       "highlights": ["Three animated-character packs", "Blocky proportions closer to BouxR6 than realistic rigs", "CC0"],
@@ -169,7 +169,7 @@
       "verified_date": "2026-12-26",
       "compatibility": {
         "blender_5": "direct_import",
-        "boux_r6_fit": "retarget_to_7_bone",
+        "robux_r6_fit": "retarget_to_7_bone",
         "notes": "Free for commercial/non-commercial use inside finished projects/videos. STRICT: cannot redistribute raw or retargeted/baked FBX/blend animation files (asset stores, GitHub, Drive). Retargeting in Blender does not remove Adobe's rights in the motion data. curl HEAD failed (000); site requires Adobe login. Keep any downloaded FBX local-only and gitignored; ship renders only."
       },
       "highlights": ["Huge free mocap-derived clip library", "Auto-rigger for static meshes", "FBX Animation and Character download options"],
@@ -189,7 +189,7 @@
       "verified_date": "2026-12-26",
       "compatibility": {
         "blender_5": "retarget_required",
-        "boux_r6_fit": "retarget_to_7_bone",
+        "robux_r6_fit": "retarget_to_7_bone",
         "notes": "Free for research and commercial products; may not resell the data directly even converted. Original ASF/AMC+C3D; BVH via community conversions. https HEAD failed (000) on 2026-12-26 — fetch via browser/maintained mirror if needed. Do not commit the raw dataset."
       },
       "highlights": ["Large professional mocap corpus", "Acknowledgment requested: data obtained from mocap.cs.cmu.edu, NSF EIA-0196217"],
@@ -209,7 +209,7 @@
       "verified_date": "2026-12-26",
       "compatibility": {
         "blender_5": "retarget_required",
-        "boux_r6_fit": "reference_only",
+        "robux_r6_fit": "reference_only",
         "notes": "Repo verified via GitHub API (license field null in API; search results report CC BY-NC 4.0 terms in-repo). BVH with style labels (walk/run/bow/dance/fight across emotional styles); includes Blender/visualization utils. Treat as NON-COMMERCIAL unless upstream terms say otherwise — re-read repo license before any use. Do not commit BVH files."
       },
       "highlights": ["3000+ motions across two sub-datasets per search results", "BVH + content/style labels"],
@@ -229,7 +229,7 @@
       "verified_date": "2026-12-26",
       "compatibility": {
         "blender_5": "direct_import",
-        "boux_r6_fit": "retarget_to_7_bone",
+        "robux_r6_fit": "retarget_to_7_bone",
         "notes": "rokoko.com HEAD 200. Free mocap packs usable royalty-free inside finished projects; cannot resell/repackage raw animation files. Downloads/export typically via free Rokoko Studio account. Keep raw files local/gitignored."
       },
       "highlights": ["Free walk/run/sport/dance/superhero packs", "FBX/BVH export via Studio"],
@@ -249,7 +249,7 @@
       "verified_date": "2026-12-26",
       "compatibility": {
         "blender_5": "direct_import",
-        "boux_r6_fit": "kitbash_prop",
+        "robux_r6_fit": "kitbash_prop",
         "notes": "sketchfab.com HEAD 200. Licenses are per-uploader (CC0 exists but must be confirmed on each asset page); downloads require a Sketchfab account. Never assume CC0 from search snippets alone."
       },
       "highlights": ["Downloadable + CC0 + Animated filters exist"],
@@ -269,7 +269,7 @@
       "verified_date": "2026-12-26",
       "compatibility": {
         "blender_5": "direct_import",
-        "boux_r6_fit": "kitbash_prop",
+        "robux_r6_fit": "kitbash_prop",
         "notes": "poly.pizza HEAD 200. Thousands of low-poly models; license is per-asset (CC0 and CC-BY both occur) — check each model page. Site has an Animated filter, but most prop models (e.g. food) are static meshes."
       },
       "highlights": ["Fast GLB prop browsing", "Engine-ready low-poly"],
@@ -289,7 +289,7 @@
       "verified_date": "2026-12-26",
       "compatibility": {
         "blender_5": "direct_import",
-        "boux_r6_fit": "kitbash_prop",
+        "robux_r6_fit": "kitbash_prop",
         "notes": "Via quaternius.com hub (HEAD 200). Stylized Nature MegaKit lists 110+ nature models (trees/plants/rocks) per search results. CC0."
       },
       "highlights": ["Trees, plants, rocks, grass, bushes", "Matches world.blend env_tree/env_rock slots stylistically"],
@@ -309,7 +309,7 @@
       "verified_date": "2026-12-26",
       "compatibility": {
         "blender_5": "direct_import",
-        "boux_r6_fit": "kitbash_prop",
+        "robux_r6_fit": "kitbash_prop",
         "notes": "Via quaternius.com hub. Modular village pieces with simultaneous interior/exterior walls; 300+ pieces and 200+ props per listing descriptions in search results. CC0."
       },
       "highlights": ["Modular walls/roofs/stairs/doors/windows", "Walk-in interiors", "Market/blacksmith/furniture props"],
@@ -329,7 +329,7 @@
       "verified_date": "2026-12-26",
       "compatibility": {
         "blender_5": "direct_import",
-        "boux_r6_fit": "kitbash_prop",
+        "robux_r6_fit": "kitbash_prop",
         "notes": "Via kenney.itch.io (HEAD 200); kenney.nl 403 to curl — see gated_sources. Modular buildings/roads/vehicles/streetlights. CC0."
       },
       "highlights": ["Buildings, roads, vehicles, signage", "Snap-together flat-shaded style"],
@@ -349,7 +349,7 @@
       "verified_date": "2026-12-26",
       "compatibility": {
         "blender_5": "direct_import",
-        "boux_r6_fit": "kitbash_prop",
+        "robux_r6_fit": "kitbash_prop",
         "notes": "Via kenney.itch.io (HEAD 200). Hundreds of low-poly outdoor models per search results. CC0."
       },
       "highlights": ["Trees/plants/rocks/cliffs/terrain blocks"],
@@ -369,7 +369,7 @@
       "verified_date": "2026-12-26",
       "compatibility": {
         "blender_5": "direct_import",
-        "boux_r6_fit": "kitbash_prop",
+        "robux_r6_fit": "kitbash_prop",
         "notes": "Via kenney.itch.io (HEAD 200). 100+ indoor models (chairs/tables/beds/appliances) per search results. CC0."
       },
       "highlights": ["Household furniture and appliances"],
@@ -389,7 +389,7 @@
       "verified_date": "2026-12-26",
       "compatibility": {
         "blender_5": "direct_import",
-        "boux_r6_fit": "kitbash_prop",
+        "robux_r6_fit": "kitbash_prop",
         "notes": "Repo name verified via GitHub API org listing. KayKit packs are CC0 (Adventurers LICENSE fetched directly confirms family terms; re-check this repo LICENSE before committing files)."
       },
       "highlights": ["Modular city bits in KayKit style"],
@@ -409,7 +409,7 @@
       "verified_date": "2026-12-26",
       "compatibility": {
         "blender_5": "direct_import",
-        "boux_r6_fit": "kitbash_prop",
+        "robux_r6_fit": "kitbash_prop",
         "notes": "Repo name verified via GitHub API org listing; CC0 per KayKit family (re-check LICENSE before committing)."
       },
       "highlights": ["Stylized furniture bits matching KayKit characters"],
@@ -429,7 +429,7 @@
       "verified_date": "2026-12-26",
       "compatibility": {
         "blender_5": "direct_import",
-        "boux_r6_fit": "kitbash_prop",
+        "robux_r6_fit": "kitbash_prop",
         "notes": "Repo name verified via GitHub API org listing; CC0 per KayKit family (re-check LICENSE before committing). Modular walls/floors/stairs/loot/potions."
       },
       "highlights": ["Modular dungeon pieces and loot props"],
@@ -449,7 +449,7 @@
       "verified_date": "2026-12-26",
       "compatibility": {
         "blender_5": "direct_import",
-        "boux_r6_fit": "workflow",
+        "robux_r6_fit": "workflow",
         "notes": "polyhaven.com HEAD 200. Every asset CC0 1.0: commercial use, modification and redistribution allowed, no attribution required. HDRI plugs into World Background in place of the flat mood colors in render_blender.py setup_world_and_sun."
       },
       "highlights": ["Up to 16k HDRIs", "8k+ PBR texture sets", "Scanned 3D models"],
@@ -469,7 +469,7 @@
       "verified_date": "2026-12-26",
       "compatibility": {
         "blender_5": "direct_import",
-        "boux_r6_fit": "workflow",
+        "robux_r6_fit": "workflow",
         "notes": "ambientcg.com HEAD 200. All assets CC0, no registration required per site/search results. Use ColorSpace sRGB for basecolor, Non-Colour for roughness/normal/displacement."
       },
       "highlights": ["Large CC0 PBR library", "HDRIs and Substance-style materials"],
@@ -489,7 +489,7 @@
       "verified_date": "2026-12-26",
       "compatibility": {
         "blender_5": "reference_only",
-        "boux_r6_fit": "audio",
+        "robux_r6_fit": "audio",
         "notes": "CC0 per Kenney terms and per town-story-engine assets/sfx/LICENSES.md (Impact/RPG/Interface packs listed as CC0 1.0). Map clips to existing catalog sfx names (boom, ching, gasp, ...)."
       },
       "highlights": ["UI/impact/footstep/cloth/door families", "Game-ready WAV"],
@@ -509,7 +509,7 @@
       "verified_date": "2026-12-26",
       "compatibility": {
         "blender_5": "reference_only",
-        "boux_r6_fit": "audio",
+        "robux_r6_fit": "audio",
         "notes": "Local copy inspected read-only: 141 .wav files under assets/sfx. Its LICENSES.md: step/hit/punch/metal/wood/plate/cloth/door/ui families are Kenney CC0; bodyfall/whoosh/bird/fire_alarm/bus_pass/amb_* are BigSoundBank royalty-free with 'do not resell the raw sounds'. Commit only the Kenney-derived files (with LICENSES.md retained); keep BigSoundBank files local/setup-time."
       },
       "highlights": ["Ready-made town SFX families", "Per-family license split documented in LICENSES.md"],
@@ -529,7 +529,7 @@
       "verified_date": "2026-12-26",
       "compatibility": {
         "blender_5": "reference_only",
-        "boux_r6_fit": "audio",
+        "robux_r6_fit": "audio",
         "notes": "freesound.org HEAD 200, but downloads require a free account(login) even for CC0-filtered sounds. License is per-sound: only CC0-filtered items are commit-safe; CC-BY items need attribution recorded per file. See gated_sources."
       },
       "highlights": ["Huge CC0-filterable SFX/ambience corpus"],
@@ -549,7 +549,7 @@
       "verified_date": "2026-12-26",
       "compatibility": {
         "blender_5": "reference_only",
-        "boux_r6_fit": "audio",
+        "robux_r6_fit": "audio",
         "notes": "opengameart.org HEAD 200. Site mixes licenses (CC0, CC-BY, GPL, etc.) per submission — commit only items whose page states CC0; record attribution for CC-BY items individually."
       },
       "highlights": ["Community CC0 SFX/music packs (e.g. '100 CC0 SFX' collections)"],
@@ -569,7 +569,7 @@
       "verified_date": "2026-12-26",
       "compatibility": {
         "blender_5": "reference_only",
-        "boux_r6_fit": "audio",
+        "robux_r6_fit": "audio",
         "notes": "Same per-submission license caveat as the SFX entry. Map verified-CC0 loops to catalog beds (bed_piano_soft, bed_ukulele, etc.) and check loop points/loudness against delivery contract (-14 LUFS)."
       },
       "highlights": ["Filterable CC0 music submissions"],
@@ -589,7 +589,7 @@
       "verified_date": "2026-12-26",
       "compatibility": {
         "blender_5": "reference_only",
-        "boux_r6_fit": "workflow",
+        "robux_r6_fit": "workflow",
         "notes": "MIT per GitHub API and local LICENSE file (Copyright 2026 Town Story Engine contributors). Local read-only inspection: 35 avatars/*.json + 34 avatars_classic/*.json, bounce/ engine (moves/scenes/render/camera), rbx/ Roblox import + anims, blender/rbx_import.py + props.py, audio_tools/, 152MB assets incl. 141 SFX WAV. Animated via bounce moves and R6-style rigs — reference/workflow source, not a drop-in BouxR6 pack. Bundled third-party assets keep their own licenses (see town-story-engine-sfx)."
       },
       "highlights": ["Complete In-This-Town Blender pipeline (plan->voice->render)", "428 stars at check time per GitHub API", "Cast/props/SFX libraries"],
@@ -609,7 +609,7 @@
       "verified_date": "2026-12-26",
       "compatibility": {
         "blender_5": "reference_only",
-        "boux_r6_fit": "workflow",
+        "robux_r6_fit": "workflow",
         "notes": "CC-BY-4.0 per GitHub API license field. Scriptwriting skill: rule premise, 11 measured beats, 7 twist kinds, pace/line checker. Attribution required if text is copied."
       },
       "highlights": ["Measured story-beat structure for shorts"],
@@ -629,7 +629,7 @@
       "verified_date": "2026-12-26",
       "compatibility": {
         "blender_5": "reference_only",
-        "boux_r6_fit": "workflow",
+        "robux_r6_fit": "workflow",
         "notes": "GitHub API reports NOASSERTION but the repo LICENSE file fetched via API is MIT (Copyright 2026 the roblox-in-this-town contributors) — trust the LICENSE file. Roblox Studio MCP workflow skill: R6 characters, faces, cameras, ~75 pitfalls. Studio-oriented; adapt concepts to Blender."
       },
       "highlights": ["478 stars at check time per GitHub API", "Pitfall checklist for R6 shorts"],
@@ -649,7 +649,7 @@
       "verified_date": "2026-12-26",
       "compatibility": {
         "blender_5": "reference_only",
-        "boux_r6_fit": "workflow",
+        "robux_r6_fit": "workflow",
         "notes": "MIT per GitHub API. Blender 4.2+ skills for Roblox-look shorts: style measurement, blocky rigs, camera movement, 3D bug checks. Version target is older than Blender 5.x — treat measurements as reference, re-verify in 5.x."
       },
       "highlights": ["Blender-native blocky style/camera/bugcheck skills"],
@@ -669,7 +669,7 @@
       "verified_date": "2026-12-26",
       "compatibility": {
         "blender_5": "reference_only",
-        "boux_r6_fit": "workflow",
+        "robux_r6_fit": "workflow",
         "notes": "MIT per GitHub API. Claude Code skill: Blender Roblox-style shorts end-to-end (voice/captions/sound). 0 stars at check time — inspect before relying on any specifics."
       },
       "highlights": ["End-to-end Blender skill prompt"],
@@ -689,7 +689,7 @@
       "verified_date": "2026-12-26",
       "compatibility": {
         "blender_5": "reference_only",
-        "boux_r6_fit": "workflow",
+        "robux_r6_fit": "workflow",
         "notes": "GitHub API reports NOASSERTION but repo LICENSE file fetched via API is MIT (Copyright 2026 Harish Pradhan); repo also carries ASSET_LICENSES.md — read it before reusing bundled assets. Claude skill + Blender kit (kit/, skills/, scripts/)."
       },
       "highlights": ["Blender kit + story skill for rblxanimates-style reels"],
@@ -709,7 +709,7 @@
       "verified_date": "2026-12-26",
       "compatibility": {
         "blender_5": "reference_only",
-        "boux_r6_fit": "workflow",
+        "robux_r6_fit": "workflow",
         "notes": "studio.blender.org HEAD 302. Open-movie assets are generally CC-BY (attribution to Blender Studio/contributors required), but bulk production-file downloads sit behind a paid Blender Studio subscription; some curated items are free via Blender Extensions. commit_safe=false here means 'do not bulk-commit; fetch selectively with attribution recorded'."
       },
       "highlights": ["Production rigs/scenes from open movies"],
@@ -729,7 +729,7 @@
       "verified_date": "2026-12-26",
       "compatibility": {
         "blender_5": "direct_import",
-        "boux_r6_fit": "kitbash_prop",
+        "robux_r6_fit": "kitbash_prop",
         "notes": "blenderkit.com HEAD 301. Free account required to download via the add-on even for CC0 items. License is per-asset (CC0 vs Royalty-Free) — record it per asset; Royalty-Free assets must not be redistributed as stock. Animated items exist but verify per asset."
       },
       "highlights": ["In-Blender asset browser", "Models/materials/HDRI/scene assets"],

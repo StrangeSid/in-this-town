@@ -872,7 +872,7 @@ def encode(work: pathlib.Path, cfg: dict, fps: int):
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--work", default=None, help="Episode directory (default: ITT_WORK or BOUX_WORK or Ep1)")
+    ap.add_argument("--work", default=None, help="Episode directory (default: ITT_WORK or ROBUX_WORK or Ep1)")
     ap.add_argument("--audio-only", action="store_true")
     ap.add_argument("--video-only", action="store_true")
     ap.add_argument("--skip-captions", action="store_true")

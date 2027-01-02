@@ -121,7 +121,7 @@ end
 
 function B.setFace(model, file)
   local im = B._faceLabels[model.Name]
-  if im then im.Image = "rbxasset://textures/bouxfaces/" .. file end
+  if im then im.Image = "rbxasset://textures/robuxfaces/" .. file end
 end
 
 function B.faceFile(model, base)
@@ -241,7 +241,7 @@ function B.daylight()
   Lighting.FogStart = 70
   Lighting.FogColor = Color3.fromRGB(185, 210, 232)
   Lighting.GlobalShadows = true
-  local OURS = { BouxCC = true }
+  local OURS = { RobuxCC = true }
   for _, root in ipairs({ Lighting, workspace.CurrentCamera }) do
     for _, e in ipairs(root:GetDescendants()) do
       if e:IsA("PostEffect") and (not OURS[e.Name] or e:IsA("DepthOfFieldEffect") or e:IsA("BlurEffect")) then
@@ -249,10 +249,10 @@ function B.daylight()
       end
     end
   end
-  local cc = Lighting:FindFirstChild("BouxCC")
+  local cc = Lighting:FindFirstChild("RobuxCC")
   if not cc then
     cc = Instance.new("ColorCorrectionEffect")
-    cc.Name = "BouxCC"
+    cc.Name = "RobuxCC"
     cc.Parent = Lighting
   end
   cc.Enabled = true

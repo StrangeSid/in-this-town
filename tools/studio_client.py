@@ -12,7 +12,7 @@ class StudioMCP:
     def __init__(self):
         self.p = subprocess.Popen([BIN], stdin=subprocess.PIPE, stdout=subprocess.PIPE, text=True, bufsize=1)
         self._id = 0
-        r = self.rpc("initialize", {"protocolVersion": "2025-03-26", "capabilities": {}, "clientInfo": {"name": "boux", "version": "1"}})
+        r = self.rpc("initialize", {"protocolVersion": "2025-03-26", "capabilities": {}, "clientInfo": {"name": "robux", "version": "1"}})
         self.server = r["result"]["serverInfo"]
         self.p.stdin.write(json.dumps({"jsonrpc": "2.0", "method": "notifications/initialized"}) + "\n")
         self.p.stdin.flush()

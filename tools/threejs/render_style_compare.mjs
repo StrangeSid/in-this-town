@@ -17,8 +17,8 @@ const { chromium } = require("playwright-core");
 
 const CHROME_PATH = process.env.CHROME_PATH || "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome";
 const DEFAULT_OUT = "/Users/sid/.gemini/antigravity/brain/b56a8c8b-9b13-4c72-a8ea-ee636f579aa7/style-comparisons";
-const PYTHON_BIN = fs.existsSync("/Users/sid/Documents/proj/boux/.venv/bin/python")
-  ? "/Users/sid/Documents/proj/boux/.venv/bin/python"
+const PYTHON_BIN = fs.existsSync("/Users/sid/Documents/proj/robux/.venv/bin/python")
+  ? "/Users/sid/Documents/proj/robux/.venv/bin/python"
   : "python3";
 
 const argv = process.argv.slice(2);

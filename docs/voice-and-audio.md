@@ -60,7 +60,7 @@ flowchart LR
 | `--slugs` | Comma-separated line slugs to generate from the full run. |
 | `--force` | Overwrite existing `audio/lines/<slug>.mp3`. |
 
-Processing per line: Kokoro synth → trim leading/trailing silence (`silenceremove`) → `asetrate=round(sr*tape),aresample=48000` → 48 kHz mono MP3 (128 kbps). Raw/trim scratch files live in a work-local `.tmp` directory (replaces the legacy `/tmp/boux_*` paths).
+Processing per line: Kokoro synth → trim leading/trailing silence (`silenceremove`) → `asetrate=round(sr*tape),aresample=48000` → 48 kHz mono MP3 (128 kbps). Raw/trim scratch files live in a work-local `.tmp` directory (replaces the legacy `/tmp/robux_*` paths).
 
 Console output per line: `voice`, tape factor, raw → processed duration, WPM, and centroid ratio `c_out/c_raw`. Warnings:
 

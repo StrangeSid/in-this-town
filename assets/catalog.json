@@ -2,7 +2,7 @@
   "version": "2.0.0",
   "description": "Authoritative machine-readable registry of shared In This Town Blender/Studio asset packs, character archetypes, animations, camera presets, audio presets, and delivery contracts.",
   "conventions": {
-    "units": "boux_studs",
+    "units": "robux_studs",
     "nominal_meters_per_unit": 0.3435,
     "reference_guy_height": 5.24,
     "seat_top_z": 1.25,
@@ -614,6 +614,6 @@
       "talk_b",
       "talk_c"
     ],
-    "luau_lib": "tools/luau/boux_lib.lua"
+    "luau_lib": "tools/luau/robux_lib.lua"
   }
 }

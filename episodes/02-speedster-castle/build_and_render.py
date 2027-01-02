@@ -8,10 +8,10 @@ Reproducible build & render script for 300 frames @ 1920x1080 (30fps, 10.0s):
 
 Usage:
   # Full pipeline (host venv python orchestrates Blender Scene 1 + Scene 2 + HUD + encode + verify)
-  /Users/sid/Documents/proj/boux/.venv/bin/python episodes/02-speedster-castle/build_and_render.py --mode all
+  /Users/sid/Documents/proj/robux/.venv/bin/python episodes/02-speedster-castle/build_and_render.py --mode all
 
   # Fast 12-beat preview check (writes raw frames + composited sheet into /tmp/qsbl_check/)
-  /Users/sid/Documents/proj/boux/.venv/bin/python episodes/02-speedster-castle/build_and_render.py --mode preview
+  /Users/sid/Documents/proj/robux/.venv/bin/python episodes/02-speedster-castle/build_and_render.py --mode preview
 
   # Direct Blender invocation
   blender --background --python episodes/02-speedster-castle/build_and_render.py -- --mode scene1 --raw-dir /tmp/qsbl_raw
@@ -44,7 +44,7 @@ DEFAULT_RAW_DIR = pathlib.Path("/tmp/qsbl_raw")
 DEFAULT_CHECK_DIR = pathlib.Path("/tmp/qsbl_check2")
 FACE_CACHE_DIR = pathlib.Path("/tmp/qsbl_face_cache")
 BLENDER_BIN = "/opt/homebrew/bin/blender"
-HOST_PYTHON = "/Users/sid/Documents/proj/boux/.venv/bin/python"
+HOST_PYTHON = "/Users/sid/Documents/proj/robux/.venv/bin/python"
 
 WIDTH = 1920
 HEIGHT = 1080

@@ -399,7 +399,7 @@
       updateLabels();
       lastTs = performance.now();
 
-      window.__bouxViewer = {
+      window.__robuxViewer = {
         exp,
         pauseLoop: () => { playing = false; loopPaused = true; },
         resumeLoop: () => { playing = true; loopPaused = false; btnPlay.textContent = "Pause"; lastTs = performance.now(); },

@@ -36,11 +36,11 @@ async function main() {
   page.on("console", (m) => { if (m.type() === "error") consoleErrors.push(m.text()); });
   page.on("pageerror", (e) => consoleErrors.push("pageerror: " + e.message));
   await page.goto(`${url}/index.html`);
-  await page.waitForFunction(() => window.__bouxViewer, null, { timeout: 30000 });
+  await page.waitForFunction(() => window.__robuxViewer, null, { timeout: 30000 });
 
   // 1. Check no unintended white procedural materials after tuning
   const matInfo = await page.evaluate(() => {
-    const { renderer } = window.__bouxViewer;
+    const { renderer } = window.__robuxViewer;
     const allowedWhite = new Set([
       "Mat_WhiteTrim", "Mat_Cloud", "Mat_Face", "Mat_TorsoPrint", "Mat_Grass", "Mat_GrassPath",
       "Mat_BeamCore", "Mat_LightningCore", "Mat_AwningStripe", "Mat_SetAwningStripe",
@@ -75,7 +75,7 @@ async function main() {
 
   // 2. Per-shot programmatic character/projection/pixel/pose/overlay checks
   const shotChecks = await page.evaluate(async () => {
-    const { renderer, shotBuilders } = window.__bouxViewer;
+    const { renderer, shotBuilders } = window.__robuxViewer;
     renderer.pauseLoop?.();
     const out = {};
 
@@ -339,7 +339,7 @@ async function main() {
     return Math.max(gx, gy);
   };
   const ovCheck = await page.evaluate(() => {
-    const { shotBuilders } = window.__bouxViewer;
+    const { shotBuilders } = window.__robuxViewer;
     const def = shotBuilders.superpower_nsekai();
     const W = def.width, H = def.height;
     const s = Math.min(W, H) / 1080;

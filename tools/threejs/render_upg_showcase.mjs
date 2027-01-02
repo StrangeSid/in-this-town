@@ -22,8 +22,8 @@ const { chromium } = require("playwright-core");
 const CHROME_PATH = process.env.CHROME_PATH || "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome";
 const DEFAULT_OUT = "/Users/sid/.gemini/antigravity/brain/b56a8c8b-9b13-4c72-a8ea-ee636f579aa7/upg-samples";
 const OLD_TOWN_PNG = "/Users/sid/.gemini/antigravity/brain/b56a8c8b-9b13-4c72-a8ea-ee636f579aa7/threejs-samples/tjs_family_day.png";
-const PYTHON_BIN = fs.existsSync("/Users/sid/Documents/proj/boux/.venv/bin/python")
-  ? "/Users/sid/Documents/proj/boux/.venv/bin/python"
+const PYTHON_BIN = fs.existsSync("/Users/sid/Documents/proj/robux/.venv/bin/python")
+  ? "/Users/sid/Documents/proj/robux/.venv/bin/python"
   : "python3";
 
 const argv = process.argv.slice(2);
@@ -89,11 +89,11 @@ async function main() {
 
   const tNav = performance.now();
   await page.goto(`${url}/index.html`, { waitUntil: "domcontentloaded" });
-  await page.waitForFunction(() => window.__bouxViewer && window.__gpuInfo, null, { timeout: 60000 });
+  await page.waitForFunction(() => window.__robuxViewer && window.__gpuInfo, null, { timeout: 60000 });
   const viewerReadyMs = Math.round(performance.now() - tNav);
   const gpuInfo = await page.evaluate(() => window.__gpuInfo);
   console.log(`[upg-showcase] GPU: ${gpuInfo.vendor} | ${gpuInfo.renderer} | WebGL2=${gpuInfo.isWebGL2} (ready ${viewerReadyMs}ms)`);
-  await page.evaluate(() => window.__bouxViewer.pauseLoop());
+  await page.evaluate(() => window.__robuxViewer.pauseLoop());
 
   // Helper: capture a single 1920x1080 showcase frame via page.evaluate
   async function captureSingle({ sceneKey, outName, width = 1920, height = 1080, subDir = null }) {
@@ -107,7 +107,7 @@ async function main() {
       const anim = await import("/src/animations.mjs");
       const { GLTFLoader } = await import("three/addons/loaders/GLTFLoader.js");
 
-      const { renderer } = window.__bouxViewer;
+      const { renderer } = window.__robuxViewer;
       renderer.useOrbit = false;
       renderer.overlaysEnabled = true;
       renderer.freezeCamera = false;

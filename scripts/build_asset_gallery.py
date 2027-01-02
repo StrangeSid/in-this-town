@@ -70,7 +70,7 @@ SCALE_CONSTANTS_FALLBACK: dict[str, float] = {
     "DOOR_HALL_H": 10.00,
 }
 
-# Exact target world bounding boxes (X width, Y depth, Z height) in boux_studs.
+# Exact target world bounding boxes (X width, Y depth, Z height) in robux_studs.
 TARGET_DIMS_FALLBACK: dict[str, tuple[float, float, float]] = {
     "env_house_small": (14.0, 12.0, 13.2),
     "env_house_two_story": (16.5, 13.5, 17.2),

@@ -11,7 +11,7 @@ End-to-end production runbook from empty episode folder to QA-verified 1080×192
 | Blender | 5.x (Apple Silicon: `brew install --cask blender`); primary visual backend | `blender --version` |
 | Kokoro ONNX models | Local weights (gitignored) at `models/kokoro-v1.0.onnx` and `models/voices-v1.0.bin` | `ls models/` — no network TTS is used |
 | Alignment model | Optional `stable-ts` (preferred by `qa_transcribe.py`); otherwise `faster-whisper` uses/caches `base.en` locally on first run | Installed via requirements; runs locally |
-| Roblox Studio (optional) | StudioMCP at `/Applications/RobloxStudio.app/Contents/MacOS/StudioMCP`; set `StarterPlayer.AvatarJointUpgrade = Disabled`; copy Studio faces to `content/textures/bouxfaces/` | Legacy/secondary route only |
+| Roblox Studio (optional) | StudioMCP at `/Applications/RobloxStudio.app/Contents/MacOS/StudioMCP`; set `StarterPlayer.AvatarJointUpgrade = Disabled`; copy Studio faces to `content/textures/robuxfaces/` | Legacy/secondary route only |
 | Node/Playwright (optional) | Three.js fallback route | Only when Blender/Studio unavailable |
 
 All commands below run from the repository root with the work directory in a shell variable:
@@ -20,7 +20,7 @@ All commands below run from the repository root with the work directory in a she
 W=episodes/<slug>
 ```
 
-Use `.venv/bin/python` (or `python3` with an activated venv). Every tool accepts `--work "$W"`; `tools/itt_config.py` also reads `ITT_WORK` / `BOUX_WORK` and defaults to `episodes/01-mini-tear-tax`, so **always pass `--work` explicitly** to avoid touching the reference episode.
+Use `.venv/bin/python` (or `python3` with an activated venv). Every tool accepts `--work "$W"`; `tools/itt_config.py` also reads `ITT_WORK` / `ROBUX_WORK` and defaults to `episodes/01-mini-tear-tax`, so **always pass `--work` explicitly** to avoid touching the reference episode.
 
 ## Validation
 
@@ -154,13 +154,13 @@ Assembly output: `renders/<output_name>` (default `final.mp4`). Captions use Ari
 
 ### Roblox Studio stills + frame renderer (secondary / legacy)
 
-1. Generate/copy faces: `.venv/bin/python tools/make_faces.py` → `faces/` (28 PNGs), copy to Roblox Studio `content/textures/bouxfaces/`.
+1. Generate/copy faces: `.venv/bin/python tools/make_faces.py` → `faces/` (28 PNGs), copy to Roblox Studio `content/textures/robuxfaces/`.
 2. In Studio, set `StarterPlayer.AvatarJointUpgrade = Disabled`; place episode Luau sets in `$W/luau/place*.lua` and reference them from `episode.json -> places` (`file`, `shots`) plus `cams`.
 3. Capture stills: `.venv/bin/python tools/stills.py --work "$W" place1 [shot_labels...] [--save]` → `stills/place1/<label>.jpg` + `stills/place1_sheet.png` (`--save` calls StudioMCP `save_place`).
 4. Render Ken Burns / crop / zoom frames: `.venv/bin/python tools/render.py --work "$W" [--scenes S1,S2] [--fps 30]` → `frames/%06d.jpg` (resumable; skips existing frames > 1 KB).
 5. Continue with stage 7 (`assemble.py`) and stage 8 (`qa_gate.py`).
 
-Studio traps (no `_G` across `execute_luau`, `Terrain:Clear()`, `CastShadow=false` on face cards, hide welded parts via `Transparency`, frame in center third) are documented in [`skills/in-this-town/references/camera-and-places.md`](../skills/in-this-town/references/camera-and-places.md) and `tools/luau/boux_lib.lua`.
+Studio traps (no `_G` across `execute_luau`, `Terrain:Clear()`, `CastShadow=false` on face cards, hide welded parts via `Transparency`, frame in center third) are documented in [`skills/in-this-town/references/camera-and-places.md`](../skills/in-this-town/references/camera-and-places.md) and `tools/luau/robux_lib.lua`.
 
 ### Three.js fallback
 

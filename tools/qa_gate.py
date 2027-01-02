@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Automated QA gate runner (G1, G2, G4, G5, G6) for a boux episode.
+"""Automated QA gate runner (G1, G2, G4, G5, G6) for a robux episode.
 
 Writes evidence under <work>/qa/ and prints a concise PASS/FAIL summary table.
 
@@ -171,7 +171,7 @@ def gate_g6(work: pathlib.Path, cfg: dict) -> tuple[bool, str]:
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--work", default=None, help="Episode directory (default: ITT_WORK or BOUX_WORK or Ep1)")
+    ap.add_argument("--work", default=None, help="Episode directory (default: ITT_WORK or ROBUX_WORK or Ep1)")
     ap.add_argument("--gates", default="G1,G2,G4,G5,G6", help="Comma-separated gates to run")
     args = ap.parse_args()
 

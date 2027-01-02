@@ -76,5 +76,5 @@ node tools/threejs/render_video.mjs
 ### 5. Build Contact Sheets & Blender-vs-Three.js Comparison Board
 
 ```bash
-/Users/sid/Documents/proj/boux/.venv/bin/python tools/threejs/make_sheets.py
+/Users/sid/Documents/proj/robux/.venv/bin/python tools/threejs/make_sheets.py
 ```

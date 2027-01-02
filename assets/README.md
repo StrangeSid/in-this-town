@@ -20,7 +20,7 @@ Pre-generated, episode-independent assets for the **Blender EEVEE primary visual
 
 ## Pack Invariants
 
-- **Units / axes**: `boux_studs` (`nominal_meters_per_unit: 0.3435`, `guy` = `5.24u`), Z-up, right-handed Blender space. Characters face `-Y`. Exact target dimensions live in `catalog.json -> scale_table`.
+- **Units / axes**: `robux_studs` (`nominal_meters_per_unit: 0.3435`, `guy` = `5.24u`), Z-up, right-handed Blender space. Characters face `-Y`. Exact target dimensions live in `catalog.json -> scale_table`.
 - **Origin**: top-level world/VFX/set assets are normalized to **ground-center `Z = 0`** (`join_objects(... origin=(0,0,0))`), so placing `pos: [x, y, 0]` grounds them cleanly. `env_cloud` is authored above ground and usually placed at `z ≈ 14–16`.
 - **Asset Browser**: every top-level reusable asset and set collection is marked with `asset_mark()`.
 - **Beveled shapes**: geometry is built from beveled boxes, cones, ico-spheres, and ribbon curves (`add_beveled_box`, `build_hair_mesh`) for a consistent stylized R6 look; no raw sharp cubes in final props.

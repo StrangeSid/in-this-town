@@ -1,10 +1,10 @@
-# Visual Style Guide v2 — Boux Studs, Layered Anime & Overlay System
+# Visual Style Guide v2 — Robux Studs, Layered Anime & Overlay System
 
 Authoritative machine registry: [`assets/catalog.json`](../assets/catalog.json) · Detailed packs: [asset-standard.md](asset-standard.md) · Staging/kinetics: [animation-and-cinematography.md](animation-and-cinematography.md) · Gates: [qa-gates.md](qa-gates.md) · Validator: [`scripts/validate_episode.py`](../scripts/validate_episode.py).
 
 ## Scale & Color Contract
 
-- **Units:** `boux_studs` (`nominal_meters_per_unit: 0.3435`), Z-up, origin ground-center `Z = 0`.
+- **Units:** `robux_studs` (`nominal_meters_per_unit: 0.3435`), Z-up, origin ground-center `Z = 0`.
 - **Reference height:** `guy` = `5.24u` bare (`5.60u` with hair).
 - **Grounding furniture:** `seat_top_z = 1.25u`, `table_top_z = 2.50u`, `table_underside_z = 2.35u` (seated thigh top clears by `0.12u`).
 - **Exact `scale_table`:** 31 canonical asset dimensions (`env_*`, `vfx_*`, `prop_*`) live in `catalog.json -> scale_table` and must equal `TARGET_DIMS` in [`tools/blender/build_assets.py`](../tools/blender/build_assets.py).

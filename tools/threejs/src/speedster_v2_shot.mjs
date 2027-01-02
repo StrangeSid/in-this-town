@@ -5,7 +5,7 @@
 //   vfx_lib.mjs (ShockwaveRings, FresnelDome, FloorCrackDecal, LightningArcs, ClockworkRuneRing,
 //   ProgressiveRibbonTrail, FlamePlume), lighting.mjs (5 moods + blend + hue flip),
 //   characters.mjs (BouxR6 v2.5), animations.mjs (carry/grab/push poses + face snaps + hit-stop),
-//   scene_core.mjs (BouxRenderer).
+//   scene_core.mjs (RobuxRenderer).
 import * as THREE from "three";
 import { blenderToThree } from "./scene_core.mjs";
 import { setMatSrgb } from "./characters.mjs";
@@ -3663,7 +3663,7 @@ export function buildSpeedsterV2Shot() {
 // Prepare For Render (Loads 25 CC0 packs, sets up KayKit hall + exterior)
 // ---------------------------------------------------------------------------
 export async function prepareSpeedsterV2ForRender(renderer) {
-  // Register placeholder empty packs so BouxRenderer._buildSubshot works without legacy sets
+  // Register placeholder empty packs so RobuxRenderer._buildSubshot works without legacy sets
   for (const key of ["kaykit_hall_v2", "castle_lawn_v2"]) {
     if (!renderer.packs[key]) {
       renderer.packs[key] = { gltf: null, roots: [], map: new Map() };
@@ -3742,7 +3742,7 @@ function rayConeBlockers(renderer, cam, targets) {
       let hidden = false;
       while (p) { if (!p.visible) { hidden = true; break; } p = p.parent; }
       if (hidden) continue;
-      if (p && p.name === "BouxLightingRig") continue;
+      if (p && p.name === "RobuxLightingRig") continue;
       const nm = (obj.name || obj.parent?.name || "").toLowerCase();
       if (nm.includes("sky") || nm.includes("fresnel") || nm.includes("flame") || nm.includes("lightning") || nm.includes("ribbon") || nm.includes("shockwave") || nm.includes("roster") || nm.includes("ribbon")) continue;
       const mats = Array.isArray(obj.material) ? obj.material : [obj.material];

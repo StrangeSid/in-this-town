@@ -37,7 +37,7 @@ def filter_sources(sources, category=None, license_=None, animated=False,
         if commit_safe and not s.get("commit_safe"):
             continue
         if compatible_with:
-            fit = (s.get("compatibility") or {}).get("boux_r6_fit", "")
+            fit = (s.get("compatibility") or {}).get("robux_r6_fit", "")
             blender = (s.get("compatibility") or {}).get("blender_5", "")
             if compatible_with not in (fit, blender):
                 continue
@@ -79,7 +79,7 @@ def main(argv=None):
     ap.add_argument("--license", dest="license_", help="filter by license (exact, case-insensitive)")
     ap.add_argument("--animated", action="store_true", help="only animated sources")
     ap.add_argument("--commit-safe", action="store_true", help="only commit_safe sources")
-    ap.add_argument("--compatible-with", help="match boux_r6_fit or blender_5 value")
+    ap.add_argument("--compatible-with", help="match robux_r6_fit or blender_5 value")
     ap.add_argument("--json", action="store_true", help="emit JSON results")
     ap.add_argument("--check-urls", action="store_true", help="HEAD-check each matching URL")
     ap.add_argument("--registry", default=str(REGISTRY), help="path to sources.json")
@@ -100,7 +100,7 @@ def main(argv=None):
             "requires_login": s.get("requires_login"), "animated": s.get("animated"),
             "url": s.get("url"), "formats": s.get("formats"),
             "blender_5": (s.get("compatibility") or {}).get("blender_5"),
-            "boux_r6_fit": (s.get("compatibility") or {}).get("boux_r6_fit"),
+            "robux_r6_fit": (s.get("compatibility") or {}).get("robux_r6_fit"),
         }
         if args.check_urls:
             status, note = check_url(s.get("url", ""))
@@ -131,7 +131,7 @@ def main(argv=None):
             extra = ("  http=%s %s" % (r.get("http_status"), r.get("check_note", ""))).strip()
         print("- [%s] %s (%s, %s) %s | %s -> %s%s" % (
             ", ".join(flags) or "static", r["id"], r["category"], r["license"],
-            r["boux_r6_fit"], ",".join(r["formats"] or []), r["url"], extra))
+            r["robux_r6_fit"], ",".join(r["formats"] or []), r["url"], extra))
     if not args.category and not args.license_ and not args.animated \
             and not args.commit_safe and not args.compatible_with:
         gated = data.get("gated_sources", [])

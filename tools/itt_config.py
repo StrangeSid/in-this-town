@@ -11,8 +11,8 @@ DEFAULT_WORK = ROOT / "episodes" / "01-mini-tear-tax"
 
 
 def resolve_work(work_arg=None) -> pathlib.Path:
-    """Resolve episode dir from CLI --work, ITT_WORK env, BOUX_WORK env, or default Ep1."""
-    raw = work_arg or os.environ.get("ITT_WORK") or os.environ.get("BOUX_WORK")
+    """Resolve episode dir from CLI --work, ITT_WORK env, ROBUX_WORK env, or default Ep1."""
+    raw = work_arg or os.environ.get("ITT_WORK") or os.environ.get("ROBUX_WORK")
     if not raw:
         return DEFAULT_WORK
     p = pathlib.Path(raw)

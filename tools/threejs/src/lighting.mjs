@@ -161,7 +161,7 @@ export class LightingRig {
     this.scene = scene;
     this.renderer = renderer;
     this.group = new THREE.Group();
-    this.group.name = "BouxLightingRig";
+    this.group.name = "RobuxLightingRig";
     this.scene.add(this.group);
 
     this.skyUniforms = {

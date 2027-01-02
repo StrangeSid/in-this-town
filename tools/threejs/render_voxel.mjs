@@ -16,8 +16,8 @@ const { chromium } = require("playwright-core");
 
 const CHROME_PATH = process.env.CHROME_PATH || "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome";
 const DEFAULT_OUT = "/Users/sid/.gemini/antigravity/brain/b56a8c8b-9b13-4c72-a8ea-ee636f579aa7/voxel-samples";
-const PYTHON_BIN = fs.existsSync("/Users/sid/Documents/proj/boux/.venv/bin/python")
-  ? "/Users/sid/Documents/proj/boux/.venv/bin/python"
+const PYTHON_BIN = fs.existsSync("/Users/sid/Documents/proj/robux/.venv/bin/python")
+  ? "/Users/sid/Documents/proj/robux/.venv/bin/python"
   : "python3";
 
 const TOTAL_FRAMES = 195;
@@ -285,15 +285,15 @@ async function main() {
 
   const tNav = performance.now();
   await page.goto(`${url}/voxel.html`, { waitUntil: "domcontentloaded" });
-  await page.waitForFunction(() => window.__bouxViewer && window.__gpuInfo, null, { timeout: 60000 });
+  await page.waitForFunction(() => window.__robuxViewer && window.__gpuInfo, null, { timeout: 60000 });
   const viewerReadyMs = Math.round(performance.now() - tNav);
   const gpuInfo = await page.evaluate(() => window.__gpuInfo);
   console.log(`[render_voxel] GPU: ${gpuInfo.vendor} | ${gpuInfo.renderer} | WebGL2=${gpuInfo.isWebGL2} (ready ${viewerReadyMs}ms)`);
 
   // Prepare deterministic 1080x1920 capture mode + palette/stats audit
   const meta = await page.evaluate(async () => {
-    window.__bouxViewer.pauseLoop();
-    const { exp } = window.__bouxViewer;
+    window.__robuxViewer.pauseLoop();
+    const { exp } = window.__robuxViewer;
     exp.overlaysEnabled = true;
     exp.useOrbit = false;
     exp.freezeCamera = false;
@@ -352,7 +352,7 @@ async function main() {
     for (const f of previewFrames) {
       const t0 = performance.now();
       const r = await page.evaluate((frame) => {
-        const { exp } = window.__bouxViewer;
+        const { exp } = window.__robuxViewer;
         exp.setSize(1080, 1920);
         exp.overlaysEnabled = true;
         exp.renderFrame(frame);
@@ -367,7 +367,7 @@ async function main() {
 
     // Render 16:9 diorama showcase still
     const dioramaUrl = await page.evaluate(() => {
-      const { exp } = window.__bouxViewer;
+      const { exp } = window.__robuxViewer;
       exp.renderShowcase16x9();
       return exp.captureComposite("image/png");
     });
@@ -397,7 +397,7 @@ async function main() {
   for (let f = 0; f < TOTAL_FRAMES; f++) {
     const tRt0 = performance.now();
     const r = await page.evaluate(({ frame, qual }) => {
-      const { exp } = window.__bouxViewer;
+      const { exp } = window.__robuxViewer;
       const t0 = performance.now();
       exp.setSize(1080, 1920);
       exp.overlaysEnabled = true;
@@ -434,7 +434,7 @@ async function main() {
 
   // Capture crisp 1920x1080 elevated diorama showcase still
   const dioramaUrl = await page.evaluate(() => {
-    const { exp } = window.__bouxViewer;
+    const { exp } = window.__robuxViewer;
     exp.renderShowcase16x9();
     return exp.captureComposite("image/png");
   });

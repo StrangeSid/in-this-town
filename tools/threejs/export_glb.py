@@ -218,11 +218,11 @@ def export_rigs(out_dir: pathlib.Path) -> dict:
     col_root = scene.collection
 
     # Link BouxR6 collection objects (Rig + all BouxR6_* meshes bone-parented to it)
-    boux_col = bpy.data.collections.get("BouxR6")
+    robux_col = bpy.data.collections.get("BouxR6")
     rig = bpy.data.objects.get("BouxR6_Rig")
     body_objs = []
-    if boux_col is not None:
-        for o in boux_col.objects:
+    if robux_col is not None:
+        for o in robux_col.objects:
             col_root.objects.link(o)
             body_objs.append(o)
     if rig is not None and rig not in body_objs:

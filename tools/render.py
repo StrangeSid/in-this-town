@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Render frames by global index (30fps) from <work>/plan.json and <work>/episode.json.
 
-Per place in episode.json: inject BouxLib + place builder, build(), then for each
+Per place in episode.json: inject RobuxLib + place builder, build(), then for each
 segment of that place: frame(localT) + camera station interpolation + screen_capture.
 Existing frames >1KB are skipped (resumable).
 
@@ -35,7 +35,7 @@ def cam_at(cams: dict, scene_id: str, u: float):
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--work", default=None, help="Episode directory (default: ITT_WORK or BOUX_WORK or Ep1)")
+    ap.add_argument("--work", default=None, help="Episode directory (default: ITT_WORK or ROBUX_WORK or Ep1)")
     ap.add_argument("--scenes", default="", help="Comma-separated scene IDs to render")
     ap.add_argument("--fps", type=int, default=None, help="Frame rate (default: episode.json fps or 30)")
     args = ap.parse_args()
@@ -73,7 +73,7 @@ def main():
             if not segs:
                 continue
             place_path = resolve_place_file(work, pcfg["file"])
-            for name, path in (("BouxLib", ROOT / "tools/luau/boux_lib.lua"), ("BouxPlace", place_path)):
+            for name, path in (("RobuxLib", ROOT / "tools/luau/robux_lib.lua"), ("RobuxPlace", place_path)):
                 content = path.read_text()
                 assert "]==]" not in content, f"long-bracket clash in {path}"
                 code = (
@@ -86,11 +86,11 @@ def main():
                     f'return "stored {name}"'
                 )
                 luau(code)
-            print(f"[{place}] BUILD ->", luau("return require(game.ServerStorage.BouxPlace).build()"), flush=True)
+            print(f"[{place}] BUILD ->", luau("return require(game.ServerStorage.RobuxPlace).build()"), flush=True)
             if any(s["id"] in fill_scenes for s in segs):
                 luau(
-                    'local o = workspace:FindFirstChild("BouxFill"); if o then o:Destroy() end; '
-                    'local p = Instance.new("Part"); p.Name = "BouxFill"; p.Size = Vector3.new(0.4, 0.4, 0.4); '
+                    'local o = workspace:FindFirstChild("RobuxFill"); if o then o:Destroy() end; '
+                    'local p = Instance.new("Part"); p.Name = "RobuxFill"; p.Size = Vector3.new(0.4, 0.4, 0.4); '
                     'p.Transparency = 1; p.CanCollide = false; p.Anchored = true; p.Parent = workspace; '
                     'local l = Instance.new("PointLight"); l.Color = Color3.fromRGB(220, 228, 255); '
                     'l.Range = 16; l.Brightness = 0.75; l.Shadows = false; l.Parent = p; return "fill ok"'
@@ -116,12 +116,12 @@ def main():
                     cam, look, fov = cam_at(cams, seg["id"], u)
                     try:
                         chunk = (
-                            f'local r = require(game.ServerStorage.BouxPlace).frame({localT:.3f}); '
+                            f'local r = require(game.ServerStorage.RobuxPlace).frame({localT:.3f}); '
                             f'workspace.CurrentCamera.FieldOfView = {fov:.1f}; '
                         )
                         if seg["id"] in fill_scenes:
                             chunk += (
-                                f'workspace.BouxFill.CFrame = CFrame.lookAt('
+                                f'workspace.RobuxFill.CFrame = CFrame.lookAt('
                                 f'Vector3.new({cam[0]}, {cam[1]}, {cam[2]}), '
                                 f'Vector3.new({look[0]}, {look[1]}, {look[2]})) * CFrame.new(0, 0, -4); '
                             )

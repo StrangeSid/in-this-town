@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Manifest-driven Blender EEVEE renderer for Boux v2 (9:16 Shorts & 16:9 long-form).
+"""Manifest-driven Blender EEVEE renderer for Robux v2 (9:16 Shorts & 16:9 long-form).
 
 Supports built-in character archetypes (guy, girl, dad, mom, grandpa, grandma, kid, baby),
 crowd rigs (`BouxR6_Crowd`), wearable accessories, drop-in UGC hair meshes, outfit print
@@ -265,7 +265,7 @@ def configure_eevee(scene, width, height, fps, samples=24):
             pass
 
     if bpy.app.version >= (5, 0, 0):
-        nt = bpy.data.node_groups.new("BouxComp", "CompositorNodeTree")
+        nt = bpy.data.node_groups.new("RobuxComp", "CompositorNodeTree")
         scene.compositing_node_group = nt
         nt.interface.new_socket(name="Image", in_out="OUTPUT", socket_type="NodeSocketColor")
         rl = nt.nodes.new("CompositorNodeRLayers")
@@ -349,7 +349,7 @@ def _setup_world_sky(world, horizon, mid, zenith, sky_strength, ambient, ambient
 
 def setup_world_and_sun(scene, mood="day"):
     mood = str(mood or "day").lower()
-    world = bpy.data.worlds.new("BouxWorld")
+    world = bpy.data.worlds.new("RobuxWorld")
     scene.world = world
 
     world_presets = {
@@ -1428,14 +1428,14 @@ def set_face(face_obj, eye_color: str, expr_or_key, bandage: bool = False, prebu
         path = prebuilt_map.get(fkey)
     if not path:
         path = str(_flat_face_path(eye_color, fkey))
-    if face_obj.get("_boux_last_face_path") == path:
+    if face_obj.get("_robux_last_face_path") == path:
         return
     tex = _get_face_tex_node(mat)
     img = _load_cached_image(path)
     if tex is not None and img is not None:
         tex.image = img
         try:
-            face_obj["_boux_last_face_path"] = path
+            face_obj["_robux_last_face_path"] = path
         except Exception:
             pass
 

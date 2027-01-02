@@ -3,7 +3,7 @@
 import * as THREE from "three";
 import { GLTFLoader } from "three/addons/loaders/GLTFLoader.js";
 
-export const GUY_HEIGHT = 5.24; // boux_stud canonical ref (1 stud = 0.3435 m)
+export const GUY_HEIGHT = 5.24; // robux_stud canonical ref (1 stud = 0.3435 m)
 
 // Shared shader uniforms updated automatically by LightingRig (lighting.mjs)
 export const UNIFIED_SHADER_UNIFORMS = {
@@ -342,7 +342,7 @@ export function injectStylizedRim(mat, { rimStrength = 0.12, shadowLift = 0.10 }
       shader.fragmentShader = shader.fragmentShader.replace("#include <opaque_fragment>", rimChunk);
     }
   };
-  mat.customProgramCacheKey = () => `boux_stylized_rim_v1_${totalRim > 0 ? "on" : "off"}`;
+  mat.customProgramCacheKey = () => `robux_stylized_rim_v1_${totalRim > 0 ? "on" : "off"}`;
   return mat;
 }
 

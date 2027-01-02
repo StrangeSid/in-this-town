@@ -49,7 +49,7 @@ flowchart TD
 | World, VFX & sets | 21 world/building/prop assets, 4 VFX + 4 props, 7 staging sets | [`assets/blender/world.blend`](assets/blender/world.blend), [`vfx.blend`](assets/blender/vfx.blend), [`sets.blend`](assets/blender/sets.blend) |
 | Camera & light | 8 camera presets, arbitrary `cam_start`/`cam_end`, 4 lighting moods, AgX + bloom + shallow DoF | [`tools/blender/render_blender.py`](tools/blender/render_blender.py) |
 | Overlays | 5 deterministic 2D motion-graphics generators (currently manual/unwired) | [`tools/overlays.py`](tools/overlays.py), [`assets/blender/overlays_preview/`](assets/blender/overlays_preview/) |
-| Legacy Studio | 28 legacy face PNGs, `boux_lib.lua` R6 helper, `stills.py` / `render.py` | [`faces/`](faces/), [`tools/luau/boux_lib.lua`](tools/luau/boux_lib.lua) |
+| Legacy Studio | 28 legacy face PNGs, `robux_lib.lua` R6 helper, `stills.py` / `render.py` | [`faces/`](faces/), [`tools/luau/robux_lib.lua`](tools/luau/robux_lib.lua) |
 | QA | G1–G6 runner + evidence files + onset contact sheet + 7-point anti-pattern gate | [`tools/qa_gate.py`](tools/qa_gate.py), [docs/qa-gates.md](docs/qa-gates.md) |
 | Machine registry | Authoritative asset catalog (packs, names, anchors, presets) | [`assets/catalog.json`](assets/catalog.json) |
 
@@ -74,7 +74,7 @@ in-this-town/
 │   └── blender/               # rigs.blend, world.blend, vfx.blend, sets.blend, faces/, hair/, overlays_preview/
 ├── tools/                     # Pipeline CLIs (gen_voice, qa_transcribe, build_plan, gen_audio, assemble, qa_gate, ...)
 │   ├── blender/               # animations.py, build_assets.py, render_blender.py
-│   └── luau/boux_lib.lua      # Legacy Roblox Studio R6 helper
+│   └── luau/robux_lib.lua      # Legacy Roblox Studio R6 helper
 ├── faces/                     # Legacy Roblox Studio face PNGs (m_/f_ × 14 expressions + screen_*)
 ├── schemas/                   # episode.schema.json, plan.schema.json
 ├── templates/                 # episode.json, script.md, script_template.md, shot_card.md, plan_example.json

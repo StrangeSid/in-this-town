@@ -10,7 +10,7 @@ import tempfile
 
 from PIL import Image, ImageDraw, ImageFont
 
-ROOT = pathlib.Path("/Users/sid/Documents/proj/boux/in-this-town")
+ROOT = pathlib.Path("/Users/sid/Documents/proj/robux/in-this-town")
 BLENDER_REF = pathlib.Path("/Users/sid/.gemini/antigravity/brain/b56a8c8b-9b13-4c72-a8ea-ee636f579aa7/asset-preview-v2")
 DEFAULT_OUT = pathlib.Path("/Users/sid/.gemini/antigravity/brain/b56a8c8b-9b13-4c72-a8ea-ee636f579aa7/threejs-samples")
 

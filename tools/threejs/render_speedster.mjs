@@ -17,8 +17,8 @@ const { chromium } = require("playwright-core");
 
 const CHROME_PATH = process.env.CHROME_PATH || "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome";
 const DEFAULT_OUT = "/Users/sid/.gemini/antigravity/brain/b56a8c8b-9b13-4c72-a8ea-ee636f579aa7/speedster-samples/threejs";
-const PYTHON_BIN = fs.existsSync("/Users/sid/Documents/proj/boux/.venv/bin/python")
-  ? "/Users/sid/Documents/proj/boux/.venv/bin/python"
+const PYTHON_BIN = fs.existsSync("/Users/sid/Documents/proj/robux/.venv/bin/python")
+  ? "/Users/sid/Documents/proj/robux/.venv/bin/python"
   : "python3";
 
 const BEATS = [
@@ -276,26 +276,26 @@ async function main() {
 
   const tNav = performance.now();
   await page.goto(`${url}/speedster.html`, { waitUntil: "domcontentloaded" });
-  await page.waitForFunction(() => window.__bouxViewer && window.__gpuInfo, null, { timeout: 90000 });
+  await page.waitForFunction(() => window.__robuxViewer && window.__gpuInfo, null, { timeout: 90000 });
   const viewerReadyMs = Math.round(performance.now() - tNav);
   const gpuInfo = await page.evaluate(() => window.__gpuInfo);
   console.log(`[render_speedster] GPU: ${gpuInfo.vendor} | ${gpuInfo.renderer} | WebGL2=${gpuInfo.isWebGL2} (ready ${viewerReadyMs}ms)`);
 
   // Force exact 1920x1080 export size & pause loop for deterministic capture
   await page.evaluate(async () => {
-    window.__bouxViewer.pauseLoop();
-    const { renderer } = window.__bouxViewer;
+    window.__robuxViewer.pauseLoop();
+    const { renderer } = window.__robuxViewer;
     renderer.useOrbit = false;
     renderer.overlaysEnabled = true;
     renderer.setSize(1920, 1080);
     const t0 = performance.now();
-    await window.__bouxViewer.prepareSpeedsterForRender();
+    await window.__robuxViewer.prepareSpeedsterForRender();
     renderer.setSize(1920, 1080);
     window.__prepReloadMs = +(performance.now() - t0).toFixed(2);
   });
 
   // Automated 2D screen-bbox QA check
-  const bboxChecks = await page.evaluate(() => window.__bouxViewer.verifySpeedsterBboxes());
+  const bboxChecks = await page.evaluate(() => window.__robuxViewer.verifySpeedsterBboxes());
   const isBboxCheckOk = (fc) =>
     fc.checks.hallIsEmpty !== undefined
       ? !!fc.checks.hallIsEmpty
@@ -328,7 +328,7 @@ async function main() {
     for (const f of previewFrames) {
       const t0 = performance.now();
       const r = await page.evaluate((frame) => {
-        const { renderer } = window.__bouxViewer;
+        const { renderer } = window.__robuxViewer;
         renderer.setSize(1920, 1080);
         renderer.renderAt(frame);
         renderer.renderer.getContext().finish();
@@ -361,7 +361,7 @@ async function main() {
   for (let f = 0; f < totalFrames; f++) {
     const tRt0 = performance.now();
     const r = await page.evaluate(({ frame, qual }) => {
-      const { renderer } = window.__bouxViewer;
+      const { renderer } = window.__robuxViewer;
       const t0 = performance.now();
       renderer.renderAt(frame);
       renderer.renderer.getContext().finish();

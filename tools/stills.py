@@ -15,7 +15,7 @@ from studio_client import StudioMCP
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--work", default=None, help="Episode directory (default: ITT_WORK or BOUX_WORK or Ep1)")
+    ap.add_argument("--work", default=None, help="Episode directory (default: ITT_WORK or ROBUX_WORK or Ep1)")
     ap.add_argument("--save", action="store_true", help="Call StudioMCP save_place after build")
     ap.add_argument("place", nargs="?", default="place1", help="Place key from episode.json")
     ap.add_argument("labels", nargs="*", help="Optional shot labels to capture")
@@ -46,7 +46,7 @@ def main():
             return c.call("execute_luau", {"studio_id": sid, "datamodel_type": "Edit", "code": code, "timeout": timeout})
 
         place_path = resolve_place_file(work, pcfg["file"])
-        for name, path in (("BouxLib", ROOT / "tools/luau/boux_lib.lua"), ("BouxPlace", place_path)):
+        for name, path in (("RobuxLib", ROOT / "tools/luau/robux_lib.lua"), ("RobuxPlace", place_path)):
             content = path.read_text()
             assert "]==]" not in content, f"long-bracket clash in {path}"
             code = (
@@ -60,18 +60,18 @@ def main():
             )
             print(path.name, "->", luau(code)[:120], flush=True)
 
-        print("BUILD ->", luau("return require(game.ServerStorage.BouxPlace).build()"), flush=True)
+        print("BUILD ->", luau("return require(game.ServerStorage.RobuxPlace).build()"), flush=True)
         time.sleep(1)
         if args.save:
             try:
-                print("SAVE ->", c.call("save_place", {"studio_id": sid, "note": f"boux stills {args.place}"}), flush=True)
+                print("SAVE ->", c.call("save_place", {"studio_id": sid, "note": f"robux stills {args.place}"}), flush=True)
             except Exception as e:
                 print("SAVE skipped (save once manually in Studio first):", str(e)[:200], flush=True)
 
         for label, t, cam, look, fov in shots:
             print(f"SHOT {label} t={t} ...", flush=True)
             try:
-                luau(f"return require(game.ServerStorage.BouxPlace).frame({t})")
+                luau(f"return require(game.ServerStorage.RobuxPlace).frame({t})")
                 luau(f"workspace.CurrentCamera.FieldOfView = {fov}")
             except Exception as e:
                 print("  FRAME ERR:", str(e)[:400], flush=True)

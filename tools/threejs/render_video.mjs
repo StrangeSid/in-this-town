@@ -141,13 +141,13 @@ async function main() {
 
   const tNav = performance.now();
   await page.goto(`${url}/index.html`, { waitUntil: "domcontentloaded" });
-  await page.waitForFunction(() => window.__bouxViewer && window.__gpuInfo, null, { timeout: 60000 });
+  await page.waitForFunction(() => window.__robuxViewer && window.__gpuInfo, null, { timeout: 60000 });
   const viewerReadyMs = Math.round(performance.now() - tNav);
   const gpuInfo = await page.evaluate(() => window.__gpuInfo);
   console.log(`[render] GPU: ${gpuInfo.vendor} | ${gpuInfo.renderer} | WebGL2=${gpuInfo.isWebGL2} (page ready ${viewerReadyMs}ms)`);
 
   // Pause viewer rAF loop so capture is deterministic
-  await page.evaluate(() => window.__bouxViewer.pauseLoop());
+  await page.evaluate(() => window.__robuxViewer.pauseLoop());
 
   const benchmark = {
     generated_at: new Date().toISOString(),
@@ -169,7 +169,7 @@ async function main() {
   async function renderStill(shotKey, outFile, mime) {
     const tStart = performance.now();
     const res = await page.evaluate(async ({ shotKey, mime }) => {
-      const { renderer, shotBuilders } = window.__bouxViewer;
+      const { renderer, shotBuilders } = window.__robuxViewer;
       const def = shotBuilders[shotKey]();
       renderer.useOrbit = false;
       renderer.overlaysEnabled = true;
@@ -213,7 +213,7 @@ async function main() {
   async function renderVideo(shotKey, outFile, fps, framesTotal) {
     const tWallStart = performance.now();
     const prep = await page.evaluate(async ({ shotKey }) => {
-      const { renderer, shotBuilders } = window.__bouxViewer;
+      const { renderer, shotBuilders } = window.__robuxViewer;
       const def = shotBuilders[shotKey]();
       renderer.useOrbit = false;
       renderer.overlaysEnabled = true;
@@ -237,7 +237,7 @@ async function main() {
     for (let f = 0; f < framesTotal; f++) {
       const tRt0 = performance.now();
       const r = await page.evaluate(({ frame, qual }) => {
-        const { renderer } = window.__bouxViewer;
+        const { renderer } = window.__robuxViewer;
         const t0 = performance.now();
         renderer.renderAt(frame);
         renderer.renderer.getContext().finish();

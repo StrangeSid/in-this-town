@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Pre-generate reusable Blender 3D asset packs for Boux (Stylized Hybrid PBR v2).
+"""Pre-generate reusable Blender 3D asset packs for Robux (Stylized Hybrid PBR v2).
 
 Run once (or after updating assets):
   blender --background --python tools/blender/build_assets.py
@@ -33,7 +33,7 @@ OUTFITS_DIR.mkdir(parents=True, exist_ok=True)
 # 2.1 Canonical Scale Constants Dict & Target Dimensions
 # -----------------------------------------------------------------------------
 SCALE_CONSTANTS = {
-    "UNIT": "boux_stud",
+    "UNIT": "robux_stud",
     "NOMINAL_METERS_PER_UNIT": 0.3435,
     "GUY_HEIGHT": 5.24,          # bare skin top (legs+torso+head)
     "GUY_HEIGHT_WITH_HAIR": 5.60,
@@ -64,7 +64,7 @@ SCALE_CONSTANTS = {
     "WIN_SHOP_SILL_Z": 1.60,
 }
 
-# Exact target world bounding boxes (X width, Y depth, Z height) in boux_studs
+# Exact target world bounding boxes (X width, Y depth, Z height) in robux_studs
 TARGET_DIMS = {
     # 21 world.blend assets
     "env_house_small":     (14.0, 12.0, 13.2),

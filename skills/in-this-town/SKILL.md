@@ -15,7 +15,7 @@ Load **only** the reference file for the stage you are actively working on.
 | Brief, script, beats, pacing, hook/twist | `docs/story-format.md` + `templates/script.md` + `references/script.md` | `templates/script_template.md`, `scripts/beat_check.py` |
 | Voice, TTS, alignment, SFX, beds, ducking | `docs/voice-and-audio.md` + `references/voice-and-audio.md` | `tools/gen_voice.py`, `tools/qa_transcribe.py`, `tools/build_plan.py`, `tools/gen_audio.py` |
 | Blender assets, animation, cinematography (Primary) | `docs/asset-standard.md` + `docs/animation-and-cinematography.md` + `references/blender.md` + `assets/catalog.json` | `tools/blender/build_assets.py`, `tools/blender/animations.py`, `tools/blender/render_blender.py`, `tools/make_anime_faces.py`, `tools/overlays.py` |
-| Roblox Studio sets & stills (Secondary) | `references/camera-and-places.md` | `tools/stills.py`, `tools/render.py`, `tools/studio_client.py`, `tools/make_faces.py`, `tools/luau/boux_lib.lua` |
+| Roblox Studio sets & stills (Secondary) | `references/camera-and-places.md` | `tools/stills.py`, `tools/render.py`, `tools/studio_client.py`, `tools/make_faces.py`, `tools/luau/robux_lib.lua` |
 | QA, render assembly, delivery | `docs/qa-gates.md` + `docs/workflow.md` + `references/qa.md` | `tools/qa_gate.py`, `tools/assemble.py`, `tools/render.py`, `templates/shot_card.md` |
 | Creative / staging / hook refs | `references/README.md` (8 distilled guides: patterns, hooks, staging recipes, blueprints) | — |
 | External animated packs | `docs/external-assets-catalog.md` + `assets/external/sources.json` (verified CC0 packs; never bypass gated sources — no CAPTCHA/anti-bot/login-wall bypass) | `scripts/list_external_assets.py` (`make external`) |

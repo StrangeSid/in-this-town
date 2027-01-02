@@ -27,7 +27,7 @@ Deterministic **code + data** pipeline for *In This Town* vertical story shorts.
 | 4 Timing plan | Global + per-place voice clock | `episode.json -> scenes`, `audio/words.json` | `plan.json` | `tools/build_plan.py` | `schemas/plan.schema.json` |
 | 5 SFX & beds | Procedural SFX and music beds | `episode.json -> beds / sfx_cues`, `plan.json` | `audio/sfx/*.wav`, `audio/beds/*.wav` | `tools/gen_audio.py` | 13 SFX, 9 beds (`docs/asset-standard.md`) |
 | 6 Stage & animate (primary) | Blender EEVEE staging, poses, clips, cameras, faces | `episode.json -> blender`, optional `plan.json` | `stills/<shot_id>.jpg`, `frames/%06d.jpg` | `tools/blender/render_blender.py`, `tools/blender/animations.py` | `assets/blender/{rigs,world,vfx,sets}.blend`, `assets/blender/faces/`, `assets/blender/hair/` |
-| 6 Stage & animate (secondary / legacy) | Roblox Studio R6 stills and Ken Burns/zoom frames | `episode.json -> places / cams`, `luau/*.lua` | `stills/<place>/<label>.jpg`, `stills/<place>_sheet.png`, `frames/*` | `tools/stills.py`, `tools/render.py`, `tools/studio_client.py` | `faces/` (legacy), `tools/luau/boux_lib.lua` |
+| 6 Stage & animate (secondary / legacy) | Roblox Studio R6 stills and Ken Burns/zoom frames | `episode.json -> places / cams`, `luau/*.lua` | `stills/<place>/<label>.jpg`, `stills/<place>_sheet.png`, `frames/*` | `tools/stills.py`, `tools/render.py`, `tools/studio_client.py` | `faces/` (legacy), `tools/luau/robux_lib.lua` |
 | 7 Assemble | Voice/bed/SFX mix, ducking, loudnorm, cover-crop, captions, H.264/AAC MP4 | `plan.json`, `audio/words.json`, `audio/{lines,beds,sfx}`, `frames/` | `audio/master.wav`, `frames_final/`, `renders/<output_name>` | `tools/assemble.py` | `templates/episode.json`, safe-zone constants |
 | 8 QA | Gate evidence G1–G6 + visual checks | Episode artifacts, final MP4 | `qa/G1_script.txt`, `qa/G2_voice.tsv`, `qa/G4_render_counts.tsv`, `qa/G5_audio_loudness.txt`, `qa/G6_probe.txt`, `qa/G6_line_onsets/` | `tools/qa_gate.py` | `docs/qa-gates.md` |
 | 9 Delivery | Scene-by-scene watch, sign-off | Final MP4, QA evidence, stills | Approved `renders/<output_name>` | Human/agent visual check | `docs/qa-gates.md` |
@@ -169,6 +169,6 @@ Details and acceptance criteria live in [roadmap.md](roadmap.md).
 - **16:9 mismatch**: `render_blender.py` supports 16:9, but `assemble.py` always cover-crops to 1080×1920 and has no caption/encode path for 1920×1080.
 - **Asset loading**: `vfx_fireball_core` child is not auto-appended; `BouxR6` collection is appended per character per shot; face textures reload per frame; `assets/blender/hair/` is empty by default; no per-episode asset overrides; `overlays.py` has no assembly wiring.
 - **QA limits**: G3 is manual (`--gates G3` skips); `qa_gate.py` does not hard-fail on G2 similarity `<0.85`; G6 onset frames use approximate timing (raw line span scaled to MP4 duration).
-- **Repo hygiene**: fixed `/tmp/boux_*` temp paths were replaced with work-local temp files in this repo's `gen_voice.py`; no runtime lock file exists yet for shared assets.
+- **Repo hygiene**: fixed `/tmp/robux_*` temp paths were replaced with work-local temp files in this repo's `gen_voice.py`; no runtime lock file exists yet for shared assets.
 
 See also: [workflow.md](workflow.md) · [asset-standard.md](asset-standard.md) · [qa-gates.md](qa-gates.md) · [roadmap.md](roadmap.md)

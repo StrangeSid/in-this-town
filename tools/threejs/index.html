@@ -248,7 +248,7 @@
   </div>
 
   <script type="module">
-    import { BouxRenderer } from "./src/scene_core.mjs";
+    import { RobuxRenderer } from "./src/scene_core.mjs";
     import { buildFamilyDayShot, buildAnimShowcaseShot, buildSuperpowerShot } from "./src/shots.mjs";
 
     const glCanvas = document.getElementById("gl-canvas");
@@ -370,7 +370,7 @@
 
     async function init() {
       const def0 = SHOT_BUILDERS.family_day();
-      renderer = new BouxRenderer({ glCanvas, overlayCanvas, width: 1920, height: 1080 });
+      renderer = new RobuxRenderer({ glCanvas, overlayCanvas, width: 1920, height: 1080 });
       const controls = renderer.enableOrbitControls();
       controls.addEventListener("start", () => {
         if (renderer.useOrbit) renderer.freezeCamera = true;
@@ -381,7 +381,7 @@
       hudShot.textContent = "loading GLBs...";
       await renderer.loadPacks();
       await loadShotByKey("family_day");
-      window.__bouxViewer = {
+      window.__robuxViewer = {
         renderer,
         loadShotByKey,
         shotBuilders: SHOT_BUILDERS,

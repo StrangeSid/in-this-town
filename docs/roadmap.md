@@ -9,7 +9,7 @@ Known gaps, refactors, and upgrades that make the pipeline faster to iterate and
 | No manifest schema or validator | `schemas/episode.schema.json`, `schemas/plan.schema.json`, `scripts/validate_episode.py` (catalog + manifest + `lines_txt` sync + cast/scene/plan/bed/SFX/Blender checks), canonical `lines[]` in templates, CI workflow `.github/workflows/validate.yml` with unit tests (`scripts/tests/`) |
 | Story checks lived only in template prose | `scripts/beat_check.py` (`make beat` + CI): G1 word budget/runtime, rule-line placement, median/max line length, last-line length, quotes, "Now" placement, banned phrases |
 | No asset registry | `assets/catalog.json` as authoritative machine registry |
-| Fixed `/tmp/boux_*` temp files in `gen_voice.py` | Work-local `.tmp` scratch |
+| Fixed `/tmp/robux_*` temp files in `gen_voice.py` | Work-local `.tmp` scratch |
 | Stale docs/sidecars (`voice_meta.json`, `transcripts.json`, `audio_plan.json`, `timing_plan.json`) | Docs match actual tools: line text in `audio/lines_txt/*.txt` (mirrored by `lines[]`), alignment writes `audio/words.json`, plan writes `plan.json`, `gen_voice.py` does not write `voice_meta.json` |
 | `check.mjs` referenced but absent | Removed from the contract; validation lives in schemas + CI |
 | Unclear asset layout | Packs, faces, hair, overlays, animations, poses, cameras, moods, SFX, beds, and voice presets documented and cataloged |
@@ -27,7 +27,7 @@ Known gaps, refactors, and upgrades that make the pipeline faster to iterate and
 | P0-5 | **Shared-asset lock protocol** | Multiple agents edit `tools/`, `episode.json`, and `.blend` packs without locks; asset generators overwrite whole `.blend` files mid-render | Lockfile/lease tool (e.g. `tools/lock.py` or Makefile targets) records owner + timestamp; `build_assets.py` refuses to run while a render lock is active; CI validates episode isolation; docs reflect the exact command. |
 | P0-6 | **Single source for line text** | Editing requires updating `episode.json -> lines[]` and `audio/lines_txt/<slug>.txt` manually | Either `gen_voice.py`/`qa_transcribe.py`/G1 read `lines[]` directly, or a validate/sync step auto-generates `lines_txt` from `lines[]` and fails on drift. One edit path only. |
 | P0-7 | **Migrate or archive source-workspace legacy episodes** | In the source workspace, Ep1 was legacy Studio-only, `00-*` were Blender-only, and Ep2 used a stale/forked `tools_local/`; stale `episode.json` structures persist there. This repo's `episodes/01-mini-tear-tax/` is the clean Blender-canonical reference (legacy Studio keys remain schema-supported). | When any source-workspace legacy episode is imported, it is either migrated to the unified Blender-canonical schema and reproducible with current tools, or clearly marked archived in `episodes/README.md`; no forked `tools_local/` enters this repo. |
-| P0-8 | **No `/tmp` scratch** *(DONE in new `gen_voice.py`)* | Legacy used fixed `/tmp/boux_*` names that collide across concurrent workers | `grep -R "/tmp/boux"` returns nothing; temp files live under `<work>/.tmp` and clean up after success. |
+| P0-8 | **No `/tmp` scratch** *(DONE in new `gen_voice.py`)* | Legacy used fixed `/tmp/robux_*` names that collide across concurrent workers | `grep -R "/tmp/robux"` returns nothing; temp files live under `<work>/.tmp` and clean up after success. |
 
 ## P1 — iteration speed & quality hardening
 

@@ -106,7 +106,7 @@ def piano_bed(total, step, amp, progression, bass_amp=0.10):
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--work", default=None, help="Episode directory (default: ITT_WORK or BOUX_WORK or Ep1)")
+    ap.add_argument("--work", default=None, help="Episode directory (default: ITT_WORK or ROBUX_WORK or Ep1)")
     args = ap.parse_args()
 
     work = resolve_work(args.work)

@@ -317,7 +317,7 @@ class ScaleAndCatalogV2Test(unittest.TestCase):
         cat = _load_catalog()
         self.assertEqual(cat["version"], "2.0.0")
         conv = cat["conventions"]
-        self.assertEqual(conv["units"], "boux_studs")
+        self.assertEqual(conv["units"], "robux_studs")
         self.assertAlmostEqual(conv["nominal_meters_per_unit"], 0.3435, places=4)
         self.assertAlmostEqual(conv["reference_guy_height"], 5.24, places=3)
         self.assertAlmostEqual(conv["seat_top_z"], 1.25, places=4)

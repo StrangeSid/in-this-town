@@ -93,7 +93,7 @@ def synth_one(kokoro, text: str, voice: str, lang: str, speed: float, tape: floa
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--work", default=None, help="Episode directory (default: ITT_WORK or BOUX_WORK or Ep1)")
+    ap.add_argument("--work", default=None, help="Episode directory (default: ITT_WORK or ROBUX_WORK or Ep1)")
     ap.add_argument("--slugs", default="", help="Comma-separated line slugs to generate")
     ap.add_argument("--force", action="store_true", help="Overwrite existing MP3s")
     ap.add_argument("--samples", action="store_true", help="Generate narrator audition samples instead of full lines")
