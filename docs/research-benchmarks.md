@@ -22,6 +22,7 @@ Evidence-based targets behind the pipeline's defaults. All figures below come fr
 | YouTube study: **6/8** top hits use bespoke Blender-style 3D; always-moving camera, dense lived-in sets, signature hero outfit, faces act, lower-third captions, callback/loop endings, no end card | YouTube look study. |
 | Reels top-grid skews **60–120 s, series-shaped**; frame 0 has a readable hero or giant concept (measured hero readable by 1.5 s in **11/12 hits vs 0/5 flops**) | Reels look study. |
 | laSenu hits span **56–180 s**, median ~100 s | laSenu extraction. |
+| Creator tutorial Reel (@inthisvillagestories, 2027-01-02): 1080×1920 @ 24 fps, 45.01 s, −14.2 LUFS, TP −1.8 dBFS, LRA 1.4 LU; stack named on screen as Claude + `town-story-engine` + Blender + Kokoro + Buffer | Download + ffprobe/ffmpeg `[measured]`; stack/prompts are creator claims `[documented]`. Explainer genre, not a story episode. |
 
 ### Shot grammar & framing
 
@@ -35,6 +36,7 @@ Evidence-based targets behind the pipeline's defaults. All figures below come fr
 | Multi-character shots | **36.1%** contain 2+ characters |
 | Camera motion | **67.7%** visibly moving cameras |
 | laSenu defaults | Shots **1.35–2.6 s**, strict close-ups **10–15%**, 2+ people **40–60%**, camera moving **68–96%**, saturation **0.45–0.75** |
+| Explainer-Reel cut rhythm | 21 stage cuts in 45.01 s: median **1.24 s**, mean 2.14 s (card/slide cuts, not story shot grammar) | `[measured]` @inthisvillagestories tutorial Reel |
 
 *Reconciling close-ups:* the reference 47.4% is "MCU or tighter"; strict CU/ECU is 15.0%, which matches laSenu's 10–15% strict close-up range. Both sources agree on a close-heavy but not close-up-only style.
 
@@ -48,6 +50,7 @@ Evidence-based targets behind the pipeline's defaults. All figures below come fr
 | YouTube study | **7/8** at **258–288 WPM**; **5/8** at -13.1 to -14.6 LUFS |
 | laSenu defaults | **3.5–4.7 words/s**, music **8–12 dB** under voice |
 | Site music beds (5 moods) | Upbeat = Dark pulse, suspense = Eerie box, sweet = Warm piano, funny = Quirky pluck, huss = Huss phonk |
+| Tutorial-Reel voice-over | 164 words in 43.92 s = **224 wpm overall, 271 wpm speech-active**; 18 gaps **0.26–0.80 s**; continuous bed for 45 s at **gap RMS −18.6…−20.6 dB vs speech-window −16.7…−17.5 dB** (≈2–4 dB under mix, not 8–12) | `[measured]` @inthisvillagestories tutorial Reel; explainer genre — do not change `gain_db` beds defaults on this |
 
 ### Captions & safe zones
 
@@ -57,6 +60,7 @@ Evidence-based targets behind the pipeline's defaults. All figures below come fr
 | YouTube study | Lower-third / lower-middle, high contrast; one word (6/8) or 2–4 ALL-CAPS words with color highlights |
 | laSenu | One-word caption band **y 0.50–0.62**; for CU/ECU use **y 0.65–0.72** or keep punch-in `<= 1 s`; safe box **x 120–900, y 240–1260** |
 | Observed caption bands | ~55–63% H; ~66–68% H for low/close-up placements; 9:16 vertical crop matters |
+| Tutorial-Reel captions | ALL-CAPS heavy condensed, **2–4 words per pop**, white fill + one yellow stress word, thick black outline; centred **≈70–74% H** (line height 3.3–4.7% H); phrase pop median **0.46 s** (79 band-change events) | `[measured]` @inthisvillagestories tutorial Reel |
 
 ### Script & story stats
 
@@ -66,6 +70,10 @@ Evidence-based targets behind the pipeline's defaults. All figures below come fr
 | Live site generator | 30 s prompt → **132–143 words**; 60 s prompt → **245–284 words** |
 | Ending pattern | **7/8** hit on callback/cliffhanger/loop; no end card |
 | Reels hook | Frame 0 hero/giant concept; big subject at frame 0 (or within ~2 s) |
+
+### Creator self-report — swipe-away vs views `[documented]` (not independently verified)
+
+@inthisvillagestories tutorial Reel (2027-01-02): scatter of own last 29 Reels plots views (y: 500/1000/1500 marks) against "people who swiped away" (x: 30–60%): ~50–60% swipe → **"155 typical views"**; **under 30% → "1,384 typical views"** (≈9×). Stated lever: "something moves in the first second"; also "two things to pick" (A/B comment bait) and "part number on the cover". Single creator, n=29, unlabeled points, self-reported → hypothesis for hook QA, not a benchmark. Matches our frame-0 / motion-at-start and G3-preview practice but **no scorecard change** is justified until independently reproduced.
 
 ## Scorecard
 

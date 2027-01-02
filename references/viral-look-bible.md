@@ -36,6 +36,20 @@ Runtimes/view counts are grid point-in-time readings `[documented]`; IG does not
 
 Supporting sightings `[documented]`: Kip Stories wave-back 12.9M on IG grid; goopie town-in-town 12.7M; huss.hero "three huss" 6.7M.
 
+### Creator-confession source — @inthisvillagestories tutorial reel (2027-01-02) `[documented]` + `[measured]`
+
+Not a story episode: a 45.0 s meta/explainer Reel ([DhrRZKJT_wr](https://www.instagram.com/p/DhrRZKJT_wr/), author `inthisvillagestories` — a *different* producer from aidendjohnston) where a working In-This-Town producer states their own stack, prompts and retention data. Use as creator self-report for claims, and as an instrumented sample for its own craft.
+
+| What it says | Detail | Tag |
+|---|---|---|
+| Stack | Claude ("writes it, builds it — the only one I pay for") + `CocajolaOffical/town-story-engine` (town + people) + Blender (every frame) + Kokoro (voice) + Buffer (posting); 4 episodes in one weekend (Fri "10 Days part 3" → Sat "Don't Blink", "Hero part 2", "Siren part 5") | `[documented]` |
+| Prompt kit | 1 `Set me up` · 2 `Make a video. In this town, when the siren goes off, nobody can move.` · 3 `Start in the middle of the action. Never use the same shot size twice in a row. End on a question.` · 4 `Send me frames before you render the whole thing.` | `[documented]` |
+| Shot-brief format | Claude card shown: `say:` / `cast:` / `camera:` / `sound:` natural-language lines ("say: Everybody in this town is looking at something, behind you. cast: 8 people, all staring. camera: medium, then close. sound: siren") | `[measured]` on screen |
+| Retention data (self-reported) | Own last 29 Reels scatter, views vs "people who swiped away": ~50–60% swipe → "155 typical views"; **under 30% swipe → "1,384 typical views"** (≈9×); advice "Under 30% is where my views jump" | `[documented]` |
+| Posting tips | "Something moves in the first second" · "Give people two things to pick" (A/B comment bait, e.g. "OPEN THE DOOR / COMMENT A OR B / SEND GRANDMA") · "Put the part number on the cover" (covers carry a red `PART n` badge + white/yellow stress-word title, e.g. PART 5 "DON'T LOOK BEHIND YOU", PART 2 "THE HELMETS CAN TALK") | `[documented]` |
+| Reel craft (measured) | 1080×1920 @ 24 fps, 45.01 s, −14.2 LUFS / TP −1.8 / LRA 1.4; voice 224 wpm overall / **271 wpm active**, gaps 0.26–0.80 s; continuous bed only ~2–4 dB under mix (gap RMS −18.6…−20.6 vs speech-window −16.7…−17.5 dB); captions **2–4 ALL-CAPS words**, white + one yellow stress word, thick black outline, centred ≈70–74% H, pop median **0.46 s**; 21 stage cuts → median 1.24 s | `[measured]` |
+| Do not copy | "Follow for more" CTA, tight bed level, 24 fps — our story spec / CTA rules already exclude these (see §Translation) | `[inferred]` |
+
 ## Reels vs YouTube Shorts
 
 | Dimension | Instagram Reels | YouTube Shorts |

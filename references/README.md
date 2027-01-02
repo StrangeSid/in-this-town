@@ -43,7 +43,7 @@ Every factual claim carries one tag. Treat `[inferred]` as a starting point to v
 
 ## Provenance
 
-Synthesized Dec 2026 from public pages and client bundles of `inthistown.io`, public repos (`town-story-engine`, `laSenu/roblox-in-this-town`, story skills), instrumented measurement of 8 site sample films and 8 YouTube Shorts hits, and thumbnail/grid studies of Instagram Reels. The raw external research archive is **not bundled in git**; this folder keeps only the distilled, repo-native conclusions. Sample-film numbers are 540×960 preview encodes `[measured]`; view counts are point-in-time pulls and move fast `[documented]`.
+Synthesized Dec 2026 from public pages and client bundles of `inthistown.io`, public repos (`town-story-engine`, `laSenu/roblox-in-this-town`, story skills), instrumented measurement of 8 site sample films and 8 YouTube Shorts hits, thumbnail/grid studies of Instagram Reels, and an instrumented creator-confession tutorial Reel by @inthisvillagestories (2027-01-02; stack/prompt claims `[documented]`, its own craft `[measured]`). The raw external research archive is **not bundled in git**; this folder keeps only the distilled, repo-native conclusions. Sample-film numbers are 540×960 preview encodes `[measured]`; view counts are point-in-time pulls and move fast `[documented]`.
 
 > [!NOTE]
 > Private server code, prompts, and queues of `inthistown.io` were not observed. Architecture claims about them are `[documented]` from its privacy page/bundles or `[inferred]` — see the teardown's evidence limits.

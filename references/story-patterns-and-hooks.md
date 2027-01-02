@@ -64,6 +64,8 @@ Frame 0 must carry a big readable subject (character face ≥ MCU, creature, or 
 
 House default: **A for standalone episodes, B when the rule-object (§4) needs its price read on screen in shot 1.** Either way the rule is fully stated by ~3 s at 264 wpm (~13 words) `[documented: viewgum skill]`.
 
+Producer-formulated opener/ender pair `[documented]` (creator's own prompt, @inthisvillagestories tutorial reel, 2027-01-02): **"Start in the middle of the action. Never use the same shot size twice in a row. End on a question."** — maps to formula A (mid-action), gate #6 and is **stricter** than "never repeat angle >2 beats"; "end on a question" maps to the in-story comment-bait ending menu ([../docs/story-format.md](../docs/story-format.md#ending-menu)). Its "two things to pick" tip = explicit **A/B choice** in the comment prompt — not one of our three ending types; treat as optional comment-bait variant only, and never pair it with a follow ask (repo CTA rule). Also: "Send me frames before you render the whole thing" = G3 stills gate, independent confirmation.
+
 Eleven-beat skeleton behind both `[documented: town-story-skill beats.md]`: rule (0–3%) → how it works (3–8%) → life under rule (8–16%) → "me" (9–20%) → plants (15–33%) → trouble ~35% → gets worse (35–62%) → idea ~64% → turn/twist ~74% → payoff (80–93%) → new normal (93–100%, "Now…" line, last line ~8 words restating rule with one change).
 
 ## 4. Seven proven twist archetypes `[documented]`
